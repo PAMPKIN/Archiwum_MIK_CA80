@@ -6,7 +6,7 @@ Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80
 
 | Katalog / plik | Zawartość |
 |---|---|
-| [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK: MIK05B (schematy starego CA80), MIK08 (listing monitora, dwie wersje). Po pobraniu dojdą skany MIK01–MIK11 z elektrody. |
+| [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK01–MIK11 (pełna i zmniejszona rozdzielczość), MIK05B (schematy starego CA80), MIK08 (listing monitora, dwie wersje). Skany w wysokiej rozdzielczości jako wieloczęściowy RAR: `materialy/elektroda/*CA80_MIK_part*.rar`. |
 | [`rom/`](rom) | 12 obrazów EPROM: monitor CA80 (kilka wersji), C800, C930, warianty z RTC, ROM klonu CloneFactory – z opisem i sumami SHA-1. |
 | [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów (bienata, Zegar/CloneFactory, technic0, andrzejlisek, Kris Sekula, lskrzypczak, Roman-tor…) – wszystkie jako forki na tym koncie + skrypt klonujący. |
 | [`katalog/elektroda.md`](katalog/elektroda.md) | 113 załączników z wątku „komputer MIK CA80 – reanimacja” (schematy, ROM-y, skany MIK, nagrania kaset, RS-232…). |
@@ -17,7 +17,7 @@ Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80
 | [`katalog/inne.md`](katalog/inne.md) | Artykuły, Hackaday, Hackster i inne odnośniki. |
 | [`materialy/bienata/`](materialy/bienata) | Kopia stron bienaty o CA80: HTML, ok. 430 zdjęć, nagrania audio. |
 | [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga Klon CA80: każdy wpis jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)). |
-| [`materialy/elektroda/`](materialy/elektroda), [`materialy/microgeek/`](materialy/microgeek) | Załączniki z forów (po zaimportowaniu – patrz niżej). |
+| [`materialy/elektroda/`](materialy/elektroda), [`materialy/microgeek/`](materialy/microgeek) | Załączniki z forów: schematy, zrzuty ROM, źródła, Gerbery, nagrania kaset. Nazwa pliku zaczyna się od numeru posta (elektroda) lub tematu i załącznika (microgeek) – opis w [`katalog/`](katalog). |
 | [`narzedzia/`](narzedzia) | `pobierz.py` – pobiera skatalogowane pliki; `importuj_pobrane.py` – rozkłada pliki pobrane przeglądarką; `manifest.csv` – lista plików; `klonuj_zrodla.sh` – klonuje repozytoria źródłowe. |
 
 ## Pobieranie brakujących plików
@@ -44,7 +44,7 @@ Uwaga na rozmiar: pełne skany MIK z elektrody to ok. 1 GB (trzy wersje tego sam
 - [x] Repozytoria GitHub: 19 znalezionych, wszystkie skopiowane jako forki – [`zrodla/README.md`](zrodla/README.md).
 - [x] Obrazy ROM i skany MIK05B/MIK08 w repozytorium.
 - [x] Pełne katalogi: elektroda, microgeek, klonca80, bienata, YouTube.
-- [ ] Pliki z elektrody i microgeek (wymagają zalogowania).
+- [x] Załączniki z elektrody (113, w tym skany MIK01–MIK11 w dwóch rozdzielczościach) i microgeeka (113).
 - [x] Kopia stron bienaty i bloga klonca80 ze zdjęciami (ok. 30 plików ze strony bienaty serwer już nie udostępnia).
 - [ ] Kopie filmów YouTube.
 
