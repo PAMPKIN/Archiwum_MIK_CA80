@@ -2,7 +2,7 @@
 
 Archiwum strony: http://bienata.kabema.waw.pl/ca801.php (dawniej bienata.waw.pl). Autorka publikowała też na microgeek.eu jako „tasza”, a kody są w repozytoriach [bienata/CA80](https://github.com/bienata/CA80) i [bienata/CA80_sdcc](https://github.com/bienata/CA80_sdcc).
 
-Pełna kopia stron (HTML + ok. 430 zdjęć + pliki audio) trafia do `materialy/bienata/` po uruchomieniu `narzedzia/pobierz.py --zrodlo bienata`.
+Kopia stron (HTML, zdjęcia, pliki audio) jest w [`materialy/bienata/`](../materialy/bienata). Ok. 30 plików serwer już nie udostępnia.
 
 | Strona | Temat |
 |---|---|

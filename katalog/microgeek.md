@@ -47,6 +47,8 @@ Wyszukiwanie: https://microgeek.eu/search.php?keywords=ca80 (38 tematów). Autor
 
 ## Załączniki (bez obrazków)
 
+Oryginały wymagają zalogowania na microgeek.eu. Wszystkie są skopiowane do archiwum – kolumna **Plik w archiwum** pokazuje, gdzie.
+
 | Temat | Plik | Rozmiar | Plik w archiwum |
 |---|---|---|---|
 | [t=2557](https://microgeek.eu/viewtopic.php?t=2557) | [CA80-MSID.pdf](https://microgeek.eu/download/file.php?id=13744) | 1.35 MiB | `materialy/microgeek/t2557_13744_CA80-MSID.pdf` |

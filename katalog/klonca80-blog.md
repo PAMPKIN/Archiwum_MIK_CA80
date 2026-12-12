@@ -2,7 +2,7 @@
 
 Blog: https://klonca80.blogspot.com/ · GitHub autora: https://github.com/ZegarNotAvailable · YouTube: kanał „Zegar”
 
-Pełna kopia wpisów (HTML + zdjęcia) trafia do `materialy/klonca80/` po uruchomieniu `narzedzia/pobierz.py --zrodlo klonca80`.
+Kopia wszystkich wpisów (HTML + zdjęcia w pełnej rozdzielczości) jest w [`materialy/klonca80/`](../materialy/klonca80/README.md).
 
 | Data | Wpis |
 |---|---|

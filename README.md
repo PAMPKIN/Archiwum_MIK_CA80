@@ -1,57 +1,71 @@
 # Archiwum MIK CA80
 
-Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80 (U880), zaprojektowanym przez **Stanisława Gardynika** i sprzedawanym przez jego firmę MIK jako zestaw do samodzielnego montażu od 1984 r., razem z serią zeszytów MIK uczących elektroniki i programowania. Archiwum gromadzi w jednym miejscu książki, schematy, obrazy ROM, programy, zdjęcia i odnośniki rozproszone po forach, blogach i repozytoriach.
+Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80 (U880), zaprojektowanym przez **Stanisława Gardynika** i sprzedawanym przez jego firmę MIK jako zestaw do samodzielnego montażu od 1984 r., razem z serią zeszytów MIK uczących elektroniki i programowania.
 
-## Co tu jest
+Archiwum zbiera w jednym miejscu to, co dotąd było rozproszone po forach, blogach i repozytoriach: książki, schematy, obrazy ROM, programy, zdjęcia, filmy i odnośniki – z zachowaniem informacji, skąd każdy plik pochodzi.
 
-| Katalog / plik | Zawartość |
+## Od czego zacząć
+
+| Szukasz… | Zajrzyj do |
 |---|---|
-| [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK01–MIK11 (pełna i zmniejszona rozdzielczość), MIK05B (schematy starego CA80), MIK08 (listing monitora, dwie wersje). Skany w wysokiej rozdzielczości jako wieloczęściowy RAR: `materialy/elektroda/*CA80_MIK_part*.rar`. |
-| [`rom/`](rom) | 12 obrazów EPROM: monitor CA80 (kilka wersji), C800, C930, warianty z RTC, ROM klonu CloneFactory – z opisem i sumami SHA-1. |
-| [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów (bienata, Zegar/CloneFactory, technic0, andrzejlisek, Kris Sekula, lskrzypczak, Roman-tor…) – wszystkie jako forki na tym koncie + skrypt klonujący. |
-| [`katalog/elektroda.md`](katalog/elektroda.md) | 113 załączników z wątku „komputer MIK CA80 – reanimacja” (schematy, ROM-y, skany MIK, nagrania kaset, RS-232…). |
-| [`katalog/microgeek.md`](katalog/microgeek.md) | 38 tematów i 113 załączników z microgeek.eu (MikSID, CA82, magnetofon, LCD, flash, SDCC…). |
-| [`katalog/klonca80-blog.md`](katalog/klonca80-blog.md) | Spis 114 wpisów bloga Sławka Zegara „Klon CA80”. |
-| [`katalog/bienata.md`](katalog/bienata.md) | Strona taszy/bienaty o CA80 i lista zeszytów MIK01–MIK11. |
-| [`katalog/youtube.md`](katalog/youtube.md) | 17 filmów o CA80. |
-| [`katalog/inne.md`](katalog/inne.md) | Artykuły, Hackaday, Hackster i inne odnośniki. |
-| [`materialy/bienata/`](materialy/bienata) | Kopia stron bienaty o CA80: HTML, ok. 430 zdjęć, nagrania audio. |
-| [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga Klon CA80: każdy wpis jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)). |
-| [`materialy/elektroda/`](materialy/elektroda), [`materialy/microgeek/`](materialy/microgeek) | Załączniki z forów: schematy, zrzuty ROM, źródła, Gerbery, nagrania kaset. Nazwa pliku zaczyna się od numeru posta (elektroda) lub tematu i załącznika (microgeek) – opis w [`katalog/`](katalog). |
-| [`narzedzia/`](narzedzia) | `pobierz.py` – pobiera skatalogowane pliki; `importuj_pobrane.py` – rozkłada pliki pobrane przeglądarką; `manifest.csv` – lista plików; `klonuj_zrodla.sh` – klonuje repozytoria źródłowe. |
+| Książek MIK01–MIK11 | [`dokumentacja/MIK/`](dokumentacja/MIK) – spis z tytułami |
+| Schematów | [`materialy/elektroda/13003961_schematy_ca80.pdf`](materialy/elektroda/13003961_schematy_ca80.pdf) (stary CA80), [MIK05B](dokumentacja/MIK/MIK05B.pdf), [MIK290](materialy/microgeek/t2227_12014_CA80_MIK290_schemat.pdf) |
+| Monitora CA80 (EPROM) | [`rom/`](rom) – 12 obrazów z opisem i sumami, listing w [MIK08](dokumentacja/MIK) |
+| Emulatora | [technic0/CA80](https://github.com/PAMPKIN/ca80-technic0-CA80) (Python), [andrzejlisek/CA80](https://github.com/PAMPKIN/ca80-andrzejlisek-CA80) (C++/Qt) |
+| Budowy klonu | [CloneFactory](https://github.com/PAMPKIN/ca80-ZegarNotAvailable-CloneFactory) i [blog Klon CA80](materialy/klonca80/README.md) Sławka Zegara |
+| Programów w asemblerze i C | [bienata/CA80](https://github.com/PAMPKIN/ca80-bienata-CA80), [bienata/CA80_sdcc](https://github.com/PAMPKIN/ca80-bienata-CA80_sdcc), [`materialy/microgeek/`](materialy/microgeek) |
 
-## Pobieranie brakujących plików
+## Zawartość
 
-Katalogi z `katalog/` zawierają linki do każdego pliku oraz miejsce, w które trafi on w archiwum. Żeby je ściągnąć:
+| Katalog | Zawartość | Plików |
+|---|---|---|
+| [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK01–MIK11 (pełna i zmniejszona rozdzielczość), MIK05B, MIK08 w kilku wersjach | 22 |
+| [`rom/`](rom) | Obrazy EPROM: monitor CA80 w kilku wersjach, C800, C930, warianty z RTC, ROM klonu CloneFactory | 12 |
+| [`materialy/elektroda/`](materialy/elektroda) | Załączniki z wątku [„komputer MIK CA80 – reanimacja”](https://www.elektroda.pl/rtvforum/topic2697585.html): schematy, zrzuty ROM, źródła, nagrania kaset, RS-232, skany MIK w RAR. Nazwa zaczyna się od numeru posta. | 94 (+19 skanów MIK) |
+| [`materialy/microgeek/`](materialy/microgeek) | Załączniki z 38 tematów na [microgeek.eu](https://microgeek.eu): MikSID, CA82, magnetofon, LCD, flash, SDCC, Gerbery płytek. Nazwa: `t<temat>_<załącznik>_…`. | 113 |
+| [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga [Klon CA80](https://klonca80.blogspot.com/): 114 wpisów jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)) | 601 |
+| [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio | 445 |
+| [`materialy/youtube/`](materialy/youtube) | Kopie 17 filmów o CA80 z metadanymi i napisami (o ile były) | – |
+| [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów – forki na tym koncie z opisem i zarchiwizowanym commitem | – |
+| [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
+| [`narzedzia/`](narzedzia) | Skrypty, którymi archiwum zostało zebrane i którymi można je odświeżyć | – |
+| `SHA256SUMS` | Sumy kontrolne wszystkich plików w `dokumentacja/`, `materialy/` i `rom/` | – |
+
+## Pobranie archiwum
+
+Repozytorium ma ok. 2 GB. Najszybciej pobrać tylko najnowszą wersję:
 
 ```bash
-python3 narzedzia/pobierz.py --zrodlo bienata      # strona bienaty: HTML, zdjęcia, audio
-python3 narzedzia/pobierz.py --zrodlo klonca80     # blog: wpisy + zdjęcia w pełnej rozdzielczości
-python3 narzedzia/pobierz.py --zrodlo elektroda --cookies cookies.txt   # wymaga zalogowania
-python3 narzedzia/pobierz.py --zrodlo microgeek --cookies cookies.txt
-python3 narzedzia/pobierz.py --zrodlo youtube      # wymaga yt-dlp
-./narzedzia/klonuj_zrodla.sh                       # repozytoria GitHub do zrodla/
+git clone --depth 1 https://github.com/PAMPKIN/Archiwum_MIK_CA80
+cd Archiwum_MIK_CA80
+sha256sum -c SHA256SUMS --quiet    # sprawdzenie plików
+./narzedzia/klonuj_zrodla.sh       # opcjonalnie: 19 repozytoriów źródłowych do zrodla/
 ```
 
-Zamiast eksportu ciasteczek można też pobrać załączniki zalogowaną przeglądarką pod nazwami `ca80_<źródło>_<id>__<nazwa>` i rozłożyć je do archiwum poleceniem `python3 narzedzia/importuj_pobrane.py [folder]` (domyślnie folder Pobrane).
+## Odświeżanie archiwum
 
-`cookies.txt` to ciasteczka zalogowanej sesji wyeksportowane z przeglądarki w formacie Netscape; plik jest w `.gitignore`. Skrypt na koniec tworzy `SHA256SUMS`.
+`narzedzia/manifest.csv` zawiera listę wszystkich plików z forów i YouTube z adresem źródła i miejscem w archiwum. Brakujące pliki dociąga `narzedzia/pobierz.py`:
 
-Uwaga na rozmiar: pełne skany MIK z elektrody to ok. 1 GB (trzy wersje tego samego kompletu). Pojedyncze pliki mieszczą się w limicie GitHuba (100 MB), ale całość warto przejrzeć przed wypchnięciem i ewentualnie zostawić tylko wersję pełnej rozdzielczości.
+```bash
+python3 narzedzia/pobierz.py --zrodlo bienata
+python3 narzedzia/pobierz.py --zrodlo klonca80
+python3 narzedzia/pobierz.py --zrodlo elektroda --cookies cookies.txt   # wymaga zalogowania
+python3 narzedzia/pobierz.py --zrodlo microgeek --cookies cookies.txt   # wymaga zalogowania
+python3 narzedzia/pobierz.py --zrodlo youtube                           # wymaga yt-dlp
+```
 
-## Stan archiwum
+`cookies.txt` to ciasteczka zalogowanej sesji wyeksportowane z przeglądarki (format Netscape); plik jest w `.gitignore`. Zamiast tego można pobrać załączniki zalogowaną przeglądarką pod nazwami `ca80_<źródło>_<id>__<nazwa>` i rozłożyć je poleceniem `python3 narzedzia/importuj_pobrane.py [folder]`.
 
-- [x] Repozytoria GitHub: 19 znalezionych, wszystkie skopiowane jako forki – [`zrodla/README.md`](zrodla/README.md).
-- [x] Obrazy ROM i skany MIK05B/MIK08 w repozytorium.
-- [x] Pełne katalogi: elektroda, microgeek, klonca80, bienata, YouTube.
-- [x] Załączniki z elektrody (113, w tym skany MIK01–MIK11 w dwóch rozdzielczościach) i microgeeka (113).
-- [x] Kopia stron bienaty i bloga klonca80 ze zdjęciami (ok. 30 plików ze strony bienaty serwer już nie udostępnia).
-- [ ] Kopie filmów YouTube.
+## Czego brakuje
+
+- Ok. 30 zdjęć i plików ze strony bienaty, których serwer już nie udostępnia (część może być w [Wayback Machine](https://web.archive.org/web/*/bienata.kabema.waw.pl/*)).
+- Pozostałe wątki o CA80 na elektroda.pl i archiwalne artykuły prasowe – lista w [`katalog/inne.md`](katalog/inne.md).
+- Plik `materialy/elektroda/16458494_Wysyacz_9600.exe` to archiwalny program dla Windows z forum – nie był sprawdzany ani uruchamiany.
 
 ## Prawa autorskie
 
-Zeszyty MIK, schematy i oprogramowanie monitora CA80 są dziełami Stanisława Gardynika / firmy MIK. Materiały z repozytoriów i blogów należą do ich autorów i są objęte licencjami podanymi w źródłach (np. CloneFactory i technic0 – MIT, andrzejlisek – GPL-3.0). Archiwum ma charakter historyczny i niekomercyjny; jeśli jesteś właścicielem praw i chcesz usunięcia materiału, otwórz issue.
+Zeszyty MIK, schematy i oprogramowanie monitora CA80 są dziełami Stanisława Gardynika / firmy MIK. Pozostałe materiały należą do ich autorów i są objęte licencjami podanymi w źródłach (np. CloneFactory i technic0 – MIT, andrzejlisek – GPL-3.0). Archiwum ma charakter historyczny i niekomercyjny; jeśli jesteś właścicielem praw i chcesz usunięcia materiału, otwórz [issue](https://github.com/PAMPKIN/Archiwum_MIK_CA80/issues).
 
 ## Podziękowania
 
-Materiały zebrali i udostępnili przede wszystkim: Sławek Zegar (CloneFactory, blog Klon CA80), tasza/bienata, damik i uczestnicy wątku na elektroda.pl, Andrzej Lisek, Przemek Jaworski (technic0), Kris Sekula, Łukasz Skrzypczak, Roman-tor, kecajtop, Stefan Woronkiewicz.
+Materiały zebrali i udostępnili: Sławek Zegar (CloneFactory, blog Klon CA80), tasza/bienata, damik i pozostali uczestnicy wątku na elektroda.pl, użytkownicy microgeek.eu, Andrzej Lisek oraz autorzy repozytoriów technic0, Kris-Sekula, lskrzypczak, Roman-tor, kecajtop i stewor.

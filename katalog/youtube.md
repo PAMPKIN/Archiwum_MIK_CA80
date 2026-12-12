@@ -1,6 +1,6 @@
 # Filmy YouTube o CA80
 
-Lista zebrana z wyszukiwarki YouTube (grudzień 2026). Kopie filmów można pobrać `narzedzia/pobierz.py --zrodlo youtube` (wymaga `yt-dlp`).
+Lista zebrana z wyszukiwarki YouTube (grudzień 2026). Kopie filmów (720p, z miniaturą, metadanymi i napisami, jeśli były) są w `materialy/youtube/<id>/`.
 
 | Film | Kanał | Opublikowano (wg YouTube) |
 |---|---|---|

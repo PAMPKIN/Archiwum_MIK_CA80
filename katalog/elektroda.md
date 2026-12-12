@@ -2,7 +2,7 @@
 
 Wątek: https://www.elektroda.pl/rtvforum/topic2697585.html (17 stron, od 2013 r.)
 
-Załączniki wymagają zalogowania na elektroda.pl. Kolumna **Plik w archiwum** pokazuje, gdzie trafi kopia po uruchomieniu `narzedzia/pobierz.py`.
+Oryginalne załączniki wymagają zalogowania na elektroda.pl. Wszystkie są skopiowane do archiwum – kolumna **Plik w archiwum** pokazuje, gdzie.
 
 Uwaga: pliki `01.pdf … 11.pdf` to zeszyty MIK01–MIK11 (09A = MIK09A). Ten sam zestaw występuje w trzech wersjach: zmniejszonej, pełnej i jako wieloczęściowy RAR.
 
