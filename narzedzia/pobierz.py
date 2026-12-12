@@ -139,7 +139,7 @@ def zrodlo_klonca80(op):
         for i, src in enumerate(p.img):
             if "googleusercontent" not in src and "bp.blogspot" not in src:
                 continue
-            duzy = re.sub(r"/s\d+(-[a-z0-9-]+)?/", "/s0/", src)  # oryginalna rozdzielczość
+            duzy = re.sub(r"/(s\d+|w\d+-h\d+)(-[a-z0-9-]+)?/", "/s0/", src)  # oryginalna rozdzielczość
             roz = os.path.splitext(urllib.parse.urlparse(src).path)[1] or ".jpg"
             cel = f"{katalog}/img_{i:03d}{roz}"
             if pobierz(op, duzy, cel) or pobierz(op, src, cel):
