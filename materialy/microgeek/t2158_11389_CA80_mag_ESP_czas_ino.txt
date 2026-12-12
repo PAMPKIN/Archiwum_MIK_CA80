@@ -1,0 +1,82 @@
+#include <ESP8266WiFi.h>
+#include <WifiUDP.h>
+#include <ESP8266WiFiMulti.h>
+ESP8266WiFiMulti wifiMulti;
+#include <NTPClient.h>
+#include <Time.h>
+#include <TimeLib.h>
+#include <Timezone.h>
+// Define NTP properties
+#define NTP_OFFSET   60 * 60      // In seconds
+#define NTP_INTERVAL 60 * 1000    // In miliseconds
+#define NTP_ADDRESS  "pl.pool.ntp.org"  // change this to whatever pool is closest (see ntp.org)
+
+// Set up the NTP UDP client
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, NTP_ADDRESS, NTP_OFFSET, NTP_INTERVAL);
+
+void setup()
+{
+  Serial.begin(9600); // most ESP-01's use 115200 but this could vary
+}
+
+void loop()
+{
+  if (Serial.available())
+  {
+    char i = Serial.read();
+    if (( i == 't') || (i == 'T'))
+      czas();
+  }
+}
+void czas()
+{
+  timeClient.begin();   // Start the NTP UDP client
+
+  // Connect to wifi
+  WiFi.mode(WIFI_STA);
+  wifiMulti.addAP(ssid, password");
+  wifiMulti.addAP("ssid, password");
+  wifiMulti.addAP("ssid, password");
+  /*WiFi.begin(ssid, password);
+     while (WiFi.status() != WL_CONNECTED)
+    {
+        Serial.print(".");
+        delay(500);
+    }*/
+  while ( wifiMulti.run() != WL_CONNECTED )
+  {
+    delay(500);
+  }
+  // update the NTP client and get the UNIX UTC timestamp
+  timeClient.update();
+  unsigned long epochTime =  timeClient.getEpochTime();
+
+  // convert received time stamp to time_t object
+  time_t local, utc;
+  utc = epochTime;
+
+  // Then convert the UTC UNIX timestamp to local time
+  TimeChangeRule usEDT = {"EDT", Last, Sun, Mar, 2, +60};  //UTC - 5 hours - change this as needed
+  TimeChangeRule usEST = {"EST", Last, Sun, Oct, 4, -0};   //UTC - 6 hours - change this as needed
+  Timezone usEastern(usEDT, usEST);
+  local = usEastern.toLocal(utc);
+  /* Wysy³am czas */
+
+  wyslij(second(local));
+  wyslij(minute(local));
+  wyslij(hour(local));
+  byte wd = (weekday(local));
+  byte wdm = (1 + ((wd > 1) * (8 - wd)));
+  wyslij(wdm);
+  wyslij(day(local));
+  wyslij(month(local));
+  wyslij(year(local) - 2000);
+}
+
+void wyslij(int x)
+{
+  if (x<10)
+  Serial.print('0');
+  Serial.print(x);
+}

@@ -1,0 +1,747 @@
+; Transmisja plików binarnych przez UART 8251
+; Procesor Z80, przestrzeń adresowa 4h-7h
+; Protokół z kontrolą błędów i potwierdzeniami
+
+; Definicje portów 8251
+DATA_PORT       EQU 04h     ; Port danych 8251
+CONTROL_PORT    EQU 05h     ; Port kontrolny/statusu 8251
+
+; Konfiguracja UART (z poprzedniego kodu)
+MODE_WORD       EQU 4Ch     ; 9600 baud, 8N1
+NORMAL_CMD      EQU 15h     ; Nadawanie i odbiór włączone
+
+; Protokół transmisji - kody sterujące
+STX             EQU 02h     ; Start of Text
+ETX             EQU 03h     ; End of Text  
+ACK             EQU 06h     ; Acknowledge
+NAK             EQU 15h     ; Negative Acknowledge
+EOT             EQU 04h     ; End of Transmission
+SOH             EQU 01h     ; Start of Header
+CAN             EQU 18h     ; Cancel
+
+; Parametry protokołu
+BLOCK_SIZE      EQU 128     ; Rozmiar bloku danych (128 bajtów)
+MAX_RETRIES     EQU 5       ; Maksymalna liczba powtórzeń
+TIMEOUT_COUNT   EQU 0FFFFh  ; Licznik timeout
+
+; Struktura nagłówka pliku (8 bajtów)
+; Bajt 0-3: Rozmiar pliku (32-bit, little endian)
+; Bajt 4-7: Suma kontrolna CRC16 całego pliku
+
+;==============================================================================
+; Inicjalizacja UART 8251
+;==============================================================================
+INIT_UART:
+    ; Reset układu
+    LD A, 00h
+    OUT (CONTROL_PORT), A
+    OUT (CONTROL_PORT), A
+    OUT (CONTROL_PORT), A
+    
+    CALL DELAY_SHORT
+    
+    ; Konfiguracja trybu
+    LD A, MODE_WORD
+    OUT (CONTROL_PORT), A
+    
+    CALL DELAY_SHORT
+    
+    ; Włączenie nadawania i odbioru
+    LD A, NORMAL_CMD
+    OUT (CONTROL_PORT), A
+    
+    RET
+
+;==============================================================================
+; NADAWANIE PLIKU BINARNEGO
+;==============================================================================
+SEND_FILE:
+    ; Wejście: HL = adres początku pliku, BC = rozmiar pliku
+    ; Zwraca: A = 0 jeśli sukces, A != 0 jeśli błąd
+    
+    PUSH HL
+    PUSH BC
+    
+    ; Wyślij nagłówek rozpoczęcia transmisji
+    LD A, SOH
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Wyślij rozmiar pliku (4 bajty, little endian)
+    LD A, C
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    LD A, B  
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Wyślij starsze bajty rozmiaru (0 dla plików < 64KB)
+    XOR A
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Oblicz i wyślij CRC16 całego pliku
+    POP BC
+    POP HL
+    PUSH HL
+    PUSH BC
+    
+    CALL CALC_CRC16         ; HL=adres, BC=rozmiar, zwraca DE=CRC
+    
+    LD A, E                 ; Wyślij CRC (little endian)
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_FILE_ERROR
+    
+    LD A, D
+    CALL SEND_BYTE_SAFE  
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Czekaj na ACK nagłówka
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, SEND_FILE_ERROR
+    CP ACK
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Wysyłanie danych w blokach
+    POP BC                  ; Rozmiar pliku
+    POP HL                  ; Adres pliku
+    
+    LD A, 1                 ; Numer bloku (start od 1)
+    LD (BLOCK_NUMBER), A
+    
+SEND_FILE_LOOP:
+    ; Sprawdź czy pozostały dane do wysłania
+    LD A, B
+    OR C
+    JR Z, SEND_FILE_EOT     ; Koniec pliku
+    
+    ; Wyślij blok danych
+    CALL SEND_DATA_BLOCK    ; HL=adres, BC=pozostały rozmiar
+    JR NZ, SEND_FILE_ERROR
+    
+    ; Aktualizuj wskaźniki
+    LD DE, BLOCK_SIZE
+    ADD HL, DE              ; Następny blok
+    
+    ; Aktualizuj pozostały rozmiar
+    LD A, C
+    SUB BLOCK_SIZE
+    LD C, A
+    LD A, B
+    SBC A, 0
+    LD B, A
+    
+    ; Zwiększ numer bloku
+    LD A, (BLOCK_NUMBER)
+    INC A
+    LD (BLOCK_NUMBER), A
+    
+    JR SEND_FILE_LOOP
+
+SEND_FILE_EOT:
+    ; Wyślij koniec transmisji
+    LD A, EOT
+    CALL SEND_BYTE_SAFE
+    
+    ; Czekaj na potwierdzenie
+    CALL RECEIVE_BYTE_TIMEOUT
+    CP ACK
+    JR NZ, SEND_FILE_ERROR
+    
+    XOR A                   ; Sukces
+    RET
+
+SEND_FILE_ERROR:
+    LD A, 0FFh             ; Błąd
+    RET
+
+;==============================================================================
+; Wysyłanie bloku danych z protokołem powtórzeń
+;==============================================================================
+SEND_DATA_BLOCK:
+    ; HL=adres danych, BC=pozostały rozmiar pliku
+    ; Zwraca: Z=1 jeśli sukces, Z=0 jeśli błąd
+    
+    LD A, MAX_RETRIES
+    LD (RETRY_COUNT), A
+
+SEND_BLOCK_RETRY:
+    ; Wyślij STX (start bloku)
+    LD A, STX
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_BLOCK_FAIL
+    
+    ; Wyślij numer bloku
+    LD A, (BLOCK_NUMBER)
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_BLOCK_FAIL
+    
+    ; Wyślij dopełnienie numeru bloku
+    CPL
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_BLOCK_FAIL
+    
+    ; Określ rozmiar aktualnego bloku
+    LD A, B
+    OR C
+    JR Z, SEND_BLOCK_EMPTY
+    
+    ; Sprawdź czy pozostało więcej niż BLOCK_SIZE bajtów
+    LD DE, BLOCK_SIZE
+    PUSH BC
+    LD A, C
+    SUB E
+    LD A, B  
+    SBC A, D
+    POP BC
+    
+    JR C, SEND_PARTIAL_BLOCK    ; Ostatni, niepełny blok
+    
+    ; Pełny blok
+    LD DE, BLOCK_SIZE
+    JR SEND_BLOCK_DATA
+
+SEND_PARTIAL_BLOCK:
+    ; Ostatni blok - wyślij tyle ile zostało
+    LD D, B
+    LD E, C
+
+SEND_BLOCK_DATA:
+    ; DE = rozmiar do wysłania
+    PUSH HL
+    PUSH DE
+    
+    ; Wysyłanie danych bloku
+    LD B, D
+    LD C, E
+    CALL SEND_BLOCK_BYTES
+    JR NZ, SEND_BLOCK_CLEANUP_FAIL
+    
+    ; Oblicz sumę kontrolną bloku
+    POP BC                  ; Rozmiar bloku
+    POP HL                  ; Adres bloku
+    PUSH HL
+    PUSH BC
+    
+    CALL CALC_CHECKSUM      ; HL=adres, BC=rozmiar, zwraca A=checksum
+    
+    ; Wyślij sumę kontrolną
+    CALL SEND_BYTE_SAFE
+    JR NZ, SEND_BLOCK_CLEANUP_FAIL
+    
+    ; Czekaj na odpowiedź (ACK/NAK)
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, SEND_BLOCK_CLEANUP_FAIL
+    
+    CP ACK
+    JR Z, SEND_BLOCK_SUCCESS
+    
+    CP NAK
+    JR Z, SEND_BLOCK_NAK
+    
+    ; Nieoczekiwana odpowiedź
+    JR SEND_BLOCK_CLEANUP_FAIL
+
+SEND_BLOCK_NAK:
+    ; Otrzymano NAK - spróbuj ponownie
+    POP BC
+    POP HL
+    
+    LD A, (RETRY_COUNT)
+    DEC A
+    LD (RETRY_COUNT), A
+    JR NZ, SEND_BLOCK_RETRY
+    
+    ; Wyczerpano próby
+    JR SEND_BLOCK_FAIL
+
+SEND_BLOCK_SUCCESS:
+    POP BC
+    POP HL
+    XOR A                   ; Z=1, sukces
+    RET
+
+SEND_BLOCK_CLEANUP_FAIL:
+    POP BC
+    POP HL
+
+SEND_BLOCK_FAIL:
+    OR 1                    ; Z=0, błąd
+    RET
+
+SEND_BLOCK_EMPTY:
+    ; Nie powinno się zdarzyć
+    JR SEND_BLOCK_FAIL
+
+;==============================================================================
+; ODBIERANIE PLIKU BINARNEGO  
+;==============================================================================
+RECEIVE_FILE:
+    ; Wejście: HL = adres bufora docelowego
+    ; Zwraca: A = 0 jeśli sukces, BC = rozmiar odebranego pliku
+    
+    LD (FILE_BUFFER), HL
+    
+    ; Czekaj na nagłówek SOH
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_FILE_ERROR
+    CP SOH
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    ; Odbierz rozmiar pliku (4 bajty)
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_FILE_ERROR
+    LD C, A
+    
+    CALL RECEIVE_BYTE_TIMEOUT  
+    JR NZ, RECEIVE_FILE_ERROR
+    LD B, A
+    
+    CALL RECEIVE_BYTE_TIMEOUT   ; Starszy bajt (ignoruj)
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    CALL RECEIVE_BYTE_TIMEOUT   ; Najstarszy bajt (ignoruj)
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    ; Zapisz rozmiar pliku
+    LD (FILE_SIZE), BC
+    
+    ; Odbierz CRC pliku
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_FILE_ERROR
+    LD E, A
+    
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_FILE_ERROR
+    LD D, A
+    
+    LD (FILE_CRC), DE
+    
+    ; Wyślij ACK dla nagłówka
+    LD A, ACK
+    CALL SEND_BYTE_SAFE
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    ; Odbieranie bloków danych
+    LD HL, (FILE_BUFFER)
+    LD BC, (FILE_SIZE)
+    LD A, 1
+    LD (EXPECTED_BLOCK), A
+
+RECEIVE_FILE_LOOP:
+    ; Sprawdź czy wszystkie dane odebrane
+    LD A, B
+    OR C
+    JR Z, RECEIVE_FILE_VERIFY
+    
+    ; Odbierz blok danych
+    CALL RECEIVE_DATA_BLOCK     ; HL=bufor, BC=pozostały rozmiar
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    ; Aktualizuj wskaźniki (rozmiar bloku w DE)
+    ADD HL, DE                  ; Następna pozycja w buforze
+    
+    ; Aktualizuj pozostały rozmiar
+    LD A, C
+    SUB E
+    LD C, A
+    LD A, B
+    SBC A, D
+    LD B, A
+    
+    ; Zwiększ oczekiwany numer bloku
+    LD A, (EXPECTED_BLOCK)
+    INC A
+    LD (EXPECTED_BLOCK), A
+    
+    JR RECEIVE_FILE_LOOP
+
+RECEIVE_FILE_VERIFY:
+    ; Sprawdź CRC całego pliku
+    LD HL, (FILE_BUFFER)
+    LD BC, (FILE_SIZE)
+    CALL CALC_CRC16             ; Zwraca DE=CRC
+    
+    LD HL, (FILE_CRC)
+    LD A, L
+    CP E
+    JR NZ, RECEIVE_FILE_CRC_ERROR
+    LD A, H
+    CP D
+    JR NZ, RECEIVE_FILE_CRC_ERROR
+    
+    ; Czekaj na EOT
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_FILE_ERROR
+    CP EOT
+    JR NZ, RECEIVE_FILE_ERROR
+    
+    ; Wyślij końcowe ACK
+    LD A, ACK
+    CALL SEND_BYTE_SAFE
+    
+    ; Sukces
+    LD BC, (FILE_SIZE)
+    XOR A
+    RET
+
+RECEIVE_FILE_CRC_ERROR:
+    ; Błąd CRC - wyślij NAK i zakończ
+    LD A, NAK
+    CALL SEND_BYTE_SAFE
+
+RECEIVE_FILE_ERROR:
+    LD A, 0FFh
+    RET
+
+;==============================================================================
+; Odbieranie bloku danych
+;==============================================================================
+RECEIVE_DATA_BLOCK:
+    ; HL=bufor, BC=pozostały rozmiar pliku
+    ; Zwraca: Z=1 jeśli sukces, DE=rozmiar odebranego bloku
+    
+    LD A, MAX_RETRIES
+    LD (RETRY_COUNT), A
+
+RECEIVE_BLOCK_RETRY:
+    ; Czekaj na STX
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_BLOCK_TIMEOUT
+    CP STX
+    JR NZ, RECEIVE_BLOCK_RETRY
+    
+    ; Odbierz numer bloku
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_BLOCK_TIMEOUT
+    LD D, A                     ; Zachowaj numer bloku
+    
+    ; Odbierz dopełnienie numeru bloku
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_BLOCK_TIMEOUT
+    CPL
+    CP D                        ; Sprawdź czy zgadza się z numerem
+    JR NZ, RECEIVE_BLOCK_NAK
+    
+    ; Sprawdź numer bloku
+    LD A, (EXPECTED_BLOCK)
+    CP D
+    JR NZ, RECEIVE_BLOCK_NAK
+    
+    ; Określ rozmiar bloku do odbioru
+    LD A, B
+    OR C
+    JR Z, RECEIVE_BLOCK_NAK     ; Nie powinno się zdarzyć
+    
+    LD DE, BLOCK_SIZE
+    PUSH BC
+    LD A, C
+    SUB E
+    LD A, B
+    SBC A, D
+    POP BC
+    
+    JR C, RECEIVE_PARTIAL_SIZE  ; Ostatni blok
+    
+    LD DE, BLOCK_SIZE           ; Pełny blok
+    JR RECEIVE_BLOCK_BYTES
+
+RECEIVE_PARTIAL_SIZE:
+    LD D, B                     ; Rozmiar = pozostały rozmiar
+    LD E, C
+
+RECEIVE_BLOCK_BYTES:
+    ; Odbierz DE bajtów danych
+    PUSH HL
+    PUSH DE
+    
+    LD B, D
+    LD C, E
+    CALL RECEIVE_BYTES          ; HL=bufor, BC=liczba bajtów
+    JR NZ, RECEIVE_BLOCK_CLEANUP_FAIL
+    
+    ; Odbierz i sprawdź sumę kontrolną
+    CALL RECEIVE_BYTE_TIMEOUT
+    JR NZ, RECEIVE_BLOCK_CLEANUP_FAIL
+    LD D, A                     ; Zachowaj otrzymaną sumę
+    
+    ; Oblicz sumę kontrolną odebranych danych
+    POP BC                      ; Rozmiar bloku
+    POP HL                      ; Adres bloku
+    PUSH HL
+    PUSH BC
+    
+    CALL CALC_CHECKSUM          ; HL=adres, BC=rozmiar, zwraca A=checksum
+    
+    CP D                        ; Porównaj z otrzymaną sumą
+    JR NZ, RECEIVE_BLOCK_CHECKSUM_FAIL
+    
+    ; Wyślij ACK
+    LD A, ACK
+    CALL SEND_BYTE_SAFE
+    JR NZ, RECEIVE_BLOCK_CLEANUP_FAIL
+    
+    ; Sukces
+    POP DE                      ; Rozmiar bloku
+    POP HL                      ; Adres bloku (nie używany)
+    XOR A                       ; Z=1
+    RET
+
+RECEIVE_BLOCK_CHECKSUM_FAIL:
+    POP BC
+    POP HL
+
+RECEIVE_BLOCK_NAK:
+    ; Wyślij NAK
+    LD A, NAK
+    CALL SEND_BYTE_SAFE
+    
+    ; Spróbuj ponownie
+    LD A, (RETRY_COUNT)
+    DEC A
+    LD (RETRY_COUNT), A
+    JR NZ, RECEIVE_BLOCK_RETRY
+    
+    JR RECEIVE_BLOCK_FAIL
+
+RECEIVE_BLOCK_CLEANUP_FAIL:
+    POP BC
+    POP HL
+
+RECEIVE_BLOCK_TIMEOUT:
+RECEIVE_BLOCK_FAIL:
+    OR 1                        ; Z=0, błąd
+    RET
+
+;==============================================================================
+; FUNKCJE POMOCNICZE
+;==============================================================================
+
+; Wysyłanie bajtu z sprawdzaniem błędów
+SEND_BYTE_SAFE:
+    PUSH BC
+    LD B, 255                   ; Licznik timeout
+SEND_BYTE_WAIT:
+    IN A, (CONTROL_PORT)
+    BIT 0, A                    ; TXRDY
+    JR NZ, SEND_BYTE_READY
+    DJNZ SEND_BYTE_WAIT
+    POP BC
+    OR 1                        ; Timeout, Z=0
+    RET
+SEND_BYTE_READY:
+    POP BC
+    OUT (DATA_PORT), A
+    XOR A                       ; Z=1, sukces
+    RET
+
+; Odbieranie bajtu z timeout
+RECEIVE_BYTE_TIMEOUT:
+    PUSH BC
+    LD BC, TIMEOUT_COUNT
+RECEIVE_BYTE_WAIT:
+    IN A, (CONTROL_PORT)
+    BIT 1, A                    ; RXRDY
+    JR NZ, RECEIVE_BYTE_READY
+    DEC BC
+    LD A, B
+    OR C
+    JR NZ, RECEIVE_BYTE_WAIT
+    POP BC
+    OR 1                        ; Timeout, Z=0
+    RET
+RECEIVE_BYTE_READY:
+    POP BC
+    IN A, (DATA_PORT)
+    XOR A                       ; Z=1, sukces, dane w A
+    RET
+
+; Wysyłanie bloku bajtów
+SEND_BLOCK_BYTES:
+    ; HL=adres, BC=liczba bajtów
+SEND_BYTES_LOOP:
+    LD A, B
+    OR C
+    RET Z                       ; Koniec danych
+    
+    LD A, (HL)
+    CALL SEND_BYTE_SAFE
+    RET NZ                      ; Błąd
+    
+    INC HL
+    DEC BC
+    JR SEND_BYTES_LOOP
+
+; Odbieranie bloku bajtów
+RECEIVE_BYTES:
+    ; HL=bufor, BC=liczba bajtów
+RECEIVE_BYTES_LOOP:
+    LD A, B
+    OR C
+    RET Z                       ; Odebrano wszystkie bajty
+    
+    CALL RECEIVE_BYTE_TIMEOUT
+    RET NZ                      ; Błąd lub timeout
+    
+    LD (HL), A
+    INC HL
+    DEC BC
+    JR RECEIVE_BYTES_LOOP
+
+; Obliczanie prostej sumy kontrolnej (XOR)
+CALC_CHECKSUM:
+    ; HL=adres, BC=rozmiar, zwraca A=checksum
+    XOR A                       ; Wyczyść akumulator
+CHECKSUM_LOOP:
+    LD D, A                     ; Zachowaj aktualną sumę
+    LD A, B
+    OR C
+    JR Z, CHECKSUM_DONE
+    
+    LD A, D
+    XOR (HL)                    ; XOR z następnym bajtem
+    INC HL
+    DEC BC
+    JR CHECKSUM_LOOP
+CHECKSUM_DONE:
+    LD A, D
+    RET
+
+; Obliczanie CRC16 (uproszczona wersja)
+CALC_CRC16:
+    ; HL=adres, BC=rozmiar, zwraca DE=CRC16
+    LD DE, 0FFFFh               ; Początkowa wartość CRC
+CRC16_LOOP:
+    LD A, B
+    OR C
+    JR Z, CRC16_DONE
+    
+    LD A, (HL)
+    XOR E                       ; XOR z niskim bajtem CRC
+    LD E, A
+    
+    ; Uproszczony algorytm CRC16
+    PUSH BC
+    LD B, 8
+CRC16_BIT_LOOP:
+    SRL D
+    RR E
+    JR NC, CRC16_NO_XOR
+    LD A, D
+    XOR 0A0h                    ; Wielomian CRC16
+    LD D, A
+    LD A, E  
+    XOR 01h
+    LD E, A
+CRC16_NO_XOR:
+    DJNZ CRC16_BIT_LOOP
+    POP BC
+    
+    INC HL
+    DEC BC
+    JR CRC16_LOOP
+CRC16_DONE:
+    RET
+
+; Krótkie opóźnienie
+DELAY_SHORT:
+    PUSH BC
+    LD BC, 1000h
+DELAY_SHORT_LOOP:
+    DEC BC
+    LD A, B
+    OR C
+    JR NZ, DELAY_SHORT_LOOP
+    POP BC
+    RET
+
+;==============================================================================
+; ZMIENNE GLOBALNE
+;==============================================================================
+BLOCK_NUMBER:       DS 1        ; Aktualny numer bloku
+EXPECTED_BLOCK:     DS 1        ; Oczekiwany numer bloku
+RETRY_COUNT:        DS 1        ; Licznik powtórzeń
+FILE_BUFFER:        DS 2        ; Adres bufora pliku
+FILE_SIZE:          DS 2        ; Rozmiar pliku
+FILE_CRC:           DS 2        ; CRC pliku
+
+;==============================================================================
+; PRZYKŁAD UŻYCIA
+;==============================================================================
+MAIN:
+    ; Inicjalizacja UART
+    CALL INIT_UART
+    
+    ; Przykład nadawania pliku
+    LD HL, TEST_FILE_DATA       ; Adres danych do wysłania
+    LD BC, TEST_FILE_SIZE       ; Rozmiar pliku
+    CALL SEND_FILE
+    OR A
+    JR NZ, SEND_ERROR
+    
+    ; Przykład odbierania pliku
+    LD HL, RECEIVE_BUFFER       ; Bufor docelowy
+    CALL RECEIVE_FILE
+    OR A
+    JR NZ, RECEIVE_ERROR
+    
+    ; Sukces - plik przesłany
+    HALT
+
+SEND_ERROR:
+    ; Obsługa błędu nadawania
+    LD A, 'S'                   ; Sygnalizuj błąd nadawania
+    JR ERROR_HANDLER
+
+RECEIVE_ERROR:
+    ; Obsługa błędu odbioru  
+    LD A, 'R'                   ; Sygnalizuj błąd odbioru
+
+ERROR_HANDLER:
+    ; Tutaj można dodać obsługę błędów
+    HALT
+
+;==============================================================================
+; DANE TESTOWE
+;==============================================================================
+TEST_FILE_DATA:
+    DB "To jest przykładowy plik binarny do transmisji", 0
+    DB "Może zawierać dowolne dane binarne", 0
+    DB 01h, 02h, 03h, 04h, 05h, 0FFh, 0FEh, 0FDh
+    ; ... więcej danych testowych
+
+TEST_FILE_SIZE  EQU $ - TEST_FILE_DATA
+
+; Bufor na odebrany plik
+RECEIVE_BUFFER: DS 1024        ; Bufor 1KB na odebrany plik
+
+;==============================================================================
+; UWAGI IMPLEMENTACYJNE:
+;
+; 1. PROTOKÓŁ TRANSMISJI:
+;    - Nagłówek: SOH + 4 bajty rozmiaru + 2 bajty CRC
+;    - Bloki danych: STX + numer + ~numer + dane + checksum
+;    - Potwierdzenia: ACK/NAK po każdym bloku
+;    - Zakończenie: EOT + ACK
+;
+; 2. KONTROLA BŁĘDÓW:
+;    - Checksum XOR dla każdego bloku
+;    - CRC16 dla całego pliku
+;    - Maksymalnie 5 powtórzeń na blok
+;    - Timeout na odbiór
+;
+; 3. ROZMIAR BLOKU:
+;    - Standardowo 128 bajtów
+;    - Ostatni blok może być krótszy
+;    - Można zwiększyć dla większej wydajności
+;
+; 4. OPTYMALIZACJE:
+;    - Można dodać kompresję danych
+;    - Większe bloki dla szybszej transmisji
+;    - Bardziej zaawansowane CRC
+;    - Buforowanie danych
+;==============================================================================

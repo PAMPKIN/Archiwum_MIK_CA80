@@ -1,0 +1,156 @@
+ *HELP*  MikSID v5.0 (C)1987-1990 by "MIK". All rights reserved.
+1. Objasnienia:
+   Hx - pelna informacja o zleceniu x (help)
+   cc,ss,..- dwucyfrowe liczby szesnastkowe (heksadecymalne)
+   ssss,ffff,..- czterocyfrowe liczby szesnastkowe
+   W zleceniach A,B,C,D,F,G,H,K,L,M,O,P,S,W liczby szesnastkowe
+   mozna zastapic wyrazeniami typu:
+   symbol: , symbol:+dd , symbol:-dd  gdzie:
+   symbol - nazwa symbolu w aktualnie dostepnej tablicy symboli
+   dd - liczba dziesietna z zakresu <-99,+99>
+2. Znaczenie klawiszy ^x (CTRL-x)
+   ESC ^C - powrot do DOS-a
+   F1  ^A - wstrzymanie wyswietlania
+   F5  ^D - przerwanie wyswietlania na monitorze (w dowolnej chwili)
+   F7  ^Q - zerowanie biezacego sterownika
+   F8  ^W - zamiana sterownika A: na B: lub B: na A:
+3. Obsluga bufora liniowego MikSID-a
+   TAB ^I - tabulacja
+   BS  ^H - kasowanie ostatniego znaku
+   F2  ^T - przelacznik przedostatniego i ostatniego stanu procesora
+   F3  ^R - odtworzenie poprzedniej linii
+   F4  ^X - kasowanie calej zawartosci bufora
+   F9  ^P - robienie kopii ekranu na drukarce. Wylaczenie przez ponowne ^P
+   F10 ^D - jak ^P lecz zapis do pliku nazwa.PRX
+A - wprowadzanie poprawek w jezyku asemblera od aktualnego PC
+Assss - wprowadzanie poprawek od adresu ssss
+        Po napotkaniu pulapki lub po X bedzie: ssss<=PC
+        Wyjscie z A - poprzez nacisniecie CR przy pustym buforze liniowym.
+A0 - kasowanie tablicy niezdefiniowanych etykiet (wyswietl.przy wyjsciu z A)
+     W JP/JR/CALL mozna uzyc etykiety zdefiniowanej w dalszej czesci
+     np. CALL ET9: - etykiety te wpisywane sa do w/w tabicy (max.24 symbole).
+AW - wyswietlenie adresu WOL (wolne miejsce w RAM dla poprawek)
+AWffff - ustawienie adresu WOL=ffff (ustawienie automatyczne - zlecenie R)
+ Rozkaz CALL/JP *,symbol:: spowoduje skok do adresu WOL (wole miejsce w RAM)
+ Wyjscie z WOL poprzez uzycie ORG lub przez wyjscie ze zlecenia A.
+ Liczby hex. mozna zapisywac w postaci 0FAH,FA,symbol:+/-dd (zob.1.)
+ Parametr n moze byc znakiem ASCII ujetym w " lub ' albo 'x'+/-dd (zob.1)
+ W dyrektywie DB mozna zapisac ciag ASCII ujety w " lub '
+ Opis bledow wyswietlanych w pierwszym znaku linii - zobacz zlecenie H0
+ Litery J i S nie sa bledami.
+B - wyswietlenie kolejnych 11 bajtow w postaci ASCII,HEX,BIN
+Bssss  - wyswietlenie 11 bajtow w ASCII,HEX,BIN od adresu ssss
+         Po napotkaniu pulapki lub wykonaniu T,U bedzie: ssss<=HL
+B,ffff - wyswietlenie obszaru do adresu ffff
+Bssss,ffff - wyswietlenie obszaru <ssss,ffff> w ASCII,HEX,BIN
+Cssss,ffff,dddd - porownanie <ssss,ffff> z obszarem od adr.dddd
+D - wyswietlenie kolejnych 96 bajtow pamieci w postaci HEX
+Dssss  - wyswietlenie 96 bajtow w postaci HEX od adresu ssss
+         Po napotkaniu pulapki lub wykonaniu T,U bedzie: ssss<=HL
+D,ffff - wyswietlenie obszaru do adresu ffff
+Dssss,ffff - wyswietlenie obszaru <ssss,ffff> w postaci HEX
+E - rezerwa
+Fssss,ffff,dd - wypelnienie obszaru <ssss,ffff> stala dd
+G - wykonanie programu w/g aktualnego stanu procesora
+G,bbbb - j.w. z zastawieniem pulapki na bbbb (pulapki dzialaja tylko w RAM!)
+G,bbbb,cccc - j.w. z zastawieniem dwoch pulapek
+Gssss - wykonanie programu od adresu ssss
+Gssss,bbbb - j.w. z zastawieniem pulapki na bbbb
+Gssss,bbbb,cccc - j.w. z zastawieniem dwoch pulapek
+G844  - wywolanie programatora pamieci EPROM - MIK86 [wyjscie F7(^Q)]
+Ha,b - obliczenie szesnastkowej sumy (a+b) i roznicy (a-b)
+Hx   - pelna informacja o zleceniu x (help)
+H0   - opis bledow asemblera liniowego (zlecenie A)
+H1   - wyswietlenie objasnien
+H2   - znaczenie klawiszy ^x (CTRL-x)
+H3   - Obsluga bufora liniowego MikSID-a
+I - wyswietlenie aktualnej nazwy pliku
+Inazwa.typ - deklarowanie nazwy dla zlecen R,V,W,J
+I0 - wylaczenie przerwan w czasie skoku do programu (rozkaz DI)
+I1 - wlaczenie INT w czasie skoku do programu (rozkaz EI) [domyslnie]
+
+
+J  - wylistowanie wewnetrznej tablicy symboli (zob.J:)
+Jz - kasowanie wewnetrznej tablicy symboli
+J: - utworzenie wewnetrznej tablicy symboli na podstawie pliku nazwa.PRN
+J:: - wewnetrzna tablica symboli niedostepna dla zlecenia L
+Jsymbol - wyswietlenie wartosci symbolu "symbol"
+K0  - wywolanie programu demonstracyjnego MSID.DEM
+K1  - wywolanie programu demonstracyjnego x:nazwa.DEM ("x:nazwa"-zobacz I)
+K   - kompresja listingu nazwa.PRN do pliku nazwa.PRW
+Kx  - kompresja nazwa.PRN do pliku x:nazwa.PRW (x=A,B,C...Z)
+K10 - programowa realizacja zlecen T,U (dzialaja tylko w RAM) [domyslnie]
+K11 - sprzetowa realizacja zlecen T,U (dzialaja w RAM i EPROM gdy jest CTC!)
+K20 - nieuwzglednianie procedur CA80 w zleceniu L
+K21 - uwzglednianie procedur CA80 w zleceniu L [domyslnie]
+Kss - ss>50 - programy testujace MikSID-a
+
+L - deasemblacja kolejnych 11 linii programu (zobacz K20,K21)
+Lssss  - deasemblacja 11 linii programu od adresu ssss
+         Po napotkaniu pulapki lub po X bedzie: ssss<=PC
+L,ffff - deasemblacja programu do adresu ffff
+Lssss,ffff - deasemblacja obszaru <ssss,ffff>
+Mssss,ffff,dddd - przesuniecie <ssss,ffff> do obszaru od adresu dddd
+        Przesuwanie jest inteligentne - kazde bedzie poprawne !
+Nnnnn - wykonanie nnnn (HEX) razy petli programu wskazywanej przez PC.
+        PC musi wskazywac rozkaz bezposrednio poprzedzajacy rozkaz
+        wyjscia z petli. STOP z chwila opuszczenia petli lub po
+        wykonaniu nnnn obiegow. Zlecenie dziala wylacznie w RAM.
+N     - jednokrotne wykonanie petli wskazywanej przez PC.
+
+Ossss,ffff,aa,bb,cc,.. - poszukiwanie w obszarze <ssss,ffff>
+                         ciagu aa,bb,cc,..(max.16 bajtow)
+Ossss,ffff,'Ala ma kota' - poszukiwanie ciagu ASCII (max.16 znakow)
+Opppp,kkkk - poszukiwanie zdefiniowanego wyzej ciagu w <pppp,kkkk>
+O   - ponowne poszukiwanie zdefiniowanego ciagu
+Oe  - j.w. z wyswietleniem e bajtow za ciagiem zadanym [e<8]
+
+Pss - przegladanie i modyfikacja portow we/wy od adresu ss
+ -  - cofanie do tylu (wyjscie nielegalnym znakiem)
+Pss,aa,bb.. - wpisanie do portu ss ciagu aa,bb.. z autopowtarzaniem (PPssss)
+P   - ponowne wpisanie ciagu j.w. do portu ss (max.16 bajtow)
+PPssss - ustawienie autopowtarzania na wartosc ssss
+Q   - wlaczenie symulacji klawiatury CA80 bez zmiany autopowtarzania
+Qssss - wlaczenie symulaccji z ustawieniem autopowtarzania na ssss
+Qz  - wylaczenie symulacji klawiatury
+QQx - przeslanie kodu klawisza x do CA80 (dla procedury CSTS)
+      Klawisze legalne: 0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F,G/10,./11,=/12
+      M/13, W/14, X/15, Y/16, Z/17, R/18, S/19, T/1A, U/1B, V/1C
+      P - klawisz puszczony
+R  - ladowanie programu nazwa.COM (zob.I) do CA80 (WOL=ffff zobacz A)
+R: - ladowanie programu do CA80 z utworzeniem wewnetrznej tablicy symboli
+Rnnnn - ladowanie programu nazwa.COM do CA80 od adresu nnnn
+S     - wyswietlenie 8 adresow z wierzcholka stosu
+Sssss - przegladanie i modyfikacja pamieci od adresu ssss
+ -    - cofanie do tylu (wyjscie nielegalnym znakiem)
+Tnnnn - wykonanie nnnn (HEX) rozkazow programu z wyswietleniem
+        stanu procesora po kazdym wykonanym rozkazie (zobacz K10,K11)
+Unnnn - wykonanie nnnn (HEX) rozkazow programu z wyswietleniem
+        stanu procesora po wykonaniu ostatniego rozkazu (zobacz K10,K11)
+
+Vssss,ffff,dddd - ladowanie obszaru <ssss,ffff> z pliku nazwa.typ
+                  do CA80 od adresu dddd
+W - wyswietlenie aktualnego stanu wyswietlacza CA80 na monitorze
+Wssss,ffff - wpis obszaru <ssss,ffff> z CA80 do pliku nazwa.COM
+             (odczyt zleceniem R)
+X  - wyswietlenie stanu wszystkich rejestrow procesora
+Xr - wyswietlenie zawartosci rejestru r z mozliwoscia modyfikacji
+     Znaczniki: C=CY(Z80), Z=Z(Z80), M=S(Z80), E=P/V(Z80), I=H(Z80)
+     CY=1/C CY=0/NC,  Z=1/Z Z=0/NZ,  S=1/M S=0/P,  P=1/PE P=0/PO
+Y  - rezerwa
+Z  - zerowanie wyswietlacza CA80
+Zssss,ffff - obliczenie sumy modulo 256 dla obszaru <ssss,ffff>
+
+
+
+0.Opis bledow asemblera liniowego:
+ A - przekroczony zakres argumentu
+ E - nielegalne PWYS
+ J - akceptowalny skok do nieistniejacej etykiety
+ M - proba podwojnej definicji symbolu
+ O - za duzo argumentow (niewlasciwy koniec linii)
+ S - procedura systemowa CA80
+ U - odwolanie sie do nieistniejacego symbolu
+ W - nielegalny symbol (leg.- max.6 liter lub cyfr zakonczonych ':')
+ X - nielegalny mnemonik
+ Y - nielegalny operand

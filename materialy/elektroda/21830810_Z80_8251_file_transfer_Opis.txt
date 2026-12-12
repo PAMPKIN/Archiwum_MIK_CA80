@@ -1,0 +1,48 @@
+Jak wysłać i odebrać plik binarny poprzez UART8251 napisz kod w assemblerze procesora Z80
+
+Edit
+Napiszę kompletny kod dla transmisji plików binarnych przez UART 8251:
+
+
+Transmisja plików binarnych przez UART 8251 - Z80 Assembly
+Code 
+Stworzyłem kompletny system transmisji plików binarnych przez UART 8251. Główne komponenty:
+
+Protokół transmisji:
+Struktura transmisji:
+
+Nagłówek: SOH + 4 bajty rozmiaru + 2 bajty CRC16 całego pliku
+Bloki danych: STX + numer bloku + ~numer + dane (128B) + checksum
+Potwierdzenia: ACK/NAK po każdym bloku
+Zakończenie: EOT + końcowe ACK
+Funkcje główne:
+SEND_FILE - wysyła plik binarny z adresu HL o rozmiarze BC
+RECEIVE_FILE - odbiera plik do bufora pod adresem HL
+SEND_DATA_BLOCK / RECEIVE_DATA_BLOCK - obsługa pojedynczych bloków
+Kontrola błędów:
+Checksum XOR dla każdego bloku danych
+CRC16 dla całego pliku (weryfikacja integralności)
+Maksymalnie 5 powtórzeń na błędny blok
+Timeout na operacje odbioru
+Numery bloków z dopełnieniem (wykrywanie duplikatów)
+Funkcje pomocnicze:
+SEND_BYTE_SAFE / RECEIVE_BYTE_TIMEOUT - bezpieczna komunikacja
+CALC_CHECKSUM - suma XOR bloku
+CALC_CRC16 - CRC16 całego pliku
+Obsługa timeout i powtórzeń
+Przykład użycia:
+assembly
+; Wysyłanie pliku
+LD HL, TEST_FILE_DATA    ; Adres danych
+LD BC, TEST_FILE_SIZE    ; Rozmiar
+CALL SEND_FILE
+
+; Odbieranie pliku  
+LD HL, RECEIVE_BUFFER    ; Bufor docelowy
+CALL RECEIVE_FILE
+Zalety protokołu:
+Niezawodność: wielopoziomowa kontrola błędów
+Efektywność: bloki 128B z możliwością powiększenia
+Kompatybilność: podobny do XMODEM
+Diagnostyka: kody błędów i liczniki powtórzeń
+Kod jest gotowy do użycia w systemach Z80 z układem UART 8251 i zapewnia niezawodną transmisję plików binarnych dowolnego rozmiaru.

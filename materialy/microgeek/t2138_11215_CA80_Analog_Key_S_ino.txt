@@ -1,0 +1,67 @@
+#include <Wire.h>
+const byte keyCode[] =
+{
+  (0x68),//Z lewa klawiatura
+  (0x66),//C
+  (0x67),//D
+  (0x64),//Y
+  (0x69),//8
+  (0x65),//9
+  (0x61),//X
+  (0x62),//4
+  (0x63),//5
+  (0x33),//W
+  (0x32),//0
+  (0x31),//1
+  (0x57),//E prawa klawiatura
+  (0x56),//F
+  (0x58),//M
+  (0x55),//A
+  (0x59),//B
+  (0x54),//G
+  (0x53),//6
+  (0x52),//7
+  (0x51),//DOT
+  (0x60),//2
+  (0x50),//3
+  (0x30),//CR
+};
+const int keyValue[] =
+{ //wartosci dla kolejnych klawiszy
+  1000, 925, 840, 780, 720, 670, 630, 590, 560, 530, 500, 480
+};
+const byte NoKey = 0xff;   // Wystarczy najstarszy bit :-)
+const byte PCF = 0x20;     //Adres PCF8574A 0x38, dla PCF8574 wpisać 0x20
+byte readKey()
+{
+  for (int k = 0; k < 2; k++) //sprawdzamy dwie klawiatury
+  {
+    int key0 = analogRead(k);
+    if (key0 > 10) //jezeli blisko zera - nie warto tracic czasu
+    {
+      for (int i = 0; i < 12; i++) //kazda po 12 klawiszy
+      {
+        if (key0 > keyValue[i])         //konczymy gdy znaleziony
+          return (keyCode[(i+(k*12))]); //k=0 lewa, k=1 prawa klawiatura 
+      }
+    }
+  }
+  return (NoKey);   // niczego nie wcisnieto :(
+}
+void sendKey (byte k)
+{
+  Wire.beginTransmission(PCF);
+  Wire.write(k);                    //Wysyłamy kod klawisza
+  Wire.endTransmission();
+}
+void setup()
+{
+  Wire.begin();
+}
+
+void loop()
+{
+  byte key = readKey();
+  sendKey(key);
+  delay(100);
+}

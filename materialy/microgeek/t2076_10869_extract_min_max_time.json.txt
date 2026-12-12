@@ -1,0 +1,10 @@
+{
+    max_temp: {
+        date: .aggregations.min_temperature_events.hits.hits[0]._source.localTime,
+        value: .aggregations.min_temperature_events.hits.hits[0]._source.outDoorTemp
+    },
+    min_temp: {
+        date: .aggregations.max_temperature_events.hits.hits[0]._source.localTime,
+        value: .aggregations.max_temperature_events.hits.hits[0]._source.outDoorTemp
+    }
+}

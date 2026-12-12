@@ -1,0 +1,5 @@
+#!/bin/bash
+serialPort="--port=/dev/ttyACM0"
+fast="--speed=400"
+CA80TP="./ca80typer_pc/ca80typer"
+${CA80TP} ${serialPort} ${fast} $1 $2 $3

@@ -1,0 +1,125 @@
+#!/bin/bash
+
+if [[ $1 == "p" ]]; then
+    echo "# wykasowanie pamięci, zlecenie E, zakres c000-c300"
+    echo "# klawisze: [M][E][c000][.][c300][.][00][=]"
+    ./ca80kbd.sh ' --command="mmmmmme.c000.c300.00=" '
+    echo "# wpisanie programiku demo_debug_1 od adresu c000"
+    echo "# klawisze: [M][D][c000][=][31][=][66][=][ff][=]..."
+    ./ca80kbd.sh ' --file=demo_debug_1.hex '
+    sleep 1
+fi
+
+echo "# uruchomienie z pułapką, od adresu c000, breakpoint na c003"
+echo "# klawisze: [M][G][c000][.][c003][=]"
+./ca80kbd.sh ' --command="mmmmmmgc000.c003=" '
+sleep 1
+
+echo "# oglądamy rejestr PC czy CA80 stanęło na pułapce"
+echo "# oglądamy również rejestr SP czy ustawiony stos, ma być FF66 "
+echo "# klawisze: [M][F][G][7][G][7][G][7]"
+./ca80kbd.sh '  --command="mmmmmmfg7g7g7"  '
+sleep 1
+
+echo "# idziemy przez dwa kolejne rozkazy, stajemy na c008"
+echo "# klawisze: [M][G][.][c008][=]"
+./ca80kbd.sh ' --command="mmmmmmg.c008=" '
+sleep 1
+
+echo "# oglądamy rejestr HL czy załadowany wskaźnik na tabelkę z C100"
+echo "# ma być H=C1, L=00 "
+echo "# oglądamy również rejestr B czy załadował długość tabelki"
+echo "# ma być B=9 "
+echo "# klawisze: [M][F][8][9][b][8][9][b][8][9][b]"
+./ca80kbd.sh '  --command="mmmmmmf89b89b89b" '
+sleep 1
+
+echo "# idziemy pod c009, w aku ma być dana z pierwszego elementu tabeli "
+echo "# *(c009) = 63hex "
+echo "# klawisze: [M][G][.][c009][=]"
+./ca80kbd.sh ' --command="mmmmmmg.c009=" '
+sleep 1
+
+echo "# klawisze: [M][F][A]"
+./ca80kbd.sh '  --command="mmmmmmfa" '
+sleep 1
+
+echo "# zgadza się! mamy 63hex "
+echo "# przeskakujemy wywołanie procedurki bin2bcd, stajemy na c00c "
+echo "# klawisze: [M][G][.][c00c][=]"
+./ca80kbd.sh ' --command="mmmmmmg.c00c=" '
+sleep 1
+
+echo "# w aku powinna być przekonwertowana 63hex na 99dec "
+echo "# klawisze: [M][F][A]"
+./ca80kbd.sh '  --command="mmmmmmfa" '
+sleep 1
+echo "# zgadza się! mamy 99dec "
+
+echo "# przeskakujemy wywołania 'call sys_lbyte' i 'call delay', "
+echo "# stajemy na adresie c014, na rozkazie skoku 'djnz loop' "
+echo "# klawisze: [M][G][.][c014][=]"
+./ca80kbd.sh ' --command="mmmmmmg.c014=" '
+sleep 3
+
+echo "# rejestr HL po inkrementacji ma wskazywać adres następnego "
+echo "# elementu tabelki czyli wartość  c101 (H=C1,L=01), sprawdzamy "
+echo "# klawisze: [M][F][8][9][8][9][8][9]"
+./ca80kbd.sh '  --command="mmmmmmf898989" '
+sleep 1
+echo "# "
+echo "# no i teraz emocje jak na grzybach - co zrobi rozkaz DJNZ? no co?"
+echo "# "
+echo "# ten etap wykonamy pracą krokową, zleceniem C "
+echo "# klawisze: [M][C][=]"
+./ca80kbd.sh '  --command="mmmmmmc=" '
+sleep 1
+echo "# widać, że licznik rozkazów (PC) ustawił się na C008 "
+echo "# tam jest etykieta 'loop', 7E, rozkaz LD A,(HL)  "
+echo "# w sumie słusznie, po dekrementacji rej.B mamy !=0, stąd skoczek"
+sleep 1
+echo "# wykonajmy zatem i ten rozkaz pracą krokową, "
+echo "# zerkniemy co tam nam wpadło do Akku wybrane z tabelki"
+echo "# klawisze: [M][C][=]"
+./ca80kbd.sh '  --command="mmmmmmc=" '
+sleep 1
+echo " patrzymy w rejestr A"
+echo "# klawisze: [M][F][A]"
+./ca80kbd.sh '  --command="mmmmmmfa" '
+sleep 1
+echo "# "
+echo "# ej helloł!     no ale jak to?"
+echo "# "
+echo "# miało być przecież 58hex (88dec) a tu 42hex(66dec) :("
+echo "# sprawdzamy szybko zleceniem D co naprawdę siedzi w pamięci "
+echo "# pod wskazywanym via HL adresem c101 "
+echo "# klawisze: [M][D][c101][=]"
+./ca80kbd.sh '  --command="mmmmmmdc101=" '
+sleep 1
+echo "# no jak byk siedzi zła wartość! powinno być 88dec czyli 58hex, "
+echo "# korygujemy zatem dane i spróbujemy jakoś ogarnąć sytuację"
+echo "# klawisze: [M][D][c101][=][58][=]"
+./ca80kbd.sh '  --command="mmmmmmdc101=58=" '
+sleep 1
+
+echo "# a teraz robimy sztuczkę - cofniemy sie w wykonaniem programu!"
+echo "# tak, cofnijmy się o jeden rozkaz czyli ponownie stajemy "
+echo "# na adresie c008 czyli LD A,(HL) z etykietą 'loop'  "
+echo "# klawisze: [M][F][G][.][c008][=]"
+./ca80kbd.sh '  --command="mmmmmmfg.c008=" '
+sleep 1
+
+echo "# puśćmy stąd kawałek na żywioł, aż do wyświetlenia wyniku,"
+echo "# pułapka tym razem na C010, na 'call delay' "
+echo "# klawisze: [M][G][.][c010][=]"
+./ca80kbd.sh '  --command="mmmmmmg.c010=" '
+sleep 1
+
+echo "# widac po poprawce znacznie lepiej, mamy 88 w bcd, super!"
+echo "# dajmy już programikowi pokazać wszystkie elementy z tabeli "
+echo "# pułapka na C01A - na martwej pętli na końcu programiku"
+echo "# klawisze: [M][G][.][c01A][=]"
+./ca80kbd.sh '  --command="mmmmmmg.c01a=" '
+sleep 1
+echo "# i go! - niech się programik teraz wykręci aż do jp \$"
+

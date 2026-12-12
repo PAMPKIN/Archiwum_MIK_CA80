@@ -1,0 +1,4 @@
+{
+    start: .aggregations.acquisition_start.value_as_string, 
+    stop:  .aggregations.acquisition_end.value_as_string
+}

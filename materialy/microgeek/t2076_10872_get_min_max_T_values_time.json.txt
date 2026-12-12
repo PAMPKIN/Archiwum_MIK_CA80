@@ -1,0 +1,30 @@
+{
+    "size": 0,
+    "aggregations":{
+        "min_temperature_events": {
+            "top_hits": {
+                "sort": [
+                    {
+                        "outDoorTemp": {
+                            "order": "asc"
+                        }
+                    }
+                ],
+                "size": 1
+            }
+        },
+        "max_temperature_events": {
+            "top_hits": {
+                "sort": [
+                    {
+                        "outDoorTemp": {
+                            "order": "desc"
+                        }
+                    }
+                ],
+                "size": 1
+            }
+        }
+        
+    }
+}

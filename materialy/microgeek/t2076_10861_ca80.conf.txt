@@ -1,0 +1,38 @@
+input {
+    pipe {
+        command => "cat /dev/ttyUSB1"
+    }
+}
+filter {
+	grok { 	
+		match => { "message" => "\[%{TIMESTAMP_ISO8601:localTime}\]\[%{GREEDYDATA:sourceFile}\]\[%{NUMBER:sourceLine}\]%{GREEDYDATA:anyText}" }
+	} 
+    if [anyText] =~ /Tout/ {
+        mutate {
+            split => ["anyText", "= "]
+            add_field => { "outDoorTemp" => "%{anyText[1]}" }
+        }
+        mutate {        
+            convert => { "outDoorTemp" => "integer" }       
+            remove_field => [ "anyText" ]
+            remove_field => [ "sourceLine" ]                        
+            add_field => { "type" => "DAQ" }
+        }        
+    }
+}
+output {  
+    if [type] == "DAQ" {
+	    elasticsearch { 
+		    hosts => ["localhost:9200"]
+    		index => ["ca80daq-%{+YYYY.MM.dd}"]
+	    }  
+	} else {
+        elasticsearch { 
+            hosts => ["localhost:9200"]
+            index => ["ca80log-%{+YYYY.MM.dd}"]
+        }  
+	}
+	stdout { 
+		codec => rubydebug 
+	}
+}

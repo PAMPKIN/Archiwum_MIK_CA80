@@ -1,0 +1,41 @@
+"MIK" Stanislaw Gardynik                               Raszyn 1.10.1991
+      ul. Olszowa 68
+      05-090 Raszyn
+
+W sklad sondy emulacyjnej MikSID wchodza:
+
+1. Sonda emulacyjna MIK2                            szt.1
+2. Kabel laczacy snde z IBM PC dlugosci ok.5m       szt.1
+3. Dyskietki z oprogramowaniem                      szt.2
+4. Dokumentacja MIK11                               szt.1
+5. Pamiec EM31 (zmodyfikowana 2732 z MIK31)         szt.1
+6. Pamiec EM33 (zmodyfikowana 2764 z MIK33)         szt.1   
+
+Pamiec EM31 to podstawowy program MONITORA CA80 (2KB) w ktorym w miejscu
+obslugi magnetofonu <6ED,7FF> wpisano program inicjujacy emulator MSID.
+W EPROMie EM31 dokonano nastepujacych modyfikacji:
+a. Jest 0266 C3     zamiast 0266 dA    (MIK09 pkt.4.0)
+b. Jest 05C0 3E 01  zamiast 05C0 db F0 (MIK09 pkt.4.0)
+c. Jest 05F0 Ed 3E  zamiast 05F0 03 08 (MIK08 str.1-35)
+W dniu 8.07.1993 dokonano zmiany w punkcie c.
+c. Jest 05F0 ED 06  zamiast 05F0 ED 3E  ;aby adresowanie bylo w 2732
+Pamiec 2732 z EM31 posiada zapisany IDENTYCZNY program w dolnej <0,7FF>
+i gornej <800,FFF> polowie. Dzieki temu mozna ja wlozyc do uruchamianego
+sterownika jako 2732 albo 2716 - bez zmiany polaczen.
+
+Pamiec 2764 z EM33 odpowiada 2764 z MIK33 w ktorym w miejscu <1EED,1FFF>
+wpisano program inicjujacy emulator MSID oraz dokonano zmian jak 
+w punkcie a. i b. 
+EPROM 2764 z EM33 mozna wlozyc do uruchamianego sterownika jako 2764
+albo 27128 - bez zmiany polaczen.
+
+Programator pamieci EPROM dostepny jest z poziomu MikSID-a tylko
+w przypadku posiadania sterownika CA80 z przystawka MIK86 (MIK11 pkt.1.6)
+
+W starych kartach multi I/O w IBM PC/XT moze wystepowac uklad 8250N
+z ktorym sonda MikSID nie wspolpracuje prawidlowo. Nalezy go wymienic
+na uklad z litera "B" lub "A" na koncu tj. 8250B lub 8250A.
+Nie zaobserwowano zadnych problemow z ukladami typu 82450 wystepujacymi
+w IBM PC/AT.
+MSID nie pracuje z wystepujacym sporadycznie w IBM PC/AT ukladem 82C451
+- pracuje na pewno z najbardziej popularnymi 82C450, 82C550.

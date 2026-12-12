@@ -1,0 +1,15 @@
+{
+      "size": 0,
+      "aggregations": {
+      "min_T": {
+          "min": {
+            "field": "outDoorTemp"
+          }
+        },
+        "max_T": {
+          "max": {
+            "field": "outDoorTemp"
+          }
+        }
+      }
+}

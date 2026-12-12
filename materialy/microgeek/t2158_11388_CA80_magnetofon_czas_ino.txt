@@ -1,0 +1,153 @@
+const byte magnetofon = 8;     //wyjscie sygnalu do CA80 ZA4 --> PA7
+const int periodMagBit = 6800; //czas wysy³ania jednego bitu w mikrosekundach odczytany z oscylogramu
+byte nazwa = 0x00;             //bo wyswietlanie czasu to *0
+const byte zprL = 0xfd;        //MIK05
+const byte zprH = 0xe2;
+const byte nul = 0;
+byte sumN = 0;
+byte sumD = 0;
+byte dl = 0;
+byte adrWL = 0xc9; // bedzie wpisane do PC uzytkownika
+byte adrWH = 0x02;  // zlecenie *G [=] uruchomi wyswietlanie czasu
+volatile bool newBit = 0;
+volatile bool halfBit = 0;
+volatile bool bitToSend = 0;
+volatile byte doubleNul = 0;
+byte czas[7] = {0, 0, 0, 0, 0, 0, 0};
+
+void setup()
+{
+  pinMode(magnetofon, OUTPUT);
+  digitalWrite(magnetofon, 0);
+  Serial.begin(9600);
+  Serial.print("t");
+  for (int i = 0; i < 7; i++)
+  {
+    waitForSerial();
+    char h = Serial.read();
+    waitForSerial();
+    char l = Serial.read();
+    czas[i] = (((h & 0x0f) << 4) | (l & 0x0f));
+  }
+  ustawTimer();
+  sendTime();
+  sendEOF(nazwa);
+}
+
+void waitForSerial()
+{
+  int something = 0;
+  while (!Serial.available())
+  {
+    something++;  // rob cos, bo cie zoptymalizuja!!
+  }
+}
+
+void loop()
+{
+  // czs i rekord EOF wyslany
+}
+
+void ustawTimer() // TIMER generuje przerwania co pol bitu 6800/2 us
+{
+  cli(); // blokuj przerwania
+  TCCR1A = 0;
+  TCCR1B = 0;
+  TCNT1  = 0;
+  OCR1A = periodMagBit; // polowa okresu, impuls co 0.5us (prescaler = 8)
+  TCCR1B |= (1 << WGM12); // CTC
+  TCCR1B |= (0 << CS12) | (1 << CS11) | (0 << CS10); //tzw. prescaler
+  TIMSK1 |= (1 << OCIE1A);
+  sei(); // wlacz przerwania
+}
+
+void sendEOF(byte n)
+{
+  send32nul();  // 32 zera synchronizacji
+  sendByte(zprL); // znacznik pocz¹tku rekordu
+  sendByte(zprH);
+  sumN = 0;   //suma kontrolna liczona od nazwy
+  sendByte(n);    // nazwa
+  sendByte(nul);  // dlugosc danych zero dla EOF
+  sendByte(adrWL);  // adres wejscia do programu
+  sendByte(adrWH);
+  sendByte(0x100 - sumN); // "zanegowana" suma kontrolna
+}
+
+void sendTime()
+{
+  send32nul();  // 32 zera synchronizacji
+  sendByte(zprL); // znacznik pocz¹tku rekordu
+  sendByte(zprH);
+  sumN = 0;   //suma kontrolna liczona od nazwy
+  sendByte(nazwa);    // nazwa
+  sendByte(0x08);  // dlugosc bloku danych
+  sendByte(0xec);  // adres SETSEK
+  sendByte(0xff);
+  sendByte(0x100 - sumN); // "zanegowana" suma kontrolna
+  sumN = 0;   //suma kontrolna bloku danych
+  sendByte(nul);
+  for (int i = 0; i < 7; i++)
+  {
+    sendByte(czas[i]);
+  }
+  sendByte(0x100 - sumN); // "zanegowana" suma kontrolna bloku danych
+}
+
+void send32nul()
+{
+  for (int x = 0; x < 8; x++)
+  {
+    sendByte(nul);
+  }
+}
+
+void sendByte(byte b)
+{
+  sumN = (sumN + b) % 256;
+  waitForReady();
+  bitToSend = 1;   // jeden bit startu
+  newBit = true;
+  for (int x = 0; x < 8; x++)//osiem bitow danych
+  {
+    waitForReady(); // czekaj, az wyslany poprzedni
+    byte mask = 1;
+    bitToSend = (b & ( mask << x)); //wytnij kolejny bit do wyslania
+    newBit = true;
+  }
+  waitForReady(); //czekamy az przerwanie wysle poprzedni bit
+  doubleNul = 4;  //dwa zera stopu - cztery polowki bitu
+}
+
+void waitForReady()
+{
+  int something = 0;
+  while (newBit)
+  {
+    something++;  // rob cos, bo cie zoptymalizuja!!
+  }
+}
+
+
+ISR(TIMER1_COMPA_vect) // tutaj wszystko sie dzieje
+{
+  if (halfBit)  // najpierw dokoncz rozpoczety bit
+  {
+    digitalWrite( magnetofon, digitalRead( magnetofon ) ^ 1 ); // czyli zaneguj pierwsza polowke
+    halfBit = false;  // potwierdz, ze caly bit wyslany
+  }
+  else
+  {
+    if (doubleNul) // sprawdz, czy koniec bajtu (a moze bajta?)
+    {
+      digitalWrite( magnetofon, 0 );
+      doubleNul--;
+    }
+    else if (newBit) // na koniec wyslij nastepny bit (jezeli jest cos do wyslania)
+    {
+      digitalWrite( magnetofon, bitToSend );
+      newBit = false; // potwierdz, ze wyslany
+      halfBit = true; // zaznacz, ze dopiero polowa
+    }
+  }
+}

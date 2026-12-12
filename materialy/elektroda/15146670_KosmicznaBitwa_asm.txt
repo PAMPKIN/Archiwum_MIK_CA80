@@ -1,0 +1,931 @@
+LC425 EQU C425h
+
+COM EQU 01ABH   ; Wyswietlenie znaku ktorego kod siedmiosegmentowy umieszczony jest w rejestrze C wedlug PWYS z ustawianiem PWYS.
+                ; WEJ: C - znak do wyswietlenia
+                ; WYJ: wyswietlenie znaku w/g PWYS
+
+COM1 EQU 01ACH  ; Wyswietlenie znaku ktorego kod siedmiosegmentowy umieszczony jest w rejestrze C wedlug PWYS bez ustawiania PWYS.
+                ; WEJ: C - znak do wyswietlenia
+                ; WYJ: wyswietlenie znaku w/g PWYS
+
+L20CD EQU 20CDH ; ???
+L32FF EQU 32FFH ; ???
+L80D7 EQU 80D7H ; ???
+
+CSTS EQU FFC3H
+
+; Etykiety w martwym kodzie
+L01AB EQU 01ABh
+L01AC EQU 01ACh
+L01D4 EQU 01D4h
+L00FF EQU 00FFh
+L023B EQU 023Bh
+LC648 EQU C648h
+LC64C EQU C64Ch
+LC63C EQU C63Ch
+LC729 EQU C729h
+LC647 EQU C647h
+
+ORG C000H
+
+LC000:  CALL    LC335
+
+; Jedna runda w grze
+LC003:  LD      SP,0FF66H
+        CALL    LC030
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        LD      A,(0FFECH)
+        ADD     A,01H
+        DAA     
+        LD      B,A
+LC016:  LD      A,(0FFECH)
+        CP      B
+        CALL    Z,LC050
+        CALL    CSTS
+        JP      NC,LC016
+        CALL    LC150
+        JP      LC016
+
+ORG C030h
+LC030:  LD      C,5CH
+        CALL    COM
+        DJNZ    LC071
+        CALL    PE,L32FF
+        CP      0FFH
+        LD      HL,0FFEDH
+        LD      (HL),00H
+        INC     HL
+        LD      (HL),00H
+        RET     
+
+ORG C050h
+LC050:  LD      HL,0FFFEH
+LC053:  LD      A,(HL)
+        CP      01H
+        JR      C,LC064
+        CALL    LC080
+LC05B:  LD      A,(0FFECH)
+        ADD     A,15H
+        DAA     
+        LD      B,A
+        NOP     
+        RET     
+
+LC064:  DEC     HL
+        LD      A,L
+        CP      0F7H
+        JP      Z,LC0C0
+        JP      LC053
+
+ORG C071h
+LC071:
+
+; Wylaczenie tej funkcji zakloca gre, ale nie wplywa na wystepowanie bledu
+ORG C080h
+LC080:  LD      D,A
+        LD      A,L
+        CP      0F8H
+        JR      Z,LC08B
+        LD      (HL),00H
+        DEC     HL
+        LD      (HL),D
+        RET     
+
+; Wylaczenie tej funkcji zakloca gre, ale nie wplywa na wystepowanie bledu
+LC08B:  LD      A,(HL)
+        ADD     A,D
+        JP      C,LC0C0
+        XOR     A
+        CP      D
+        JP      NC,LC0C0
+        NOP     
+        NOP     
+        LD      (HL),00H
+        DEC     HL
+        LD      A,3FH
+        LD      (HL),A
+        NOP     
+        NOP     
+        CALL    LC270
+        RST     10H
+        ADD     A,B
+        LD      HL,0C1F0H
+        LD      A,(HL)
+        RST     18H
+        INC     BC
+        XOR     A
+        LD      (HL),A
+        NOP     
+        NOP     
+        CALL    LC220
+        CALL    LC220
+        RST     10H
+        ADD     A,B
+        LD      HL,0C05FH
+        LD      (HL),16H
+        JP      LC003
+
+; Wylaczenie zakloca czolowke, ale nie zakloca gry
+ORG C0C0h
+LC0C0:  RST     10H
+        ADD     A,B
+        LD      C,3DH
+        CALL    COM
+        DEC     D
+        LD      C,5CH
+        CALL    COM
+        INC     D
+        CALL    COM
+        INC     DE
+        LD      C,5EH
+        CALL    COM
+        LD      (DE),A
+        LD      C,82H
+        CALL    COM
+        LD      DE,L20CD
+        JP      NZ,L20CD
+        JP      NZ,L80D7
+        LD      HL,0C1F0H
+        LD      A,(HL)
+        INC     A
+        DAA     
+        LD      (HL),A
+        LD      HL,0C05FH
+        LD      A,(HL)
+        CP      00H
+        JP      Z,LC2A0
+        DEC     A
+        DAA     
+        LD      (HL),A
+        JP      LC003
+
+; Obsluga strzelania w dolnej pozycji (przy dolnej krawedzi)
+ORG C100h
+LC100:  NOP     
+        NOP     
+        NOP     
+        LD      HL,0FFF8H
+LC106:  LD      A,(HL)
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        SET     3,(HL)
+        NOP     
+        CALL    LC200
+        RES     2,(HL)
+        RES     3,(HL)
+        RES     4,(HL)
+        RES     7,(HL)
+        LD      A,L
+        CP      0FEH
+        JP      Z,LC05B
+        INC     HL
+        JP      LC106
+
+; Obsluga strzelania w zlaeznosci od wartosci bajtu w 0FFF7
+ORG C130h
+LC130:  PUSH    BC
+        LD      HL,0FFF7H
+        BIT     0,(HL)
+        JR      Z,LC13D
+        CALL    LC230
+        POP     BC
+        RET     
+LC13D:  BIT     2,(HL)
+        JR      Z,LC146
+        CALL    LC250
+        POP     BC
+        RET     
+LC146:  CALL    LC100
+        POP     BC
+        RET     
+
+; Wykonanie akcji w zaleznosci od wcisnietego klawisza (numer w akumulatorze)
+ORG C150h
+LC150:  CP      00H
+        JP      Z,LC130 ; Strzelanie
+        CP      03H
+        JP      Z,LC166 ; Przesuniecie w dol
+        CP      0BH
+        JP      Z,LC180 ; Przesuniecie w gore
+        CP      07H
+        JP      Z,LC1D0 ; Przesuniecie na srodek
+        RET     
+
+
+;  BUDOWA WYSWIETLACZA:
+; FFF_ - zawiera nastepujace adresy znakow:
+; E D C B A 9 8 7
+; FFF7 - Znak wyswietlony na pierwszej pozycji od prawej
+;
+;  --0--
+; |     |
+; 5     1
+; |     |
+;  --6--
+; |     |
+; 4     2
+; |     |
+;  --3-- [7]
+
+
+; Przesuniecie w dol - klawisz [3] - ze zmianami na pozycjach E, D, C
+ORG C166h
+LC166:  PUSH    BC
+        LD      HL,0FFF7H ; Adres znaku pierwszego od prawej (miejsce statku kosmicznego)
+        BIT     0,(HL)    ; Sprawdzanie kreski na gorze, jezeli zgaszona, to skok
+        JR      Z,LC172   ; W praktyce, skok nastepuje przy przejsciu z dolnej lub srodkowej pozycji
+        LD      (HL),5CH  ; Kwadrat na dole - pozycja srodkowa
+        POP     BC
+        RET     
+LC172:  LD      (HL),08H  ; Kreska na dole - pozycja dolna
+; FFEB --> FFFE
+; FFEC --> FFFF
+; FFEB --> FFFC
+; FFEC --> FFFD
+        LD      HL,(0FFEBH)
+        LD      (0FFFEH),HL
+        LD      (0FFFCH),HL
+        POP     BC
+        RET     
+
+; Przesuniecie w gore - klawisz [B] - bez zmian
+ORG C180h
+LC180:  PUSH    BC
+        LD      HL,0FFF7H ; Adres znaku pierwszego od prawej (miejsce statku kosmicznego)
+        BIT     6,(HL)    ; Sprawdzanie kreski na srodku, jezeli zgaszona, to skok
+        JR      Z,LC18C   ; W praktyce, skok nastepuje przy przejsciu z dolnej pozycji
+        LD      (HL),63H  ; Kwadrat na gorze - pozycja gorna
+        POP     BC
+        RET     
+LC18C:  LD      (HL),5CH  ; Kwadrat na dole - pozycja srodkowa
+; FFEC --> FFFE
+; FFED --> FFFF
+; FFEB --> FFFD
+        LD      HL,(0FFECH)
+        LD      (0FFFEH),HL
+        LD      A,(0FFEBH)
+        LD      (0FFFDH),A
+        POP     BC
+        RET     
+
+; Przesuniecie na srodek - klawisz [7] - ze zmianami na pozycjach D, C, B
+ORG C1D0h
+LC1D0:  PUSH    BC
+        LD      HL,0FFF7H ; Adres znaku pierwszego od prawej (miejsce statku kosmicznego)
+        LD      (HL),5CH  ; Kwadrat na dole - pozycja srodkowa
+        POP     BC
+; FFEB --> FFFD
+; FFEC --> FFFB
+; FFED --> FFFC
+        LD      A,(0FFEBH)
+        LD      (0FFFDH),A
+        LD      A,(0FFECH)
+        LD      (0FFFBH),A
+        LD      A,(0FFEDH)
+        LD      (0FFFCH),A
+        RET     
+
+
+; Martwy kod ?
+ORG C1F0h
+        LD      BC,0000H
+
+; Wygenerowanie dzwieku
+ORG C200h
+LC200:  PUSH    HL
+        LD      HL,0000H
+        LD      DE,0040H
+LC207:  ADD     HL,DE
+        JP      NC,LC207
+        POP     HL
+        OUT     (0ECH),A ; Sygnal dzwiekowy
+        RET     
+
+; Opoznienie w pustej petli
+ORG C220h
+LC220:  PUSH    BC
+        PUSH    HL
+        NOP     
+        LD      HL,0000H
+        LD      DE,0001H
+LC229:  ADD     HL,DE
+        JP      NC,LC229
+        POP     HL
+        POP     BC
+        RET     
+
+; Obsluga strzelania w gornej pozycji
+LC230:  LD      HL,0FFF8H
+LC233:  SET     0,(HL)
+        CALL    LC200
+        RES     0,(HL)
+        LD      A,L
+        CP      0FEH
+        JP      Z,LC05B
+        INC     HL
+        JP      LC233
+
+; Obsluga strzelania w srodkowej pozycji
+ORG C250h
+LC250:  LD      HL,0FFF8H
+LC253:  SET     6,(HL)
+        CALL    LC200
+        RES     6,(HL)
+        RES     1,(HL)
+        RES     5,(HL)
+        LD      A,L
+        CP      0FEH
+        JP      Z,LC05B
+        INC     HL
+        JP      LC253
+
+; Wygenerowanie dzwieku
+ORG C270h
+LC270:  PUSH    BC
+        PUSH    DE
+        PUSH    HL
+        LD      A,0D0H
+LC275:  DEC     A
+        LD      (0C290H),A
+        CALL    LC28C
+        OUT     (0ECH),A ; Sygnal dzwiekowy
+        CP      40H
+        JP      NZ,LC275
+        POP     HL
+        POP     DE
+        POP     BC
+        RET     
+
+
+; Opoznienie w pustej petli
+ORG C28Ch
+LC28C:  LD      HL,0000H
+        LD      DE,0040H
+LC292:  ADD     HL,DE
+        JP      NC,LC292
+        RET     
+
+
+
+
+; MARTWY KOD START
+ORG C2A0h
+LC2A0:  LD      C,6EH
+        CALL    L01AB
+        ADD     A,B
+        CALL    LC270
+        LD      C,3FH
+        CALL    L01AC
+        CALL    LC270
+        LD      C,3EH
+        CALL    L01AC
+        CALL    LC270
+        LD      C,00H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,77H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,50H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,79H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,00H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,7FH
+        CALL    L01AC
+        CALL    LC270
+        LD      C,79H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,6DH
+        CALL    L01AC
+        CALL    LC270
+        LD      C,31H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,82H
+        CALL    L01AC
+        CALL    LC270
+        LD      C,00H
+        CALL    L01AC
+        CALL    LC270
+        CALL    L01AC
+        CALL    LC270
+        NOP     
+        NOP     
+        NOP     
+        CALL    LC270
+        CALL    LC220
+        CALL    LC220
+        RST     10H
+        ADD     A,B
+        JP      LC000
+; MARTWY KOD STOP
+
+
+
+; Czolowka gry - napis "CA80 SPACE"
+ORG C335h
+LC335:  LD      HL,0C05FH
+        LD      (HL),16H
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        LD      HL,0C1F0H
+        LD      (HL),00H
+        LD      C,39H
+        CALL    COM
+        ADD     A,B
+        LD      C,77H
+        CALL    COM1
+        LD      C,7FH
+        CALL    COM1
+        LD      C,3FH
+        CALL    COM1
+        CALL    LC220
+        CALL    LC220
+        NOP     
+        NOP     
+        NOP     
+        LD      C,40H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        LD      C,00H
+        CALL    LC3FD
+        LD      C,00H
+        CALL    LC3FD
+        LD      C,00H
+        CALL    LC3FD
+        LD      C,00H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        LD      C,6DH
+        CALL    COM
+        LD      (HL),B
+        LD      C,00H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC270
+        LD      C,73H
+        CALL    COM
+        LD      H,B
+        LD      C,00H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC270
+        LD      C,77H
+        CALL    COM
+        LD      D,B
+        LD      C,00H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC270
+        LD      C,39H
+        CALL    COM
+        LD      B,B
+        LD      C,00H
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC270
+        JP      LC410
+
+ORG C3FAh
+LC3FA:
+
+; Wyswietlenie znaku i opoznienie w pustej petli
+ORG C3FDh
+LC3FD:  CALL    COM1
+        LD      HL,0000H
+LC403:  LD      DE,0008H
+LC406:  ADD     HL,DE
+        JP      NC,LC406
+        RET     
+
+; Funkcja nieznana - nie ma istotnego wplywu na gre
+ORG C410h
+LC410:  LD      C,79H
+        CALL    COM
+        JR      NC,LC425
+        NOP     
+        CALL    LC3FD
+        CALL    LC3FD
+        CALL    LC270
+        LD      C,82H
+        CALL    COM
+        JR      NZ,LC436
+        NOP     
+        CALL    LC3FD
+        CALL    LC270
+        LD      C,40H
+        CALL    COM
+        DJNZ    LC403
+LC436:  JR      NZ,LC3FA
+        RST     10H
+        ADD     A,B
+        CALL    LC220
+        CALL    LC270
+        RET     
+
+
+
+
+
+
+; OD TEGO MIEJSCA DO KONCA KOD JEST MARTWY
+
+
+
+
+
+; Uruchomienie gry z czolowka
+ORG C450h
+        LD      SP,0FF66H
+        CALL    LC220
+        CALL    LC220
+        LD      HL,0C464H
+        CALL    L01D4
+        ADD     A,B
+        JP      LC470
+        NOP     
+        CCF     
+        LD      D,B
+        INC     B
+        LD      E,H
+        LD      D,H
+        NOP     
+        ADD     HL,SP
+        CALL    C,L00FF
+        NOP     
+        NOP     
+LC470:  CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        LD      HL,0C495H
+        CALL    L01D4
+        ADD     A,B
+        JP      LC4A0
+        NOP     
+        NOP     
+        NOP     
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        LD      A,A
+        RST     38H
+        NOP     
+        NOP     
+LC4A0:  CALL    LC220
+        CALL    LC220
+        LD      HL,0C4B0H
+        CALL    L01D4
+        ADD     A,B
+        JP      LC4BC
+        LD      (HL),E
+        LD      (HL),A
+        LD      A,C
+        LD      L,L
+        LD      A,C
+        SCF     
+        LD      SP,0FF6DH
+        NOP     
+        NOP     
+        NOP     
+LC4BC:  CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        RST     10H
+        ADD     A,B
+        CALL    LC220
+        CALL    LC220
+        CALL    LC220
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        LD      HL,0C500H
+        LD      DE,0C530H
+LC4E6:  LD      C,(HL)
+        CALL    L01AB
+        ADD     A,B
+        PUSH    DE
+        CALL    LC220
+        POP     DE
+        CALL    L023B
+        JP      NC,LC4E6
+        CALL    LC540
+        JP      LC000
+; Koniec czolowki
+
+ORG C500h
+        LD      SP,7976H
+        NOP     
+        LD      L,L
+        LD      SP,503FH
+        LD      H,(HL)
+        NOP     
+        LD      H,(HL)
+        CCF     
+        LD      A,00H
+        LD      (HL),A
+        LD      D,B
+        LD      A,C
+        NOP     
+        LD      (HL),A
+        LD      A,H
+        CCF     
+        LD      A,31H
+        NOP     
+        LD      SP,003FH
+        LD      L,L
+        LD      A,C
+        LD      A,C
+        NOP     
+        LD      B,31H
+        LD      L,L
+        NOP     
+        LD      SP,3E50H
+        LD      A,C
+        ADD     A,D
+        ADD     A,B
+        ADD     A,B
+        ADD     A,B
+        ADD     A,B
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+        NOP     
+LC540:  LD      HL,0C57CH
+        LD      DE,0C6BDH
+LC546:  LD      A,(HL)
+        LD      (0C564H),A
+        INC     HL
+        LD      A,(HL)
+        LD      (0C557H),A
+        PUSH    HL
+        PUSH    DE
+        LD      BC,(0FFECH)
+        LD      A,C
+        ADD     A,40H
+        DAA     
+LC559:  LD      BC,(0FFECH)
+        CP      C
+        JP      Z,LC570
+        OUT     (0ECH),A
+        LD      DE,006CH
+        LD      HL,0000H
+LC569:  ADD     HL,DE
+        JP      NC,LC569
+        JP      LC559
+LC570:  POP     DE
+        POP     HL
+        CALL    L023B
+        RET     C
+
+        NOP     
+        NOP     
+        JP      LC546
+        NOP     
+        CP      50H
+        CP      50H
+        ADC     A,(HL)
+LC581:  DJNZ    LC581
+        DEC     B
+        ADC     A,(HL)
+        ADD     A,B
+        LD      A,H
+LC587:  JR      NZ,LC587
+        LD      B,B
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      H,L
+        LD      BC,015FH
+        LD      E,D
+        LD      BC,0155H
+        LD      D,B
+        LD      BC,014EH
+        LD      B,A
+        LD      BC,0144H
+        CCF     
+        LD      BC,01FEH
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      H,L
+        LD      BC,015FH
+        LD      E,D
+        LD      BC,0155H
+        LD      D,B
+        LD      BC,014EH
+        LD      B,A
+        LD      BC,0144H
+        CCF     
+        LD      BC,108EH
+        CP      05H
+        ADC     A,(HL)
+        ADD     A,B
+        LD      A,H
+LC5EF:  JR      NZ,LC5EF
+        LD      B,B
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      H,L
+        LD      BC,015FH
+        LD      E,D
+        LD      BC,0155H
+        LD      D,B
+        LD      BC,014EH
+        LD      B,A
+        LD      BC,0144H
+        CCF     
+        LD      BC,01FEH
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      H,L
+        LD      BC,015FH
+        LD      E,D
+        LD      BC,0155H
+        LD      D,B
+        LD      BC,014EH
+        LD      B,A
+        LD      BC,0144H
+        CCF     
+        LD      BC,10FEH
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      E,A
+        LD      BC,015AH
+        LD      D,L
+        LD      BC,0150H
+        LD      C,(HL)
+        LD      BC,0147H
+        LD      B,H
+        LD      BC,013FH
+        PUSH    HL
+        LD      BC,01DBH
+        RET     NC
+
+        LD      BC,01C2H
+        OR      (HL)
+        LD      BC,01AEH
+        AND     D
+        LD      BC,0195H
+        ADC     A,(HL)
+        LD      BC,0186H
+        ADD     A,C
+        LD      BC,017CH
+        LD      (HL),E
+        LD      BC,016CH
+        LD      H,L
+        LD      BC,015FH
+        LD      E,D
+        LD      BC,0155H
+        LD      D,B
+        LD      BC,014EH
+        LD      B,A
+        LD      BC,0144H
+        CCF     
+        LD      BC,40FEH
+        SUB     L
+LC6AF:  DJNZ    LC6AF
+        DJNZ    LC648
+        LD      H,B
+        ADC     A,(HL)
+        JR      NC,LC64C
+        JR      NZ,LC647
+        JR      NZ,LC63C
+        JR      NZ,LC729
+        LD      B,B
+        NOP     
+        NOP     
+        NOP               ; Ostatni bajt kodu znajduje sie w C6C0

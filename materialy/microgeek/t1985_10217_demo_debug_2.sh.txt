@@ -1,0 +1,83 @@
+#!/bin/bash
+
+echo "# przeglądanie rejestrów programu użytkownika"
+echo "# 8-bitowe rejestry A,B,C,D,E,H,L"
+echo "# rejestr H jest po dlawiszem 8"
+echo "# rejestr L jest po dlawiszem 9"
+echo "# klawisze: [M][F][A][B][C][D][E][8][9]"
+./ca80kbd.sh ' --command="mmmmmfabcde89abcde89abcde89" '
+sleep 1
+
+echo "# przeglądanie rejestrów użytkownika c.d."
+echo "# 16-bitowe rejestry IX,IY,PC,SP"
+echo "# indeksowy IX jest pod klawiszem 5"
+echo "# indeksowy IY jest pod klawiszem 6"
+echo "# licznik PC jest pod klawiszem G"
+echo "# wskaźnik SP jest pod klawiszem 7"
+echo "# klawisze: [M][F][5][6][G][7]"
+./ca80kbd.sh ' --command="mmmmmf56g756g756g7" '
+sleep 1
+
+echo "# sprawdzenie stanu rejestru statusu F"
+echo "# klawisze: [M][F][F]"
+./ca80kbd.sh ' --command="mmmmmff" '
+sleep 1
+
+echo "# modyfikacja bitów statusu"
+echo "# Z := 0 - klawisz 0"
+echo "# Z := 1 - klawisz 1"
+echo "# CY := 0 - klawisz 2"
+echo "# CY := 1 - klawisz 3"
+echo "# klawisze: [M][F][0][1][2][3]"
+./ca80kbd.sh ' --command="mmmmf01010101232323" '
+sleep 1
+
+echo "# modyfikacja wybranego rejestru 8-bit (np.C)"
+echo "# klawisze: [M][F][C][.][AA][=]"
+./ca80kbd.sh ' --command="mmmmfc.aa=" '
+sleep 1
+echo "# sprawdzenie, czy rej. C zmieniony"
+echo "# klawisze: [M][F][C]"
+./ca80kbd.sh ' --command="mmmmfc" '
+sleep 1
+
+echo "# modyfikacja wybranego rejestru 16-bit (np.IY)"
+echo "# pamiętamy - IY jest pod klawiszem 6"
+echo "# klawisze: [M][F][6][.][ABCD][=]"
+./ca80kbd.sh ' --command="mmmmf6.abcd=" '
+sleep 1
+echo "# sprawdzenie, czy rej. IY zmieniony"
+echo "# klawisze: [M][F][6]"
+./ca80kbd.sh ' --command="mmmmf6" '
+sleep 1
+
+echo "# prosty test procedurki systemowej COM/01AB"
+echo "# wyświetla znak z rej C (podaje się kod 7-seg)"
+echo "# ;---------------------------------"
+echo "# c000     cd ab 01    call SYS_COM   ; wywolanie sys"
+echo "# c003     44          .db 44         ; parametr PWYS"
+echo "# ;---------------------------------"
+echo "# najpierw wpisujemy kod maszynowy programu"
+echo "# klawisze: [M][D][c000][=][cd][=][ab][=][01][=][44][=]"
+./ca80kbd.sh ' --command="mmmmdc000=cd=ab=01=44=" '
+echo "# inicjujemy rej.C fajnym kodem, np. kwadracikiem 5C"
+echo "# klawisze: [M][F][C][.][5c][=]"
+./ca80kbd.sh ' --command="mmmmfc.5c=" '
+echo "# uruchamiamy nasz program od c000 do adresu c004"
+echo "# klawisze: [M][G][C000][.][c004][=]"
+./ca80kbd.sh ' --command="mmmmgc000.c004=" '
+sleep 1
+echo "# "
+echo "# MUSI być kwadracik w środku wyświetlacza!"
+echo "# "
+echo "# zmienimy teraz jego pozycje, czyli parametr PWYS"
+echo "# komórka (c0003) jest 44, będzie teraz 80"
+echo "# klawisze: [M][D][c003][=][80][=]"
+./ca80kbd.sh ' --command="mmmmdc003=80=" '
+echo "# puszczamy ponownie c000-c004"
+echo "# klawisze: [M][G][C000][.][c004][=]"
+./ca80kbd.sh ' --command="mmmmgc000.c004=" '
+sleep 1
+echo "# i gdzie jest kwadracik?"
+
+

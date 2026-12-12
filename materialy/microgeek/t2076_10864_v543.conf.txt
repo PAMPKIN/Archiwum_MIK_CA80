@@ -1,0 +1,29 @@
+input {
+    exec {
+        command => "/home/otoja/elk/logstash-6.5.0/callV543.sh"
+        interval => 10
+    }
+}
+
+
+filter {
+	grok { 	
+		match => { "message" => "%{GREEDYDATA:fRawValue}" }
+	} 
+    ruby { 
+        code => "event.set( 'fTemperature', (( event.get('fRawValue').to_f - 0.5 ) * 100).round(2) )"
+    }
+}
+
+
+output {  
+
+	elasticsearch { 
+		hosts => ["localhost:9200"]
+		index => ["v543daq-%{+YYYY.MM.dd}"]
+	}  
+
+    stdout { 
+		codec => rubydebug 
+	}
+}

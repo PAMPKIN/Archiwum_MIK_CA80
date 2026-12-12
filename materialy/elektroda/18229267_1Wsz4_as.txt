@@ -1,0 +1,191 @@
+ ;CPU     "Z80.TBL"
+ ;HOF     "INT8"
+ L_1W:        EQU 80h ; PA, PB, PC - WYJ stan niski
+ H_1W:        EQU 82h ; PB - WEJ stan wysoki /rezystor podci¹gaj¹cy/, PA, PC - WYJ
+ port_DS:     EQU 0E5h ;  DS18B20 do portu B - bit 0
+ AA:          EQU 8A00h ; pocz¹tek programu w CA80
+    ;jeœli port jako WEJŒCIE - stan H, jako WYJœCIE - stan L
+  ORG AA  ; linia DATA DS 18B20 pod³¹czona do poru B, bit 0
+     ca80_1W:
+ ld SP, 0FF66h ; ustaw stos 
+ ld IX, 0FDA0h ; pocz. wpisu numeru seryjneg DS18B20
+    pocz_szuk0:
+ XOR A
+ ld (IX), A ; zerowanie komórki do wpisywania numeru DS
+            
+    set_odczyt_bit:
+ call wyl_NMI
+ call ini_1_Wire
+ ld E, 0F0h ; SEARCH ROM -  szukanie ROM uk³adów DS18B20
+ call zap_1W_1B; tylko jeden bajt 
+ ld D, 8  ; osiem bajtów na jeden DS18B20
+       od1_1W0:
+ ld B, 8 ; osiem bitów - jeden bajt
+       od1_1W1:; odczyt bitów
+ ld E, 0 ; odebrane bity zapisuj w rej. E
+    odczyt_1W_2:
+ out (C), L ; stan niski   3 us
+ out (C), H  ; stan wysoki  3 us;
+ nop   ; 1 us
+ nop
+ in A, (port_DS); odczytaj port, gdzie pod³¹czony DS18B20
+ AND 01h ; zeruj bity 7 do 1, zostaw bit 0
+ add A, E
+ RLCA   ; przesuñ na lewo
+ ld E, A ; zapamiêtanie
+ call opoz_24us
+      ; odczyt bitu komplementarnego/DS wysy³a odwrotnoœæ pierwszego bitu/
+ out (C), L ; stan niski   3 us
+ out (C), H  ; stan wysoki  3 us;
+ nop   ; 1 us
+ nop
+ in A, (port_DS); odczytaj port, gdzie pod³¹czony DS18B20
+ AND 01h ; zeruj bity 7 do 1, zostaw bit 0
+ add A, E
+     porownaj:;sprawdŸ bity: jeœli 00, pod³. DS maj¹ ró¿ne bity na tej pozycji
+; jesli 01, wszystkie DS maj¹ 0 na tej pozycji - zapisz 0 do NS i wyslij 0 
+; jesli 2 /..10b/, wszystkie DS maj¹ 1 na tej pozycji - zapisz 1 i wyœlij 1
+; jesli 3/..11b/, brak sensorów 
+   cp 00000001b  ; odebrany bit to "0"
+   jr z, wysl_0
+   cp 00000010b; odebrany bit to "1"
+   jr z, wysl_1
+   cp 00000000b ; pod³¹czone DS maja ró¿ne bity na tej pozycji
+   jr z, wysl_0 ;w nastêpnym przejsciu zmieñ na wysl_1 !!!
+   cp 00000011b
+   jr z, koniec_DS
+   rst 30h ; komenda F7  CA80 - wyst¹pi³ b³¹d
+
+          wysl_0: ;zapisz 0 do numeru seryj. ROM, wyœlij "0" do DS-ów
+    ld A, (IX) ; aktualny stan bajtu w RAM
+    rlca  ; na lewo
+    ld (IX), A ; zapamiêtanie bajtu
+    out (C), L ; stan niski- wysy³ka bitu  "0"
+    call opoz_50uS
+    out (C), H  ; stan wysoki
+        wysl_0_A:
+    dec B ; czy ostatni 8. bit?
+    jr nz, od1_1W1
+                            ; odebrano ju¿ ca³y bajt
+    inc IX ; ustaw na nastêpny bajt w RAM
+    xor A
+    ld (IX), A ; zerowanie komórki do wpisu nastêpnego bajtu
+    dec D  ; max 8 bajtów - jeden DS
+    jr nz, od1_1W0 ;  odczyt nastêpnego bajtu
+    call wl_NMI
+    ; koniec szukania numeru seryjnego jednego DS-a
+    rst 30h ; komenda F7  CA80
+          
+         wysl_1:;zapisz "1" do numeru seryj. w RAM, wyœlij "1" do DS-ów
+    ld A, 1        
+    ld E, (IX) ; aktualny stan bajtu w RAM
+    add A, E
+    rlca
+    ld (IX), A ; zapamiêtanie bajtu
+         ; wysyl³ka bitu "1"  do DS
+    out (C), L  ; stan niski
+    out (C), H  ; stan wysoki
+    call opoz_36uS 
+    jr wysl_0_A
+
+            koniec_DS:
+        rst 30h ; komenda F7  CA80
+
+ 
+ ORG AA+0A0h
+     INI_1_WIRE: ; stan niski przez min. 480 us na PB
+ ld HL, 8280h ; rej. L - 80h stan niski, rej.  H - 82h stan wysoki
+ ld C, 0E7h ; s³owo steruj. ukladu 8255 
+ out (C), L ; ustaw port na WYJ - stan niski
+ call opoz_480us ; opóŸn. min. 480 us
+ out (C), H ; ustaw jako WEJ /"1" na porcie B, rezystor "podci¹ga"  do +5V
+ call opoz_36us  ; opóŸn.
+   ACK_1W: ; sprawdz linie DATA  DS18B20
+ IN A, (port_ds) ; odczyt portu B
+ BIT 0, A ; testuj bit 0 (0 = potw. obecnoœci DS18B20, 1 = brak
+ JR NZ, ACK_1W ; czekaj a¿ bedzie "0" - stan niski
+ call opoz_410uS
+ ret
+
+ 
+   ORG AA+0C0h
+        zap_1W_1B: ; zapisz jeden bajt do DS18B20
+ out (C), H
+ xor A ; zeruj CARRY, potrzebne przy wysy³aniu bitów
+      zap_1w_A1:
+ ld D, 8 ; ile bitów wys³aæ
+      zap_1W_A2:
+ ld A, E ; w rej. E bajt do zapisu
+ RRA ; przesuñ na prawo - na nastêpny bit
+ ld E, A ; zapamiêtanie
+ jr nc, zap_1w_A0   ; zapisz "0"
+      ; zapisz - wyœlij "1" do DS18B20
+ out (C), L  ; pocz¹tek slotu
+ out (C), H
+ call  opoz_36uS
+ dec D  ; czy ostatni bit?
+ jr nz, zap_1w_A2 ; nie
+ ret
+
+    zap_1w_A0: ; zapis "0" stan niski
+ out (C), L   ;pocz¹tek slotu
+ call opoz_50us
+ out (C), H
+ dec D ; czy ostatni bit?
+ jr nz, ZAP_1W_A2
+ ret
+   
+     opoz_480us: ; opóŸn. ok. 480 us /mikrosekund/
+ ld A, 7dh ; 
+   o_480us_1:
+ dec A
+ jr nz, o_480us_1
+ ret
+ 
+    opoz_410uS:
+ ld A, 67h
+   o_410uS_1:
+ dec A
+ jr nz, o_410uS_1
+ ret
+
+     opoz_50us: ; przy zapisie "0"  
+ ld A, 0Ch
+   opoz_50_1:
+ dec A
+ jr nz, opoz_50_1
+ ret
+
+   opoz_36us:  ; przy zapisie "1"
+ ld A, 0AH
+   opoz_36_1:
+ dec A
+ jr nz, opoz_36_1
+ nop
+ ret
+
+   opoz_24uS:
+ ld A, 9
+    opoz_24_1:
+ dec A
+ jr nz, opoz_24_1
+ nop
+ ret
+
+       wyl_NMI: ; wy³¹cz przerwania NMI /obs³uga NMI trwa min. ok. 130 uS
+ push AF
+ ld A, 3; s³owo steruj¹ce
+ out (0F9h), A  ; adres timera TC01 uk³adu Z80 CTC
+ pop AF
+ ret
+  
+      wl_NMI: ; w³acz przerwania NMI
+ push AF
+ ld A, 7 ;
+ out (0F9h), A
+ ld A, 0FAh ; sta³a czasowa dla TC01, czêstotl. 1 kHz
+ out (0F9h), A
+ pop AF
+ ret
+  inc iy
+ 

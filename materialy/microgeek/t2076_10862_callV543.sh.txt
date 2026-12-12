@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -i ~/.ssh/otoja-dev pi@v543 '/home/pi/piv543scpi/v543lxicli ":measure:voltage:dc?" '

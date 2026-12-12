@@ -1,0 +1,15 @@
+{
+      "size": 0,
+      "aggregations": {
+      "acquisition_start": {
+          "min": {
+            "field": "localTime"
+          }
+        },
+        "acquisition_end": {
+          "max": {
+            "field": "localTime"
+          }
+        }
+      }
+}

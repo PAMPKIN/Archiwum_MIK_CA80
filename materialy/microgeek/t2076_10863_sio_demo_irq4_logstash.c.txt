@@ -1,0 +1,170 @@
+#include <string.h>
+#include <stdio.h>
+#include <time.h>
+#include "ca80sys.h"
+#include "sio.h"
+
+unsigned char szLogTxtBuff[ 64 ];
+
+void getSystemTime(struct tm *pT) {
+    pT->tm_sec = *((unsigned char*)0xFFED);
+    pT->tm_min = *((unsigned char*)0xFFEE);
+    pT->tm_hour = *((unsigned char*)0xFFEF);        
+    pT->tm_mday = *((unsigned char*)0xFFF1);
+    pT->tm_mon = *((unsigned char*)0xFFF2);
+    pT->tm_year = *((unsigned char*)0xFFF3);        
+    pT->tm_hundredth = *((unsigned char*)0xFFEC);        
+}
+
+
+void log( const char *fmt, ... ) {
+    va_list argptr;   
+    struct tm  t;
+    getSystemTime( &t );
+    sprintf( 
+        szLogTxtBuff, 
+        "[20%02X-%02X-%02XT%02X:%02X:%02X.%02X][%s][%d]",
+        t.tm_year,
+        t.tm_mon,
+        t.tm_mday,
+        t.tm_hour,
+        t.tm_min,
+        t.tm_sec,
+        t.tm_hundredth,
+        __FILE__,
+        __LINE__
+    );
+    putStr (1, szLogTxtBuff );
+    va_start(argptr, fmt);    
+    vsprintf( szLogTxtBuff, fmt, argptr );    
+    va_end(argptr);
+    putStr (1, szLogTxtBuff );
+    putStr (1, "\n" );
+}
+
+void delay( unsigned char n /* x 10ms */){
+    unsigned char i = n;
+    while ( i-- ) {
+        HALT();
+        HALT();        
+        HALT();
+        HALT();
+        HALT();                
+    }
+}
+
+volatile unsigned char rxBuffer[64] = "";
+volatile unsigned char rxIndex = 0;
+volatile unsigned char rxReady = 0;
+
+void OnReceiveA(void) __interrupt {
+    unsigned char newChar = getChar( 0 );
+    if ( newChar == 0x0D ) { 
+        rxReady = 1; 
+        rxIndex = 0;
+    }
+    else {
+        rxBuffer[ rxIndex ] = newChar;
+        rxIndex++;
+        if ( rxIndex == sizeof(rxBuffer) ) {
+            rxIndex = 0;    
+        }
+    }
+    EI();    
+}
+
+#define SIOIRQOFFSET(loAddr)   LOBYTE(loAddr)+0x10
+
+
+unsigned char getADC(void) __naked {
+    __asm
+        ld  A,#0x00
+        out (0xE2),A        ; PC-0xE2
+        ; reset vars
+        ld  B,#8            ; bits
+        ld  C,#0            ; keep A/D val.
+getADC$0:
+        ; get bit from ADC
+        in  A,(0xE2)
+        and A,#0x80        
+        or A,C                  ; A := A|C
+        rlca                    ; >> wziuuuu
+        ld C,A                  ; put in C back     
+        ; clock _/~\_
+        ld  A,#0x02
+        out (0xE2),A     ; /cs = L, CLK = H
+        ld  A,#0x00
+        out (0xE2),A     ; /cs = L, CLK = L
+        ; get next bit 
+        djnz getADC$0
+        ; /CS = H
+        ld  A,#0x01
+        out (0xE2),A     ; /cs = H, CLK = L
+        ld L,C                  ; result        
+        ret
+    __endasm;
+}
+
+
+void main( void ) {
+    unsigned char rawADC;
+    int outDoorTemp;
+    sioInit( 0, B300 );    
+    sioInit( 1, B38400 );
+    
+    irqHandlersTable[ IRQ_CTC_CH0 ] = 0x0000;
+    irqHandlersTable[ IRQ_CTC_CH1 ] = 0x0000;
+    irqHandlersTable[ IRQ_CTC_CH2 ] = 0x0000;
+    irqHandlersTable[ IRQ_CTC_CH3 ] = 0x0000;                    
+    
+    irqHandlersTable[ IRQ_SIO_CHA_TxEmpty ] = 0x0000;
+    irqHandlersTable[ IRQ_SIO_CHA_ExtChange ] = 0x0000;
+    irqHandlersTable[ IRQ_SIO_CHA_RxAvailable ] = (unsigned short)&OnReceiveA;
+    irqHandlersTable[ IRQ_SIO_CHA_SpecialCond ] =  0x0000;
+
+    irqHandlersTable[ IRQ_SIO_CHB_TxEmpty ] = 0x0000;
+    irqHandlersTable[ IRQ_SIO_CHB_ExtChange ] = 0x0000;
+    irqHandlersTable[ IRQ_SIO_CHB_RxAvailable ] = 0x0000;
+    irqHandlersTable[ IRQ_SIO_CHB_SpecialCond ] = 0x0000;            
+        
+    setIrqHandlersTable( HIBYTE( irqHandlersTable ) );    
+    
+    USER8255_CTRL = P8255_MODE_CTRL_BYTE(
+        P8255_GROUP_A_MODE_0,
+        P8255_PA_OUTPUT,
+        P8255_PC74_INPUT,
+        P8255_GROUP_B_MODE_0,
+        P8255_PB_OUTPUT,
+        P8255_PC30_OUTPUT
+    ); 
+    
+    USER8255_PA = 0x00;
+    USER8255_PB = 0x00;
+    USER8255_PC = 0x01;    
+    
+    log("IM2 Irq Tab= %04X", (unsigned short)irqHandlersTable );        
+    log("Ch.A.Rx int= %04X", (unsigned short)&OnReceiveA );    
+        
+    sioSetIrqHandlersTable( SIOIRQOFFSET( irqHandlersTable ) );   
+    
+    sioIrqEnable( 0, IRQ_NONE );
+    sioIrqEnable( 1, IRQ_NONE );            
+
+    log( "SIO init done %s","" );            
+    
+    memset( rxBuffer, 0x00, sizeof(rxBuffer) );    
+    
+    IM2();
+    EI();
+    
+    log( "Z80 in IM2 mode %s", "" );                
+        
+    while (1) {   
+        rawADC = getADC();
+        log ("raw ADC value: %02X", rawADC );        
+        outDoorTemp = rawADC-50;
+        log ("Tout = %02d", outDoorTemp );
+        delay ( 100 );
+    }    
+}
+// fin
