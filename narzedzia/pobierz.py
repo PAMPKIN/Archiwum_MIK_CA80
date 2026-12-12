@@ -166,10 +166,14 @@ def zrodlo_youtube():
     for w in wiersze:
         cel = os.path.join(ROOT, w["plik_docelowy"])
         os.makedirs(cel, exist_ok=True)
+        wzor = os.path.join(cel, "%(title)s [%(id)s].%(ext)s")
+        # 1) film, miniatura i metadane – bez napisów, żeby błąd 429 przy napisach nie przerwał pobierania
         subprocess.call(["yt-dlp", "--no-overwrites", "--write-info-json", "--write-thumbnail",
-                         "--write-subs", "--write-auto-subs", "--sub-langs", "pl,en",
-                         "-f", "bv*[height<=720]+ba/b[height<=720]",
-                         "-o", os.path.join(cel, "%(title)s [%(id)s].%(ext)s"), w["url"]])
+                         "-f", "bv*[height<=720]+ba/b[height<=720]", "-o", wzor, w["url"]])
+        # 2) napisy osobno; brak lub błąd napisów nie jest problemem
+        subprocess.call(["yt-dlp", "--skip-download", "--ignore-errors", "--write-subs", "--write-auto-subs",
+                         "--sub-langs", "pl,en", "--sleep-subtitles", "5", "-o", wzor, w["url"]])
+        time.sleep(3)
 
 
 def sumy_kontrolne():
