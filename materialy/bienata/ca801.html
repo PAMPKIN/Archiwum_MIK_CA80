@@ -1,0 +1,424 @@
+<head>
+	<title>bienata (archiwum)</title>
+	<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="tasza.css" type="text/css">
+    <link href="prism.css" rel="stylesheet" />	
+</head>
+<body>
+<script src="prism.js"></script>
+<center>
+<center>
+<br>
+<table width="900" cellspacing="0" cellpadding="0" class="page_text">
+<tr>
+	<td align="left" valign="center">
+		<b>Mikrokomputer CA80</b><br>
+		<i>informacje ogólne</i></b><br>      
+	</td>
+	<td align="right" valign="center">
+		<img src="ca80/_IMG_3098.JPG" width="240">
+	</td>
+</tr>
+	<tr>
+		<td align="left" colspan="2">
+		<hr>
+        <center>
+<table width="50%" border="0" class="small_text">
+<tr><td align='center'>♣</td><td width='90%' align='center' nowrap><a href='ca801.php'><b>charakterystyka i informacje ogólne</b></a></td><td align='center'>♣</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca802.php'>książki / dokumentacja (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca803.php'>ulotki i broszurki MIK (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca804.php'>skany artykułów z prasy (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca805.php'>programator EPROM (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca806.php'>dwupunktowy termometr (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca809.php'>licznik-timer Z80-CTC i dioda RGB (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8010.php'>Direct Memory Loader - ładowarka do pamięci (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca807.php'>próbnik stanów logicznych MIK03C (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca808.php'>zdalnie sterowana klawiatura (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8011.php'>przegląd procedur systemowych (programowanie)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8012.php'>interfejs RS-232 z układem Z80-SIO/0</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8013.php'>hex2wav - ładowanie programów do CA80 z plików audio</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8014.php'>sterownik mikroprocesorowy CA82</a></td><td align='center'>♧</td></tr><tr><td align='center' colspan=3><br>☘<br></td></tr></table>
+</center>
+       		
+        <!-- ctx here -->
+<pre><code class="language-objectpascal">1. Program główny powinien być zbiorem dobrze pomyślanych procedur.
+2. Im dłużej się myśli, tym lepsze procedury można wymyślić.
+3. Myślenie w nieskończoność nie ma sensu.
+"Elementarne zasady dobrego stylu programowania", MIK02, str.134
+</code></pre>
+<br>
+<b><font size=4>❦</font> Charakterystyka</b><br>
+<br>
+Mikrokomputer CA80 jest systemem mikroprocesorowym zaprojektowanym do celów edukacyjnych, choć możliwe jest jego wykorzystanie do profesjonalnych celów sterowania i kontroli.<br>
+<br>
+<img src="ca80/ca80_block.gif"><br>
+<br>
+Sercem CA80 jest procesor Z80 (Zilog), taktowany sygnałem zegarowym o częstotliwości 4MHz.  Interfejsem użytkownika jest klawiatura szesnastkowa oraz  ośmiopozycyjny wyświetlacz siedmiosegmentowy (VFD lub w starszych konstrukcjach - LED) .  Mikrokomputer wyposażony jest w mały głośniczek służący do sygnalizacji dźwiękowej. Możliwe jest też podłączenie zwykłego magnetofonu kasetowego w celu zapisywania/odczytu własnych programów.<br>
+<br>
+Pamięć systemu podzielona jest na cztery banki, każdy o rozmiarze 16kB. Bank o adresie 0000h obsadzony jest pamięcią EPROM, w której znajduje sie program monitora (oprogramowanie systemowe CA80). Banki o adresach 4000h i 8000h mogą być obsadzone dowolnym typem pamięci (RAM lub EPROM). W banku o adresie C000h musi być umieszczona pamięć RAM, ponieważ tam znajdują się dynamicznie zmieniające się dane żywotne dla działania systemu (zmienne monitora, bufor wyświetlacza, wektory przerwań maskowalnych, etc.).<br>
+<br>
+Do obsługi swoich urządzeń peryferyjnych system wykorzystuje układ 8255 (3x8-bit I/O), do niego właśnie podłączona jest klawiatura, sprzęg magnetofonu, głośniczek i konwertery napięcia dla wyświetlacza VFD. Dla aplikacji użytkownika przeznaczony jest oddzielny układ 8255, którego wszystkie wyprowadzenia są dostępne poprzez specjalne złącze ZU50 (złącze użytkownika). Na złączu tym dostępne są też wyprowadzenia układu czasowego Z80-CTC. Dodatkowo na ZU50 obecne są niektóre sygnały magistrali systemowej umożliwiając podłączanie własnych interfejsów tak, aby były widoczne w przestrzeni I/O procesora.<br>
+<br>
+Oprogramowanie systemowe (monitor) w podstawowej wersji zajmuje tylko 2kB i swobodnie mieści się w małej kostce EPROM typu 2716. Wersje bardziej rozbudowane (z większą ilością poleceń/aplikacji) wymagają pamięci typu 2732 (4kB) lub 2764 (8kB).  Płytka drukowana CA80 jest pomyślana tak sprytnie, aby można było obsadzać kolejne banki pamięci układami różnych typów (włączając w to kostki typu Zeropower-RAM).  Rekonfiguracja pamięci wymaga wykonania odpowiednich krosów pomiędzy oznaczonymi punktami na PCB, rzadziej wymagane jest przecięcie ścieżek. Ważne jest to, że CA80 wykorzystuje wyłącznie pamięci statyczne RAM, dane w takiej pamięci (w odróżnieniu od dynamicznych) przetrwają sprzętowy reset systemu.<br>
+<br>
+Systemowe oprogramowanie  - CA80 (monitor) umożliwia przeglądanie/modyfikację zawartości pamięci, uruchamianie własnych programów (zastawianie pułapek programowych, przeglądanie rejestrów CPU) oraz ich zapis/odczyt na taśmie zwykłego magnetofonu kasetowego. Dokładny opis poleceń monitora CA80 znajduje się w MIK05 oraz MIK09.<br>
+<br>
+Z punktu widzenia własnych aplikacji oprogramowanie systemowe można potraktować jako swego rodzaju BIOS (Basic Input Output System) - zestaw gotowych do użycia procedur obsługujących wyświetlacz, klawiaturę, etc. Monitor CA80 zawiera też programowo zrealizowany zegar czasu rzeczywistego - jest on obsługiwany (podobnie jak wyświetlacz i klawiatura) w przerwaniu NMI (Non-Maskable Interrupt) w sposób całkowicie przezroczysty dla aplikacji użytkownika.<br>
+<br>
+Sam monitor CA80 został napisany w sposób wyjątkowo elastyczny, istnieje możliwość podpięcia swoich własnych poleceń, możliwe jest też podłączenie własnych procedur w łańcuch wywołań wykonywany w przerwaniu niemaskowalnym (będą pracowały niejako 'w tle').  Obecność układu Z80-CTC umożliwia wykorzystanie wektorowego systemu przerwań maskowalnych (INT). Przerwania mogą  być generowane przez układ CTC co określoną ilość czasu lub po odliczeniu nakazanej ilości impulsów podawanych na odpowiednie wyprowadzenia złącza ZU50.<br>
+<br>
+Cały system, w podstawowej konfiguracji wymaga trzech napięć zasilających: +5V oraz +25V, -5V.  Dodatkowe napięcie +25V służy do zasilania obwodów wyświetlacza VFD, napięcie -5V jest potrzebne do zasilania wzmacniacza operacyjnego w sprzęgu magnetofonu.<br>
+<br>
+<br>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_3100.JPG" target=blank><IMG
+      src="ca80/IMG_3100.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_3098.JPG" target=blank><IMG
+      src="ca80/IMG_3098.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_3104.JPG" target=blank><IMG
+      src="ca80/IMG_3104.JPG" width="200" border=0></A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_3112.JPG" target=blank><IMG
+      src="ca80/IMG_3112.JPG" width="200" border=0></A></TD>
+      
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle>płytka drukowana starego CA80</TD>
+    <TD vAlign=top align=middle>płytka procesora i klawiatury razem</TD>
+    <TD vAlign=top align=middle>stary CA80 po włączeniu zasilania</TD>
+    <TD vAlign=top align=middle>w zleceniu 0 - czyli zegarek</TD>
+  </TR>
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5084.JPG" target=blank><IMG
+      src="ca80/IMG_5084.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5085.JPG" target=blank><IMG
+      src="ca80/IMG_5085.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5086.JPG" target=blank><IMG
+      src="ca80/IMG_5086.JPG" width="200" border=0></A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5087.JPG" target=blank><IMG
+      src="ca80/IMG_5087.JPG" width="200" border=0></A></TD>      
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle colspan=4>kapturki na klawisze kontaktronowe DOLAM-u oraz wizja końcowa jak mogłyby wyglądać, złącza CANON DB50 w dużej ilości - bezcenne</TD>
+  </TR>
+    
+</TABLE>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4999.JPG" target=blank><IMG
+      src="ca80/IMG_4999.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4997.JPG" target=blank><IMG
+      src="ca80/IMG_4997.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4996.JPG" target=blank><IMG
+      src="ca80/IMG_4996.JPG" width="200" border=0></A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4993.JPG" target=blank><IMG
+      src="ca80/IMG_4993.JPG" width="200" border=0></A></TD>
+      
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle>rekonstrukcja starego CA80</TD>
+    <TD vAlign=top align=middle>płytka I/O czyl 8255 oraz Z80-CTC</TD>
+    <TD vAlign=top align=middle>widok na całość od spodu</TD>
+    <TD vAlign=top align=middle>profilowa fotka </TD>
+  </TR>
+</TABLE>
+
+
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4986.JPG" target=blank><IMG
+      src="ca80/IMG_4986.JPG" width="250" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4985.JPG" target=blank><IMG
+      src="ca80/IMG_4985.JPG" width="250" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/ca80_run.jpg" target=blank><IMG
+      src="ca80/small_ca80_run.jpg" border=0></A></TD>
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle>płytka drukowana CA80</TD>
+    <TD vAlign=top align=middle>otwarta obudowa komputerka CA80 (nowa wersja)</TD>
+    <TD vAlign=top align=middle>w taki sposób zgłasza się CA80 po resecie lub załączeniu zasilania</TD>
+  </TR>
+</TABLE>
+
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4991.JPG" target=blank><IMG
+      src="ca80/IMG_4991.JPG" width="250" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4990.JPG" target=blank><IMG
+      src="ca80/IMG_4990.JPG" width="250" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4988.JPG" target=blank><IMG
+      src="ca80/IMG_4988.JPG" width="250" border=0></A></TD>
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle>firmowa nalepka MIK</TD>
+    <TD vAlign=top align=middle>obudowa raz jeszcze</TD>
+    <TD vAlign=top align=middle>płytka główna nowego CA</TD>
+  </TR>
+</TABLE>
+
+
+
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5006.JPG" target=blank><IMG
+      src="ca80/IMG_5006.JPG" width="450" border=0> </A></TD>
+  </TR>
+  <TR>
+    <TD vAlign=top align=middle>stary i nowy - dwa CA80 na rodzinnym zdjęciu</TD>
+  </TR>
+</TABLE>
+<br>
+<hr>
+<br>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9ylbKqaUzWw" frameborder="0" allowfullscreen></iframe>
+</center>
+<br>
+<hr>
+<br>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" class="page_text">
+<tr>
+  <TD colspan=2 vAlign=bottom align=right><A href="ca80/ca82_top.jpg" target=blank><IMG src="ca80/small_ca82_top.jpg" border=0> </A></td>
+  <TD colspan=2 vAlign=bottom align=left><A href="ca80/ca82_bottom.jpg" target=blank><IMG src="ca80/small_ca82_bottom.jpg" border=0> </A></TD>
+</TR>
+ <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4939.JPG" target=blank><IMG
+      src="ca80/IMG_4939.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4940.JPG" target=blank><IMG
+      src="ca80/IMG_4940.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4941.JPG" target=blank><IMG
+      src="ca80/IMG_4941.JPG" width="200" border=0> </A></TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4942.JPG" target=blank><IMG
+      src="ca80/IMG_4942.JPG" width="200" border=0> </A></TD>
+ </TR>
+<tr><td colspan=4 align=center>
+młodszy brat CA80 czyli sterownik <b>CA82</b>
+</td>
+</tr>
+</table>
+<hr>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" class="page_text">
+<TR><TD vAlign=bottom align=right>
+<A  href="ca80/all_MIK06_IMG_4962.JPG" target=blank>
+<IMG src="ca80/all_MIK06_IMG_4962.JPG" width="350" border=0>
+</A></td>
+<td align=left valign=bottom>
+<A  href="ca80/all_MIK06_IMG_4961.JPG" target=blank>
+<IMG src="ca80/all_MIK06_IMG_4961.JPG" width="350" border=0>
+</A></td></tr>
+<tr><td align=center colspan=2>
+płytki dodatkowe: sterowanie światłami i pozytywka - <b>MIK51</b>, częstościomierz-czasomierz <b>MIK50</b> programator EPROM oraz układ testowy <b>MIK03B</b>
+</TD></TR></table>
+<hr>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" class="page_text">
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/IMG_5115.JPG" target=blank>
+<IMG src="ca80/IMG_5115.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5116.JPG" target=blank>
+<IMG src="ca80/IMG_5116.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5117.JPG" target=blank>
+<IMG src="ca80/IMG_5117.JPG" width="250" border=0>
+</A></td></tr>
+<tr><td align=center colspan=3 >
+płytki dodatkowe: fazowy sterownik mocy <b>MIK052</b> - opisywany w tomiku MIK06, od strony 81
+</TD></TR></table><br>
+<hr>
+<a name="MIK190"></a>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" class="page_text">
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/IMG_5093.JPG" target=blank>
+<IMG src="ca80/IMG_5093.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5094.JPG" target=blank>
+<IMG src="ca80/IMG_5094.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5095.JPG" target=blank>
+<IMG src="ca80/IMG_5095.JPG" width="250" border=0>
+</A></td></tr>
+
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/IMG_5096.JPG" target=blank>
+<IMG src="ca80/IMG_5096.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5097.JPG" target=blank>
+<IMG src="ca80/IMG_5097.JPG" width="250" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/IMG_5098.JPG" target=blank>
+<IMG src="ca80/IMG_5098.JPG" width="250" border=0>
+</A></td></tr>
+
+<TR><td align=center valign=bottom>
+<A  href="ca80/IMG_6154.JPG" target=blank>
+<IMG src="ca80/IMG_6154.JPG" width="250" border=0>
+</A></td><td > </td>
+<td align=center valign=bottom >
+<A  href="ca80/IMG_6155.JPG" target=blank>
+<IMG src="ca80/IMG_6155.JPG" width="250" border=0>
+</A></td></tr>
+
+<tr><td align=center colspan=3 >
+oto płytka MIK190 - prawie nowy CA80, ale egzemplarz bez maski lutowniczej, zupełnie surowy prototyp, bezcenny
+</TD></TR></table><br>
+<hr>
+<a name="pcb"></a>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" class="page_text">
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/MIK-interfaces-cu.jpg" target=blank>
+<IMG src="ca80/s-MIK-interfaces-cu.jpg" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/MIK-interfaces-topovl.jpg" target=blank>
+<IMG src="ca80/s-MIK-interfaces-topovl.jpg" border=0>
+</A></td>
+</tr>
+
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/MIK-90-topovl.jpg" target=blank>
+<IMG src="ca80/s-MIK-90-topovl.jpg" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/MIK-90-bottom-cu.jpg" target=blank>
+<IMG src="ca80/s-MIK-90-bottom-cu.jpg" border=0>
+</A></td>
+</tr>
+
+<TR><TD vAlign=bottom align=center colspan=2>
+<A  href="ca80/MIK-191-bottom-cu.jpg" target=blank>
+<IMG src="ca80/s-MIK-191-bottom-cu.jpg" border=0>
+</A></td>
+</tr>
+
+<TR><TD vAlign=bottom align=center>
+<A  href="ca80/MIK-190-top.jpg" target=blank>
+<IMG src="ca80/s-MIK-190-top.jpg" border=0>
+</A></td>
+<td align=center valign=bottom>
+<A  href="ca80/MIK-190-bottom-cu.jpg" target=blank>
+<IMG src="ca80/s-MIK-190-bottom-cu.jpg" border=0>
+</A></td>
+</tr>
+
+
+<tr><td align=center colspan=2 >
+a oto skany płytek drukowanych, gdyby ktoś chciał to przerysować w Kicad czy Protel
+</TD></TR></table>
+
+<hr>
+<TABLE cellSpacing=10 cellPadding=0 width="100%" align=center valign="top" border=0 class="page_text">
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/_IMG_4269.JPG" target=blank><IMG
+      src="ca80/_IMG_4269.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4267.JPG" target=blank><IMG
+      src="ca80/IMG_4267.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4268.JPG" target=blank><IMG
+      src="ca80/IMG_4268.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_4270.JPG" target=blank><IMG
+      src="ca80/IMG_4270.JPG" width="200" border=1> </A>
+    </TD>
+  </TR>
+  <TR>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5088.JPG" target=blank><IMG
+      src="ca80/IMG_5088.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5089.JPG" target=blank><IMG
+      src="ca80/IMG_5089.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5090.JPG" target=blank><IMG
+      src="ca80/IMG_5090.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_5091.JPG" target=blank><IMG
+      src="ca80/IMG_5091.JPG" width="200" border=1> </A>
+    </TD>
+  </TR>
+  
+<tr><td align=center colspan=4 >
+ciekawostka - pośrednie wersje CA80, które /na mój stan wiedzy/ nigdy nie trafiły do końcowych użytkowników<br>
+całkiem ciekawie zbudowany układ główny oraz klawiaturka kontaktronowa, sygnowane CA80...
+</TD></TR> 
+  <TR>   
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_9731.JPG" target=blank><IMG
+      src="ca80/IMG_9731.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_9730.JPG" target=blank><IMG
+      src="ca80/IMG_9730.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_9729.JPG" target=blank><IMG
+      src="ca80/IMG_9729.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle><A
+      href="ca80/IMG_9728.JPG" target=blank><IMG
+      src="ca80/IMG_9728.JPG" width="200" border=1> </A>
+    </TD>
+  </TR>
+  <TR>   
+    <TD vAlign=bottom align=middle colspan=2><A
+      href="ca80/IMG_9726.JPG" target=blank><IMG
+      src="ca80/IMG_9726.JPG" width="200" border=1> </A>
+    </TD>
+    <TD vAlign=bottom align=middle colspan=2><A
+      href="ca80/IMG_9725.JPG" target=blank><IMG
+      src="ca80/IMG_9725.JPG" width="200" border=1> </A>
+    </TD>
+  </TR>  
+<tr><td align=center colspan=4 >
+jeszcze jeden egzemplarz luźnej klawiaturki kontaktronowej do prototypu CA80, niestety w stanie średnim
+</TD></TR> 
+</TABLE>
+<br>
+<br>
+<center>
+<i>Wszelkie fotografie na tej stronce są moją własnością i dotyczą egzemplarzy CA80, które osobiście posiadam w swej kolekcji.<br>
+Skany materiałów/artykułów pochodzą z posiadanych przeze mnie numerów Re lub papierowych oryginałów broszurek MIK.</i></center>
+<br>
+</td>
+</tr>
+</table>
+<table width=800 cellspacing=0 cellpadding=0 height=9>
+<tr>
+	<td nowrap>
+		<img src="images/left.gif">
+	</td>
+	<td nowrap>
+		<a href='index.php' title='Do strony głównej...'><img src='images/center_back.gif' border=0></a>	</td>
+	<td nowrap>
+		<img src="images/right.gif">
+	</td>
+</tr>
+</table>
+<table width=100% cellspacing=0 cellpadding=0><tr><td width=100% height=5></td></tr></table>
+<font class="small"><span style="background: gray">&nbsp;tasza&nbsp;</span> 2004-2021 | archiwum kabema 2021</font>
+
+</body>
+

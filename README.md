@@ -15,7 +15,10 @@ Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80
 | [`katalog/bienata.md`](katalog/bienata.md) | Strona taszy/bienaty o CA80 i lista zeszytów MIK01–MIK11. |
 | [`katalog/youtube.md`](katalog/youtube.md) | 17 filmów o CA80. |
 | [`katalog/inne.md`](katalog/inne.md) | Artykuły, Hackaday, Hackster i inne odnośniki. |
-| [`narzedzia/`](narzedzia) | `pobierz.py` – pobiera wszystkie skatalogowane pliki; `manifest.csv` – lista plików do pobrania; `klonuj_zrodla.sh` – klonuje repozytoria źródłowe. |
+| [`materialy/bienata/`](materialy/bienata) | Kopia stron bienaty o CA80: HTML, ok. 430 zdjęć, nagrania audio. |
+| [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga Klon CA80: każdy wpis jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)). |
+| [`materialy/elektroda/`](materialy/elektroda), [`materialy/microgeek/`](materialy/microgeek) | Załączniki z forów (po zaimportowaniu – patrz niżej). |
+| [`narzedzia/`](narzedzia) | `pobierz.py` – pobiera skatalogowane pliki; `importuj_pobrane.py` – rozkłada pliki pobrane przeglądarką; `manifest.csv` – lista plików; `klonuj_zrodla.sh` – klonuje repozytoria źródłowe. |
 
 ## Pobieranie brakujących plików
 
@@ -30,6 +33,8 @@ python3 narzedzia/pobierz.py --zrodlo youtube      # wymaga yt-dlp
 ./narzedzia/klonuj_zrodla.sh                       # repozytoria GitHub do zrodla/
 ```
 
+Zamiast eksportu ciasteczek można też pobrać załączniki zalogowaną przeglądarką pod nazwami `ca80_<źródło>_<id>__<nazwa>` i rozłożyć je do archiwum poleceniem `python3 narzedzia/importuj_pobrane.py [folder]` (domyślnie folder Pobrane).
+
 `cookies.txt` to ciasteczka zalogowanej sesji wyeksportowane z przeglądarki w formacie Netscape; plik jest w `.gitignore`. Skrypt na koniec tworzy `SHA256SUMS`.
 
 Uwaga na rozmiar: pełne skany MIK z elektrody to ok. 1 GB (trzy wersje tego samego kompletu). Pojedyncze pliki mieszczą się w limicie GitHuba (100 MB), ale całość warto przejrzeć przed wypchnięciem i ewentualnie zostawić tylko wersję pełnej rozdzielczości.
@@ -40,7 +45,7 @@ Uwaga na rozmiar: pełne skany MIK z elektrody to ok. 1 GB (trzy wersje tego sam
 - [x] Obrazy ROM i skany MIK05B/MIK08 w repozytorium.
 - [x] Pełne katalogi: elektroda, microgeek, klonca80, bienata, YouTube.
 - [ ] Pliki z elektrody i microgeek (wymagają zalogowania).
-- [ ] Kopia stron bienaty i bloga klonca80 ze zdjęciami.
+- [x] Kopia stron bienaty i bloga klonca80 ze zdjęciami (ok. 30 plików ze strony bienaty serwer już nie udostępnia).
 - [ ] Kopie filmów YouTube.
 
 ## Prawa autorskie

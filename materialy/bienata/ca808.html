@@ -1,0 +1,221 @@
+<head>
+	<title>bienata (archiwum)</title>
+	<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="tasza.css" type="text/css">
+    <link href="prism.css" rel="stylesheet" />	
+</head>
+<body>
+<script src="prism.js"></script>
+<center>
+<center>
+<br>
+<table width="900" cellspacing="0" cellpadding="0" class="page_text">
+<tr>
+	<td align="left" valign="center">
+		<b>Mikrokomputer CA80</b><br>
+		<br>      
+		<i>zdalne sterowanie klawiaturą</i></b><br>      
+		<br>
+	</td>
+	<td align="right" valign="center">
+		<img src="ca80/00_IMG_5276.JPG" width="240">
+	</td>
+</tr>
+	<tr>
+		<td align="left" colspan="2">
+		<hr>
+        <center>
+<table width="50%" border="0" class="small_text">
+<tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca801.php'>charakterystyka i informacje ogólne</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca802.php'>książki / dokumentacja (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca803.php'>ulotki i broszurki MIK (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca804.php'>skany artykułów z prasy (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca805.php'>programator EPROM (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca806.php'>dwupunktowy termometr (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca809.php'>licznik-timer Z80-CTC i dioda RGB (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8010.php'>Direct Memory Loader - ładowarka do pamięci (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca807.php'>próbnik stanów logicznych MIK03C (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♣</td><td width='90%' align='center' nowrap><a href='ca808.php'><b>zdalnie sterowana klawiatura (akcesoria)</b></a></td><td align='center'>♣</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8011.php'>przegląd procedur systemowych (programowanie)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8012.php'>interfejs RS-232 z układem Z80-SIO/0</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8013.php'>hex2wav - ładowanie programów do CA80 z plików audio</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8014.php'>sterownik mikroprocesorowy CA82</a></td><td align='center'>♧</td></tr><tr><td align='center' colspan=3><br>☘☘☘☘☘☘☘☘<br></td></tr></table>
+</center>
+       		
+<!-- ctx here -->
+<br>
+Temat zdalnego sterowania panelem operatorskim pewnego `starego, smutnego urządzenia` wpadł mi w pracy kilka tygodni temu, w ramach eksperymentów jakby tu z zadania się wykaraskać wykorzystałam także systemik CA80. Potem zbudowanie sterowanej klawiaturki do CA stało się celem samym w sobie i zaowocowało materiałem jak poniżej, no i jak bożkowie celtyccy dadzą - wypracowaniem w którymś z wiosennych numerów EdW.<br>
+<br>
+<b><font size=4>❦</font> podglądanie klawiatury CA80</b><br>
+<br>
+Oczywiście niezawodne pudełeczko AD2 w roli analizatora stanów logicznych, należy zaznajomić się z przebiegami czasowymi na liniach klawiatury starego CA80 (dziesięć kolumn /7442/ x trzy rzędy /PA6,5,4/ kostki 8255).<br>
+<br>
+<IMG  src="ca80/01_IMG_5201.JPG" width="440"><br>
+<br>
+Praca dekodera 4/10 zgodna z oczekiwaniem, smutkiem napawa czas trwania wyboru jednej kolumny klawiatury - około 100us.<br>
+<br>
+<IMG  src="ca80/01_kbd-1.png" width="440">&nbsp;<IMG src="ca80/01_kbd-2.png" width="440"><br>
+<br>
+<b><font size=4>❦</font> wparcie sprzętowe</b><br>
+<br>
+Cała zabawa w zdalną klawiaturę wymaga pewnych zabiegów układowych, a pryncypia w tym są dwa:<br>
+<li> zakaz "grzebania" w układach CA80 bo i tak już od życia dostał, dopuszczalne są tylko nieinwazyjne metody pobierania danych<br>
+<li> minimalizacja zajętości linii I/O Arduino - najlepiej byłoby, aby wszystko zmieściło się w jednym arduinowym porcie.<br>
+<br>
+I stąd właśnie obecność układu 74147 - enkodera priorytetowego 10/4, którego dokumentację znajdziemy tu: <a href="http://www.ti.com/lit/ds/sdls053b/sdls053b.pdf"><b>➮ 10-line to 4-line priority enkoders</b></a>. Kostka przytrafiła mi się w SMD stąd płytka-adapter (btw, dwukrotnie droższa od samego układu, no taki life).<br>
+<br>
+<IMG  src="ca80/02_IMG_5198.JPG" width="300"><IMG src="ca80/02_IMG_5199.JPG" width="300"><IMG src="ca80/02_IMG_5289.JPG" width="300"><br>
+<br>
+<b><font size=4>❦</font> dygresja o łączeniu płytek w starym CA80</b><br>
+<br>
+Tu uważam za wielce zasadną wtrącinę o łączeniu płytek CA80, bo szczerze mówiąc słabo mi się robi na widok pokracznie i niestety na stałe polutowanych wiązek przewodów pomiędzy płytkami systemu. Listwy goldpin są przecież ogólnie dostępne, jednopinowe, łamane z listwy nasadki także - jaki problem pospinać to elastycznymi przewodami? Na upartego można by wykorzystać choćby tanie jak ryż, chińskie kabelki do płytek stykowych. Daje to super komfort pracy z tak połączonymi płytkami, jak się kabelek wyrobi - wymiana na inny to dosłownie chwila. No i mamy tym sposobem drugi komplet styków do wykorzystania do własnych celów, od podpinania analizatora logicznego (jak AD2) po własne fanaberie (jak moje 74147). <br>
+<br>
+<IMG  src="ca80/03_IMG_5273.JPG" width="300"><IMG  src="ca80/03_IMG_5278.JPG" width="300"><IMG  src="ca80/03_IMG_5279.JPG" width="300"><br>
+<br>
+<IMG  src="ca80/03_IMG_5281.JPG" width="300"><IMG  src="ca80/03_IMG_5282.JPG" width="300"><IMG  src="ca80/03_IMG_5283.JPG" width="300"><br>
+<br>
+<IMG  src="ca80/03_IMG_5293.JPG" width="300"><IMG  src="ca80/03_IMG_5294.JPG" width="300"><IMG  src="ca80/03_IMG_5295.JPG" width="300"><br>
+<br>
+<b><font size=4>❦</font> interfejs - cześć Arduino</b><br>
+<br>
+Schemat części elektronicznej finalnie wypada taki i zasada działania w dwóch zdaniach: binarna pozycja logicznego zera ustawianego podczas skanowania klawiatury jest odtwarzana w enkoderze 74147 i wprowadzana do Ardu, takoż z Ardu wychodzą trzy bity sterujące rzędami klawiatury (8255.PA6,5,4) systemu CA80. Program w Ardu mapuje znak z łącza szeregowego na odpowiedni element tabeli lookup indeksowanej numerem kolumny, wartość tego elementu stanowi o wciśnięciu lub zwolnieniu wybranego klawisza, ot co.
+<br>
+<IMG  src="ca80/05_kbd-sch.png"><br>
+<br>
+<IMG  src="ca80/05_kbd-tab.png" width="500"><br>
+<br>
+Oczywiście program na Arduino (UNO):<a href="https://github.com/bienata/CA80/blob/master/ca80typer_ardu/ca80typer_ardu.ino"><b>➮ ca80typer_ardu.ino</b></a><br>
+<br>
+<IMG  src="ca80/06_IMG_5284.JPG" width="440">&nbsp;<IMG src="ca80/06_IMG_5286.JPG" width="440"><br>
+<br>
+<IMG  src="ca80/07_IMG_5275.JPG" width="300"><IMG  src="ca80/07_IMG_5277.JPG" width="300"><IMG  src="ca80/07_IMG_5280.JPG" width="300"><br>
+<br>
+Program w Pascal na komputer PC:<a href="https://github.com/bienata/CA80/blob/master/ca80typer_pc/ca80typer.pas"><b>➮ ca80typer.pas</b></a><br>
+<br>
+Skrócona instrukcja obsługi:<br>
+<pre><code class="language-bash">ca80typer --port=nazwa_portu --speed=szybkosc_klikania --file=scieżka_do_pliku_HEX [ --address=adres_startu_programu ]
+ca80typer --port=nazwa_portu --speed=szybkosc_klikania --command="klawisze_CA80"
+</code></pre>
+Pierwsze wywołanie załaduje i wklika nam do pamięci CA80 kod maszynowy w formacie Intel HEX, jest też możliwy automatyczny start programu, zaraz po wpisaniu, użycie opcji --address odpowiada klawiszom [G][nnnn][=]. Co do zasady nowy rekord HEX jest wklikiwany osobna sekwencją systemowego polecenia [D], daje to możliwość porozkładania sobie testowych danych i procedurek pod `ładnymi` adresami, np. 8000, c000, c100, etc/itd. <br>
+Drugie wywołanie daje możliwość wydawania luźnych komend CA80, tak, jakbyśmy pisali po jego klawiaturce. Dobrze jest rozpoczynać sekwencję co najmniej dwoma "mm", to wywołanie Monitora. No niestety, ale interfejsik mój się czasem gubi i trzeba go przywołać do porządku i znanego a priori stanu wejściowego.<br>
+W obu przypadkach parametr --speed określa opóźnienie pomiędzy kliknięciami, zbyt mały może doprowadzić do błędów (Err CA80), zbyt wielka wartość spowoduje, że zanudzimy się na śmierć, 250...400 to jest tak akurat do kręcenia filmików czy robienia pokazów na żywo. Przykłady - wpisanie i uruchomienie demo_com_1.hex oraz ustawienie i wywołanie zegarka zleceniami [1] oraz [0].<br>
+<pre><code class="language-bash">./ca80typer --port=/dev/ttyACM0 --speed=300 --file=demo_com_1.hex --address=c000
+</code></pre>
+<pre><code class="language-bash">./ca80typer --port=/dev/ttyACM0 --speed=300 --command="mmm120.24.00=0"
+</code></pre>
+<br>
+<b><font size=4>❦</font> pierwsze próby sterowania</b><br>
+<br>
+Testy reakcji na klawisze:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/fiDROmzXWpI?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><br>
+<br>
+Prymitywny programik testowy z MIK05: <a href="https://github.com/bienata/CA80/blob/master/demo_com_1.asm"><b>➮ demo_com_1.asm</b></a><br>
+<pre><code class="language-asm6502">.cr Z80
+        .tf demo_com_1.hex,INT
+        .lf demo_com_1.lst
+        .in ca80.inc        
+        .sm     CODE            
+        .or     $C000       
+demo1:  
+        ld      C, $73
+        call    SYS_COM
+        .db     $17
+        jp      $
+</code></pre>
+<br>
+Wydane kolejno polecenia:<br>
+[E][c000][.][c010][.][0][=] - wyzerowanie RAM c000-c010<br>
+[D][c000][=][=][=]...[=] - przegląd zleceniem D czy są zera<br>
+[D][c000][=][0e][=][73][=]... - wpisanie kodu maszynowego <br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WVheTaQkF1U?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><br>
+<br>
+Następnie, testowe 'hello': <a href="https://github.com/bienata/CA80/blob/master/hello1.asm"><b>➮ hello1.asm</b></a><br>
+<pre><code class="language-asm6502">.cr Z80
+        .tf hello1.hex,INT
+        .lf hello1.lst
+        .in     ca80.inc        
+        .sm     CODE    
+        .or     $C000       
+main:   
+        ld      SP,$ff66        
+        ld      HL, message
+        call    SYS_PRINT
+        .db     $50     
+.loop:
+        jp      .loop
+        ; 
+message
+        .db $76, $79, $38, $38, $3f, $ff    
+</code></pre>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Rox6fvUt260?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><br>
+<br>
+praca z terminalem PuTTY, można radośnie klikać po klawiaturce CA80:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/CXFCj8x3VkY?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><br>
+<br>
+<b><font size=4>❦</font> wszystko samo za mnie sie dzieje</b><br>
+<br>
+Program demonstracyjny 'hello.edw': <a href="https://github.com/bienata/CA80/blob/master/hello_edw.asm"><b>➮ hello_edw.asm</b></a><br>
+<pre><code class="language-asm6502">.cr Z80
+        .tf hello_edw.hex,INT
+        .lf hello_edw.lst
+        .in     ca80.inc    ; deklaracje systemowe  
+        .sm     CODE        ; kod w RAM od C000
+        .or     $C000       
+main:   ld      SP,$ff66    ; ustaw stos        
+        ld      HL, msg1    ; adres komunikatu
+        call    SYS_PRINT   ; pokaz
+        .db     $80         ; na caly wyswietlacz
+.loop:  jp      .loop       ; while(1)
+        ; hello.edw
+msg1:   .db     $74, $79, $38, $38
+        .db     $dc, $79, $5e, $1c 
+        .db     EOM
+</code></pre>
+Skrypt powłoki do wklikiwania kolejnych poleceń: <a href="https://github.com/bienata/CA80/blob/master/demo_edw.sh"><b>➮ demo_edw.sh</b></a><br>
+<pre><code class="language-bash">#!/bin/bash
+serialPort="--port=/dev/ttyACM0"
+slow="--speed=400"
+fast="--speed=200"
+CA80TP="./ca80typer_pc/ca80typer"
+echo "# wykasowanie pamięci, zlecenie E, zakres c000-c020"
+echo "# klawisze: [M][E][c000][.][c020][.][00][=]"
+echo "./ca80typer ${serialPort} ${slow} --command=\"mmmmme.c000.c020.00=\""
+${CA80TP} ${serialPort} ${slow} --command="mmmmme.c000.c020.00="
+echo " szybkie sprawdzenie zleceniem D czy są zera"
+echo "# klawisze: [M][D][c000][=][=][=][=][=]"
+echo "./ca80typer ${serialPort} ${slow} --command=\"mmmmmd.c000======mm\""
+${CA80TP} ${serialPort} ${slow} --command="mmmmmd.c000======mm"
+echo " wpisanie programiku hello_edw.hex od adresu c000 i uruchomienie"
+echo "# klawisze: [M][D][c000][=][31][=][66][=][ff][=]..."
+echo "# klawisze: [M][G][c000][=]"
+echo "./ca80typer ${serialPort} ${fast} --file=hello_edw.hex --address=c000" 
+${CA80TP} ${serialPort} ${fast} --file=hello_edw.hex --address=c000 
+</code></pre>
+<br>
+Zrzut terminala, wersja statyczna<br>
+<br>
+<IMG  src="ca80/06_kbd-con.png" width="900"><br>
+<br>
+Finalne zdjęcia CA80 z klawiaturą zarządzaną przez chińskie Arduino<br>
+<br>
+<IMG  src="ca80/07_IMG_5287.JPG" width="300"><IMG  src="ca80/07_IMG_5288.JPG" width="300"><IMG  src="ca80/07_IMG_5291.JPG" width="300"><br>
+<br>
+A na żywo wygląda to następująco:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/FUKro3aVGXw?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><br>
+<br>
+<br>
+#slowanawiatr, marzec 2019<br>
+<br>
+<!-- ctx here -->
+</td>
+</tr>
+</table>
+<table width=800 cellspacing=0 cellpadding=0 height=9>
+<tr>
+	<td nowrap>
+		<img src="images/left.gif">
+	</td>
+	<td nowrap>
+		<a href='index.php' title='Do strony głównej...'><img src='images/center_back.gif' border=0></a>	</td>
+	<td nowrap>
+		<img src="images/right.gif">
+	</td>
+</tr>
+</table>
+<table width=100% cellspacing=0 cellpadding=0><tr><td width=100% height=5></td></tr></table>
+<font class="small"><span style="background: gray">&nbsp;tasza&nbsp;</span> 2004-2021 | archiwum kabema 2021</font>
+
+</body>
+

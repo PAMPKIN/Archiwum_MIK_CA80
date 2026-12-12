@@ -1,0 +1,386 @@
+<head>
+	<title>bienata (archiwum)</title>
+	<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="tasza.css" type="text/css">
+    <link href="prism.css" rel="stylesheet" />	
+</head>
+<body>
+<script src="prism.js"></script>
+<center>
+<center>
+<br>
+<table width="900" cellspacing="0" cellpadding="0" class="page_text">
+<tr>
+    <td align="left" valign="center">
+        <b>Model termometru na bazie układów TLC549 oraz MCP9700</b><br>
+        <i>Aplikacja komputerka CA80</i>
+    </td>
+    <td align="right" valign="center">
+        <img src="ca80app/term/SUNP0079.JPG" width="240">
+    </td>
+</tr>
+    <tr>
+        <td align="left" colspan="2" class="page_text">
+        <hr>
+        <center>
+<table width="50%" border="0" class="small_text">
+<tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca801.php'>charakterystyka i informacje ogólne</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca802.php'>książki / dokumentacja (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca803.php'>ulotki i broszurki MIK (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca804.php'>skany artykułów z prasy (literatura)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca805.php'>programator EPROM (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♣</td><td width='90%' align='center' nowrap><a href='ca806.php'><b>dwupunktowy termometr (aplikacje)</b></a></td><td align='center'>♣</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca809.php'>licznik-timer Z80-CTC i dioda RGB (aplikacje)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8010.php'>Direct Memory Loader - ładowarka do pamięci (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca807.php'>próbnik stanów logicznych MIK03C (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca808.php'>zdalnie sterowana klawiatura (akcesoria)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8011.php'>przegląd procedur systemowych (programowanie)</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8012.php'>interfejs RS-232 z układem Z80-SIO/0</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8013.php'>hex2wav - ładowanie programów do CA80 z plików audio</a></td><td align='center'>♧</td></tr><tr><td align='center'>♧</td><td width='90%' align='center' nowrap><a href='ca8014.php'>sterownik mikroprocesorowy CA82</a></td><td align='center'>♧</td></tr><tr><td align='center' colspan=3><br>☘☘☘☘☘☘<br></td></tr></table>
+</center>
+                      
+<!-- begin -->
+<br>
+Pomiar temperatury to chyba jeden z najwdzięczniejszych tematów do elektronicznej dłubaniny. Nie wyrywa się, nie ucieka, przetworniki różnorakie i sensory w sumie tanie i łatwo dostępne, częstokroć jako próbki układowe. Cały wic w tym, aby zabawkę poskładać i ożywić jakimś mniej lub bardziej ambitnym programem. W wątku o Księżniczce Motoroli kolejne wyciągane z pudełka przetworniki A/C z wyjściem równoległym są maltretowane do znudzenia wręcz, tu nieco zmienimy klimat. Wystąpi dla odmiany szeregowy ośmiobitowy przetwornik A/C typu <a href="http://www.ti.com/lit/ds/slas067c/slas067c.pdf"><b>⇨ TLC549</b></a>, ale celem odetchnięcia na moment od Motki pomiarami sterować będzie mój ulubieniec CA80, ale w tej starej wersji.<br>
+<br>
+Schemat zabawki prosty jest niezmiernie, no ale porządek musi być, zatem:<br>
+<br>
+<img src="ca80app/term/CA80_termometr.png" width="650"><br>
+<br>
+Przetwornik TLC549 zapięty do portu PC układu 8255 (PIO użytkownika), ponieważ jest potrzeba posiadania jednej linii wejściowej oraz dwóch wyjściowych, wybór padł na port C, który można funkcjonalnie podzielić sobie na pół. Wybór bitów dla sygnałów: na dane PC.7, ponieważ to ładnie wyrównany najstarszy bit i nie będzie kombinowania w programie, jako CLK i /CS - 
+dwa najmłodsze.<br>
+Ze względu na malusie wartości wejściowe (jako czujnik T mamy naparapetowy MCP9700) napięcie referencyjne pobieram z LT431 w kwocie 2.5V. Z dokumentacji przetwornika wynika, że niżej już nie bardzo, zatem stanęło na 2.5V co mi daje mniej więcej 10mV/bit, łatwo wtenczas wyniki przeliczyć na fizyczne wartości (MCP9700 też ma 10mV/°C). Dodatkowo dla testów pojawiło się na płytce stykowej źródełko 1.2V na bazie LM385, na nim były wstępne uruchomienia programiku.<br>
+<br>
+Sama budowa modelu, to jak łatwo zgadnąć plątanina kolejna malownicza, czyli - jak zwykle.<br>
+<br>
+<img src="ca80app/term/IMG_0197.JPG" width="350"><img src="ca80app/term/IMG_0200.JPG" width="350"><br>
+<br>
+Sygnały CS,DATA, CLK z portu PC użytkownikowego układu 8255. W starym CA80 nie okablowałam sobie złącza DB50, no to teraz takie oto sztukowania się dzieją.<br>
+<br>
+<img src="ca80app/term/IMG_0198.JPG" width="350"><br>
+<br>
+Na podobnej zasadzie podkradamy masę, +5V i sygnał /RESET z grzebyka ZS (Złącze Systemowe).<br>
+<br>
+<img src="ca80app/term/IMG_0201.JPG"  width="350"><br>
+<br>
+Wprawne oko zauważy - odwrotnie wpięta sonda emulacyjna AVT270, no...szczerze napiszę - fala gorąca mnie zalała, a to co warknęłam to się tutaj nie nadaje do zacytowania. Ale szczęściem zasilacz mam chytry z podcięciem no i stare dobre polskie konstrukcje, i emulator i CA. Po poprawieniu złączki - maszyneria ruszyła radośnie, a Pani z Kosą schowała się w cieniu, ona cierpliwa jest.<br>
+<br>
+<img src="ca80app/term/IMG_0205.JPG" width="350"><img src="ca80app/term/IMG_0206.JPG" width="350"><br>
+<br>
+Na niewielkiej płytce stykowej kadłubek układu, przetwornik na brzeżku ponieważ jeszcze miejsce tam będzie mi potrzebne.<br>
+<br>
+<img src="ca80app/term/IMG_0207.JPG"  width="350"><img src="ca80app/term/IMG_0208.JPG"  width="350"><br>
+<br>
+CA80 zgłoszony jak zwykle, ale już pod kontrolą emulatora AVT270.<br>
+<br>
+Pierwsze uruchomienia programiku, zasadniczo wszystko super tylko kierunek rotowania bitów mi się pomylił i wynik od czapki, no zdarza się.<br>
+<br>
+<img src="ca80app/term/IMG_0210.JPG" width="350"><img src="ca80app/term/IMG_0211.JPG" width="350"><br>
+<br>
+Pomiar źródełka testowego 1.24V z LM385:  $80 = 128, 128 * 10mV = 1.28V - jak na pierwszy raz i taki druciak, to wynik jest do przyjęcia. <br>
+<br>
+<img src="ca80app/term/IMG_0214.JPG" width="300"><img src="ca80app/term/IMG_0215.JPG" width="300"><img src="ca80app/term/IMG_0216.JPG" width="300"><br>
+<br>
+A to już wyniki z MCP9700 na parapecie, kruszeje sobie na mrozie. Zakres V640 przestawiłam z 1.5V na 500mV, widać ładnie jakieś 475mV, co daje -25mV poniżej progowego 0°C=500mV, czyli mamy około -2°C za oknem. No a CA80 pokazywał $2E..$2F czyli 46..47, po przeliczeniu na miliwolty a potem na °C w miarę się zgadza, jest całkiem fajnie.<br>
+<br>
+<img src="ca80app/term/IMG_0217.JPG" width="350"><br>
+<br>
+Rzut oka na grządkę z przetwornikiem i napięciami odniesienia i zabieramy się za program.<br>
+<br>
+Całością zabawki zarządza prościutki programik w assemblerze Z80, kompletny kod tu: <a href="https://github.com/bienata/CA80/blob/master/TLC549-1.asm"><b>⇨ TLC549-1.asm</b></a> (tak, to ponownie SB-Assembler, tylko z overlay Z80), a ja zwyczajowo wspomnę o ciekawszych fragmentach. <br>
+<br>
+Z programiku kluczowe w sumie jest rozmawianie z przetwornikiem przy pomocy procedurki <b>getADC</b>, zrobione na podstawie lektury dokumentacji i wygląda tak:<br>
+<br>
+<pre class="code">
+getADC: 
+ 		push BC 
+ 		; /CS = L 
+ 		ld	A,%0000.0000	 
+ 		out	(USER8255+PC),A		 
+ 		; reset vars 
+ 		ld	B, 8		    ; bits 
+ 		ld  C, 0			; keep A/D val. 
+.continue: 
+ 		; get bit from ADC 
+ 		in	A, (USER8255+PC) 
+ 		and	A,%1000.0000		 
+ 		or A,C					; A := A|C 
+ 		rlca 					; >> wziuuuu 
+ 		ld C,A					; put in C back		 
+ 		; clock _/~\_ 
+ 		ld	A,%0000.0010	 
+ 		out	(USER8255+PC),A		; /cs = L, CLK = H 
+ 		ld	A,%0000.0000	 
+ 		out	(USER8255+PC),A		; /cs = L, CLK = L 
+ 		; get next bit  
+ 		djnz .continue		 
+ 		; /CS = H 
+ 		ld	A,%0000.0001	 
+ 		out	(USER8255+PC),A		; /cs = H, CLK = L 
+ 		ld A,C					; result	 
+ 		pop	BC 
+ 		ret 
+</pre>
+<br>
+No i tu widać, dlaczego do obsługi lini danych padło na najstarszy (choć mogło też na najmłodszy) bit portu. Po przerotowaniu rozkazem rlca osiem razy biciki wróca na swoje miejsce, ponieważ TLC549 wystawia najstarszy bit na początek transmisji.<br>
+Program główny to ustawienie stosu, a potem cykliczny odczyt przetwornika (wywołanie getADC) o pokazywanie wyniku, póki co szesnastkowo na wykasowanym ekraniku CA80, tu mam gotowe funkcje systemowe, no cała fura tego, dla ciekawości można poczytać: <a href="http://bienata.waw.pl/ca80/0848_002.jpg"><b>⇨ MIK09A (1)</b></a> <a href="http://bienata.waw.pl/ca80/0848_001.jpg"><b>⇨ MIK09A (2)</b></a><br>
+<br>
+Programik uplasowany od adresu $4000, to drugi bank systemowy, tam zapięłam emulator, ale przy odrobinie wysiłku można by ten kod zrobić w pełni relokowalnym i zapuszczać z dowolnej lokalizacji, może kiedyś... <br>
+<br>
+Przebiegi generowane przez CA80 i odbierane dane pokazuje rysunek poniżej, interpretacja SPI w AD2 to megaprzydatna rzecz!<br>
+<br>
+<img src="ca80app/term/TLC549_przebiegi.png" width="600"><br>
+<br>
+No i bardziej dynamiczny pokaz działania:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WtbKRrfnVlc" frameborder="0" allowfullscreen></iframe>
+<br>
+No i w ten oto sposób mamy model termometru zaokiennego na bazie procesora Z80. Temat może być rozwojowy - uładnienie programu, aby obsługiwał liczby ujemne i tak ogólnie pokazywał po ludzku, czyli dziesiętnie. Może dwie T - zarówno na dworze jak i ciepełko w pokoju, jest w czym dłubać.<br>
+<center><b>___ <font size=4>☙</font> ___</b></center>
+<br>
+Aby nie było, że to tak niby łatwo i przyjemnie - stary CA80 dłuższy czas był wyłączony, po zasileniu ruszył jakoś.<br>
+<br>
+<img src="ca80app/term/IMG_0184.JPG" width="350"><img src="ca80app/term/IMG_0185.JPG" width="350"><br>
+<br>
+Tylko się okazało, że zasiedlająca bank $4000 kostka NVRAM...kuleje.<br>
+<br>
+<img src="ca80app/term/IMG_0188.JPG" width="350"><img src="ca80app/term/IMG_0189.JPG" width="350"><br>
+<br>
+Odczytywała się ciągle ta sama wartość, dla wszelkich adresów, zapis był ignorowany. No i panika, bo tam chciałam ręcznie wpisywać programiki sterujące, a była obawa, że to coś z komputerkiem, a może zimne luty ...<br>
+<br>
+<img src="ca80app/term/IMG_0186.JPG" width="350"><img src="ca80app/term/IMG_0187.JPG" width="350"><br>
+<br>
+<img src="ca80app/term/IMG_0191.JPG" width="350"><img src="ca80app/term/IMG_0192.JPG" width="350"><br>
+<br>
+Na kartce skrobane testy, aby tylko dekoder adresowy i sygnały na podstawce wymusić, schematy i próbnik w ruch - sytuacja jakby kryzysowa nieco. Chwila zawahania - a zaaplikować może EEPROM-y?<br>
+<br>
+<img src="ca80app/term/IMG_0194.JPG"  width="350"><img src="ca80app/term/IMG_0195.JPG"  width="350"><br>
+<br>
+Ale jednak nie i stanęło na emulatorze. O, a tak szybko ładuje się kod do CA80 przez emulałkę i konwerter USB/LPT. Podczas ładowania CA80 jest trzymany na resecie, aby się nie wyrywał, potem może normalnie wystartować, ale już z nową zawartością emulowanego banku pamięci.<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/QDnYEo6N5Oc" frameborder="0" allowfullscreen></iframe><br>
+<br>
+<center><b>___ <font size=4>☙</font> ___</b></center>
+<br>Ciąg dalszy prac nad zabawką, ale tym razem majstrowanie raczej w assemblerze. Aby choć odrobinę budowla ma użyteczną w domu była dla innych to jednak będzie wyświetlanie temperatury dziesiętnie. Stąd też powstała procedurka <b>showTemperature</b>, która to surową wartość z Aku przerabia na zawartość wyświetlacza, opatrzoną znakiem minus w przypadku wystąpienia mrozów.<br>
+<br>
+<pre class="code">
+		;--------------------------------------------------------------- 
+		; shows outdoor temperature 
+showTemperature: 
+ 		push	AF 
+ 		push 	BC 
+ 		push	HL 
+ 		call SYS_CLR	; clear disp. 
+ 		.db	$80			; pwys - full displ 
+ 		ld HL,message 
+ 		call SYS_PRINT 
+		.db	$80			; pwys 
+ 		call getADC		; A - raw data from TLC549 
+ 		; do something with sample		 
+ 		ld	C, $00	; empty place for MINUS 
+ 		sub	50		; - 50(0)mV 
+ 		jp NC,.whenPositive 
+ 		neg 
+ 		ld	C,$40			; MINUS code for leter 
+.whenPositive 
+ 		; print '-' or ' ' 
+ 		push AF 
+ 		call SYS_COM 
+ 		.db	$14 
+ 		pop AF 
+		call bin2bcd 
+ 		call SYS_LBYTE		; print Accu		 
+ 		.db	$42				; pwys  
+ 		pop HL 
+ 		pop BC 
+ 		pop AF 
+ 		ret 
+		; 
+message	.db $5C,$1C,$00,$00,$00,$00,$63,$39,$FF		; |ou__-nn`C| 
+		;
+</pre>
+<br>
+Dla dodatnich temperatur wyniki miałam zza okna, no ale widać, że nie do końca jakby zimowe.<br>
+<br>
+<img src="ca80app/term/IMG_0218.JPG" width="350"><img src="ca80app/term/IMG_0220.JPG" width="350"><br>
+<br>
+Testowanie ujemnych temperatur bez czekania na zminę pogody wymagało drobnego poprawienia wyniku z ADC, ot, odjęłam sobie deczko i brrrrrr!<br>
+<br>
+<img src="ca80app/term/IMG_0222.JPG" width="350"><img src="ca80app/term/IMG_0221.JPG" width="350"><br>
+<br>
+Widać, że procedurka dobrze liczy, co jest w sumie miłe. Potem dołożone inne znaki na wyświetlaczu, stopnie C i 'ou' że niby od outdoor, bo korci mnie termometr dwupunktowy, z indoor.
+Z temperaturą problem jest taki drobny, że powoli się zmienia, co na filmikach wygląda niemedialnie czyli nudno. Aby więc uatrakcyjnić zabawkę powstał pomysł na efekty specjalne na wyświetlaczu oraz zamienne  pokazywanie temperatury i bieżącego czasu.<br>
+<br>
+Procedurka scrollująca, pierwsze próby...no cóż, początki bywają z sękami.<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/k0u58hE-wEg" frameborder="0" allowfullscreen></iframe><br>
+<br>
+Potem szło mi coraz lepiej:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/y_-l6lwc4wQ" frameborder="0" allowfullscreen></iframe><br>
+<br>
+Tu już dla prawdziwych odczytów z parapetu:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/g0AQlQIHIUw" frameborder="0" allowfullscreen></iframe><br>
+<br>
+I nowy efekt:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/gzJqwitB-vw" frameborder="0" allowfullscreen></iframe><br>
+<br>
+Procedurek do udziwniania zawartości wyświetlacza jest aktualnie trzy (czwarta w trakcie uruchamiania):<br>
+<b>scrollLeft</b> - przewija zawartość w lewo jednocześnie kasując display<br>
+<b>scrollDownAll</b> - przewija zawartość w dół, wszystkie cyfry na raz<br>
+<b>scrollDownSequence</b> - przewija zawartość w dół, ale kolejno z opóźnieniem, takie jakby spadanie<br>
+<br>
+Dwie powyższe procedurki posiłkują się małym przydasiem, który przewija w dół jedną załadowaną do Aku zawartość pola wyświetlacza - <b>scrollDown</b>, jest ona taka:<br>
+<br>
+<pre class="code">
+scrollDown:
+        ld D,0
+        >MOVE_SEGMENTS SEG_F,SEG_E
+        >MOVE_SEGMENTS SEG_G,SEG_D
+        >MOVE_SEGMENTS SEG_A,SEG_G
+        >MOVE_SEGMENTS SEG_B,SEG_C
+        ld A,D
+        ret
+</pre>
+<br>
+Tu bardzo przydały się operacje bitowe Z80, czyli rozkazy BIT/SET/RES można nimi przekładanki na bitach robić w miarę wygodnie. Równie łatwo pogubić się, który segment ma przechodzić w który, a co ma znikać, zatem  numery segmentów ponazywałam symbolami, a operacje bitowe ubrałam w makra. W kodzie źródłowym w miarę widać teraz jak transformowana jest zawartość pola odczytowego.<br>
+<br>
+Cały program tu: <a href="https://github.com/bienata/CA80/blob/master/TLC549-termometr-2.asm"><b>⇨ TLC549-termometr-2.asm</b></a>.<br>
+A tu wersja mocno rozwojowa, jako ciekawostka <a href="https://github.com/bienata/CA80/blob/master/TLC549-termometr-1.asm"><b>⇨ TLC549-termometr-1.asm</b></a><br>
+<br>
+Muszę teraz zastanowić się, jak zapakować procedurki do efektów w tabelę i jakoś wywoływać po indeksie...Szkoda że Z80 ma tylko JP (HL) i JP (nn) a nie ma CALL (HL), byłoby wtenczas wygodnie, no ale nic, coś tam wymyślę sobie.<br>
+<br>
+Finalnie cała aplikacja pracuje tak jak na filmiku i autentycznie przyciąga uwagę tych, co odwiedzają moją jaskinię. I oto chodzi.<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/vCwZXLs0WfI" frameborder="0" allowfullscreen></iframe><br>
+<br>
+A tak na marginesie, skompilowany do *.bin opisywany tu programik ma odrobinę ponad 350 bajtów, a działa całkiem sympatycznie. Czyli, że nawet posiadacze ekonomicznej wersji starego CA80, z 1kB RAM na układach 2114 mogli się komputerkiem cieszyć.<br>
+<br>
+<center><b>___ <font size=4>☙</font> ___</b></center>
+<br>
+Milusińscy moi z Texas Instrument jak zawsze poratowali w potrzebie, naprawdę TI to jest super firma, oto garstka LM385 ale w wersji regulowanej, ha!<br>
+<br>
+<img src="ca80app/term/IMG_0234.JPG" width="350"><br>
+<br>
+Tym oto prostym sposobem schemat zabawki mej termometrowej ewoluował w kierunku dwupunktowego pomiaru temperatury a także sprawdzenia, jakby mogło wyglądać źródełko napięcia odniesienia o wartości 2.56V na bazie LM385. Schemat poniżej ze znanym już multiplekserem analogowym MAC24:<br>
+<br>
+<img src="ca80app/term/term-2-points.png" width="700"><br>
+<br>
+Odnośnie napięcia referencyjnego - niech będzie choć namiastka dokładności, zatem aby ładnie wszystko wydzieliło się przez 256 to Uref potrzeba nie 2.5 ale 2.56 no tak... Przy wartościach rezystorów obok LM385 jak na schemacie (R=100K, pot=10K) zakres napięć dla skrajnych położeń potencjometru jest:<br>
+Uref<sub>min</sub> = 1.24 * (1 + 100/110) = 2.36V<br>
+Uref<sub>max</sub> = 1.24 * (1 + 110/100) = 2.60V<br>
+co pozwala się wpasować w potrzebną mi wartość z całkiem dobrą dokładnością.<br>
+<br>
+<img src="ca80app/term/IMG_0240.JPG" width="350"><br>
+<br>
+Do regulacji z maniakalnym uporem wykorzystuję V640, ja po resztą teraz już do wszystkiego tego cudnego mierniczka używam, jest genialny! Kilka zdjęć nowej instalacji, zaczynam przemyślenia nad utrwaleniem zabawki na płytce drukowanej w formie typowej przystawki do CA80...no zobaczymy jeszcze jak to będzie.<br>
+<br>
+<img src="ca80app/term/IMG_0235.JPG" width="350"><img src="ca80app/term/IMG_0239.JPG" width="350"><br>
+<br>
+<img src="ca80app/term/IMG_0241.JPG" width="350"><img src="ca80app/term/IMG_0242.JPG" width="350"><br>
+<br>
+Oczywiście pojawienie się multipleksera spowodowało drobne zmiany w programie, najważniejsza to obsługa ADC z wielokanałowością. Sztuka polega na tym, ze w wybranym cyklu odczytujemy z TLC549 wyniki poprzedniej konwersji, jednocześnie startując nową, której wyniki odczytamy sobie następnym razem... No więc problem taki, ze musimy ustawić kanał i z niego właśnie
+ mierzyć. Zmieniłam zatem procedurkę <b>getADC</b> tak, aby po ustawieniu bitu sterującego multiplekserem wykonywała jeden pusty odczyt ale i pomiar zarazem. Jego wynik zbieram sobie w drugim obiegu i gra. Procedura taka:<br>
+<br>
+<pre class="code">
+        ;-------------------------------------------------------------
+        ; reads 8-bit value from TLC549 a/d converter
+        ; 8255.PC0 - /CS (o)
+        ; 8255.PC1 - CLK (o)
+        ; 8255.PC3 - MUX.A0 line
+        ;
+        ; 8255.PC7 - DATA (i)       
+        ;
+        ; result in ACC
+getADC:
+        push BC
+        push DE
+        ; << prep MUX control bit (bit no 3)
+        rlca
+        rlca
+        rlca
+        and A,$08
+        ld D,A          ; keep channel in D for easy OR
+        ;
+        ; dummy read sequence to skip old result 
+        ; and force conversion with brand new channel set       
+        ld  A,%0000.0000        ; /CS = L
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     
+        ld B, 8
+.dummy:
+        ld  A,%0000.0010        ; clock _/~\_
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = L, CLK = H
+        ld  A,%0000.0000    
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = L, CLK = L
+        djnz .dummy             ; do next tick
+        ; release /CS
+        ld  A,%0000.0001        ; /CS = H
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = H, CLK = L
+        ;
+        halt                    ; 2ms
+        ; 
+        ; /CS = L
+        ld  A,%0000.0000
+        or A,D          ; keep channel bit (D.3)
+        out (USER8255+PC),A     
+        ; reset vars
+        ld  B, 8            ; bits
+        ld  C, 0            ; keep A/D val.
+.continue:
+        ; get bit from ADC
+        in  A, (USER8255+PC)
+        and A,%1000.0000        
+        or A,C                  ; A := A|C
+        rlca                    ; >> wziuuuu
+        ld C,A                  ; put in C back     
+        ; clock _/~\_
+        ld  A,%0000.0010    
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = L, CLK = H
+        ld  A,%0000.0000    
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = L, CLK = L
+        ; get next bit 
+        djnz .continue      
+        ; /CS = H
+        ld  A,%0000.0001    
+        or A,D                  ; keep channel bit (D.3)
+        out (USER8255+PC),A     ; /cs = H, CLK = L
+        ld A,C                  ; result    
+        pop DE
+        pop BC
+        ret
+        ;
+</pre>
+<br>
+Zmianie uległy ekraniki, stylizowane napisy 'ind' oraz 'out' wymagają pewnej wyobraźni:<br>
+<br>
+<img src="ca80app/term/SUNP0078.JPG" width="350"><img src="ca80app/term/SUNP0079.JPG" width="350"><br>
+<br>
+Cały programik oczywiście tu: <a href="https://github.com/bienata/CA80/blob/master/TLC549-termometr-3.asm"><b>⇨ TLC549-termometr-3.asm</b></a><br>
+<br>
+Test na sucho nowych ekraników:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ZW2ENbMAhxI" frameborder="0" allowfullscreen></iframe><br>
+<br>
+I cała zabawka w działaniu, pomiar temperatury na dworze i w pokoju z zegarkiem w międzyczasie:<br>
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/P-AEzD-7rgI" frameborder="0" allowfullscreen></iframe><br>						
+<!-- end -->        
+<br>
+<font class="small">#slowanawiatr, luty-czerwiec 2018</font>
+<br>
+</td>
+</tr>
+</table>
+<table width=800 cellspacing=0 cellpadding=0 height=9>
+<tr>
+	<td nowrap>
+		<img src="images/left.gif">
+	</td>
+	<td nowrap>
+		<a href='index.php' title='Do strony głównej...'><img src='images/center_back.gif' border=0></a>	</td>
+	<td nowrap>
+		<img src="images/right.gif">
+	</td>
+</tr>
+</table>
+<table width=100% cellspacing=0 cellpadding=0><tr><td width=100% height=5></td></tr></table>
+<font class="small"><span style="background: gray">&nbsp;tasza&nbsp;</span> 2004-2021 | archiwum kabema 2021</font>
+
+</body>
+
