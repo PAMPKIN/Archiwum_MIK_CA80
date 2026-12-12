@@ -8,7 +8,7 @@ Zbiór materiałów o **CA80** – edukacyjnym mikrokomputerze na procesorze Z80
 |---|---|
 | [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK: MIK05B (schematy starego CA80), MIK08 (listing monitora, dwie wersje). Po pobraniu dojdą skany MIK01–MIK11 z elektrody. |
 | [`rom/`](rom) | 12 obrazów EPROM: monitor CA80 (kilka wersji), C800, C930, warianty z RTC, ROM klonu CloneFactory – z opisem i sumami SHA-1. |
-| [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów (bienata, Zegar/CloneFactory, technic0, andrzejlisek, Kris Sekula, lskrzypczak, Roman-tor…) – forki na tym koncie + skrypt klonujący. |
+| [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów (bienata, Zegar/CloneFactory, technic0, andrzejlisek, Kris Sekula, lskrzypczak, Roman-tor…) – wszystkie jako forki na tym koncie + skrypt klonujący. |
 | [`katalog/elektroda.md`](katalog/elektroda.md) | 113 załączników z wątku „komputer MIK CA80 – reanimacja” (schematy, ROM-y, skany MIK, nagrania kaset, RS-232…). |
 | [`katalog/microgeek.md`](katalog/microgeek.md) | 38 tematów i 113 załączników z microgeek.eu (MikSID, CA82, magnetofon, LCD, flash, SDCC…). |
 | [`katalog/klonca80-blog.md`](katalog/klonca80-blog.md) | Spis 114 wpisów bloga Sławka Zegara „Klon CA80”. |
@@ -36,7 +36,7 @@ Uwaga na rozmiar: pełne skany MIK z elektrody to ok. 1 GB (trzy wersje tego sam
 
 ## Stan archiwum
 
-- [x] Repozytoria GitHub: 19 znalezionych, 10 skopiowanych jako forki, 9 czeka na fork (GitHub ograniczył tempo) – [`zrodla/README.md`](zrodla/README.md).
+- [x] Repozytoria GitHub: 19 znalezionych, wszystkie skopiowane jako forki – [`zrodla/README.md`](zrodla/README.md).
 - [x] Obrazy ROM i skany MIK05B/MIK08 w repozytorium.
 - [x] Pełne katalogi: elektroda, microgeek, klonca80, bienata, YouTube.
 - [ ] Pliki z elektrody i microgeek (wymagają zalogowania).
