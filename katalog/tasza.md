@@ -41,7 +41,7 @@ Prawdopodobnie jej autorstwa jest też „Mikroprocesorowy zegar Nixie” (EdW 8
 
 ## Listy do „Poczty” i inne wzmianki w EdW
 
-Według przeglądu archiwum EdW 2006–2024 (szczegóły w [edw.md](edw.md)):
+Według przeglądu archiwum EdW 2006–2024 (szczegóły w [edw.md](edw.md)). Te listy są dostępne tylko w archiwum prenumeratorów Elportalu, więc w repozytorium jest wyłącznie ich opis:
 
 | Numer | Strona | Co |
 |---|---|---|

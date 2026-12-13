@@ -1,17 +1,17 @@
 # CA80 i MIK w „Elektronice dla Wszystkich” (2006–2024)
 
-Wynik przeszukania pełnego tekstu archiwum EdW w serwisie Elportal (218 numerów, 01/2006–09/2024; dostęp w prenumeracie) pod kątem fraz CA80, MIK, Gardynik oraz nazwisk i pseudonimów Nataszy Biecek. Same numery nie są częścią tego archiwum – poniżej tylko opis, gdzie czego szukać. Numery stron odpowiadają stronom w piśmie.
+Wynik przeszukania pełnego tekstu archiwum EdW w serwisie Elportal (218 numerów, 01/2006–09/2024; dostęp w prenumeracie) pod kątem fraz CA80, MIK, Gardynik oraz nazwisk i pseudonimów Nataszy Biecek. Numery z archiwum prenumeratorów nie są częścią tego repozytorium – poniżej tylko opis, gdzie czego szukać. Kolumna „Dostępne publicznie” wskazuje teksty opublikowane gdzie indziej (przez autorkę lub bezpłatnie przez wydawcę); tylko takie kopie są w repozytorium. Numery stron odpowiadają stronom w piśmie.
 
 Publikacje Nataszy Biecek (tasza) są opisane osobno w [tasza.md](tasza.md).
 
 ## Artykuły
 
-| Numer | Strona | Co |
-|---|---|---|
-| EdW 8/2008 | 53 | „Warsztat” (N. Biecek) – wspomina sondy logiczne MIK03C i CA80. |
-| EdW 10/2008 | 60–62 | „Cyfrowa archeologia – addendum, czyli mikrokomputer dino-85” (N. Nordecka) – własny komputerek na 8085, pokrewny CA80. |
-| EdW 5/2019 | 66–68 | **„Bezdotykowa klawiatura do mikrokomputera CA80”** (N. Biecek) – skan w [`materialy/bienata/docs/`](../materialy/bienata/docs/EdW_2019_05_bezdotykowa_klawiatura_CA80.pdf). Zapowiedź w „Poczcie” na s. 10, w spisie treści na s. 5. |
-| EdW 6/2019 | 20 | „Zaawansowana sonda logiczna” – odwołanie do zeszytu MIK03 „dołączanego do kultowego CA-80”. |
+| Numer | Strona | Co | Dostępne publicznie |
+|---|---|---|---|
+| EdW 8/2008 | 53 | „Warsztat” (N. Biecek) – wspomina sondy logiczne MIK03C i CA80. | PDF na stronie autorki; kopia: [`001_Warsztat.pdf`](../materialy/bienata/docs/001_Warsztat.pdf) |
+| EdW 10/2008 | 60–62 | „Cyfrowa archeologia – addendum, czyli mikrokomputer dino-85” (N. Nordecka) – własny komputerek na 8085. | PDF na stronie autorki; kopia: [`004_Tasza_cyfr_arch_dino85_27082008_.pdf`](../materialy/bienata/docs/004_Tasza_cyfr_arch_dino85_27082008_.pdf) |
+| EdW 5/2019 | 66–68 | **„Bezdotykowa klawiatura do mikrokomputera CA80”** (N. Biecek). Zapowiedź w „Poczcie” na s. 10, w spisie treści na s. 5. | skan na stronie autorki; kopia: [`EdW_2019_05_bezdotykowa_klawiatura_CA80.pdf`](../materialy/bienata/docs/EdW_2019_05_bezdotykowa_klawiatura_CA80.pdf) |
+| EdW 6/2019 | 20 | „Zaawansowana sonda logiczna” – odwołanie do zeszytu MIK03 „dołączanego do kultowego CA-80”. | cały numer bezpłatnie na [elportal.pl](https://elportal.pl/files/2022/03/16/888-elektronika-dla-wszystkich06-2019.pdf) (bez kopii w repozytorium) |
 
 ## Zeszyty MIK w Księgarni AVT
 
@@ -29,7 +29,7 @@ W reklamach Księgarni AVT na ostatnich stronach EdW przez kilka lat oferowany b
 | EdW 2/2008 | 82 | Dział „Kupię”: „Sterownik CA80”. |
 | EdW 7/2008 | 82 | „Kupię CA80 sprawne lub uszkodzone lub płytki do jego montażu, literaturę” – ta sama osoba co w 2/2008 (ten sam kontakt). |
 
-Dane kontaktowe z ogłoszeń celowo pominięto.
+Dane kontaktowe z ogłoszeń celowo pominięto. Ogłoszenia, reklamy księgarni i listy czytelników są dostępne tylko w archiwum prenumeratorów.
 
 ## Listy czytelników
 
