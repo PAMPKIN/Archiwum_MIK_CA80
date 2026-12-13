@@ -17,6 +17,8 @@ Seria książeczek Stanisława Gardynika (firma MIK) towarzysząca mikrokomputer
 | MIK09A | Dodatek do MIK09 (wkładka) | [MIK09A.pdf](skany_elektroda_fullres/MIK09A.pdf) | – |
 | MIK11 | Superemulator MikSID | [MIK11.pdf](skany_elektroda_fullres/MIK11.pdf) | [MIK11.pdf](skany_elektroda_lowres/MIK11.pdf) |
 
+Zeszyty MIK01–MIK04 były sprzedawane razem także w Księgarni AVT – zestaw KS-990301 „Elementarz elektroniki (MIK) cz. I–IV”, cztery tomy oryginalnego wydania w wersji dla nowego CA80, 864 strony, 58 zł w latach 2006–2010 i 65 zł w 2011 r. (reklamy w „Elektronice dla Wszystkich”, szczegóły w [`katalog/edw.md`](../../katalog/edw.md)).
+
 Inne wersje tych samych skanów są w [`materialy/elektroda/`](../../materialy/elektroda):
 - skany wysokiej rozdzielczości jako wieloczęściowy RAR `14422965_CA80_MIK_part01.rar` … `14423162_CA80_MIK_part11.rar` (rozpakowuje się od `part01`);
 - `13141286_MIK09.rar`, `16410451_Mik05B.rar`, `21218739_MIK05B.pdf`, `21772727_MIK05B.pdf`, `21772674_Mik08.pdf`, `21772727_MIK_08_old.pdf`.

@@ -15,5 +15,5 @@
 ## Sprawdzone i pominięte
 - [topic2564143](https://www.elektroda.pl/rtvforum/topic2564143.html) – „Mikrokomputer COBRA 1” (84 strony, ok. 2500 postów): inny komputer, CA80 pojawia się tylko pobocznie. Nie archiwizowany.
 - [topic4123865](https://www.elektroda.pl/rtvforum/topic4123865.html) – wgrywanie bootloadera na Atmegę; niezwiązany z CA80. Nie archiwizowany.
-- Archiwum EdW w Elportalu (numery od 1/2009) – dostępne tylko w płatnej prenumeracie, bez darmowych spisów treści. Artykuły Nataszy Biecek są w [tasza.md](tasza.md).
+- Archiwum EdW w Elportalu (218 numerów, 01/2006–09/2024) – przejrzane w prenumeracie; wyniki w [edw.md](edw.md), artykuły Nataszy Biecek w [tasza.md](tasza.md). Numery nie są kopiowane do archiwum.
 - archive.org – wyszukiwanie po metadanych nie zwraca czasopism z artykułami o CA80, a wyszukiwanie pełnotekstowe nie odpowiadało (grudzień 2026). Do ponownego sprawdzenia: „Komputer”, „Bajtek”, „Radioelektronik” z lat 1985–1990.
