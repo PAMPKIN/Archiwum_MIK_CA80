@@ -24,8 +24,8 @@ Archiwum zbiera w jednym miejscu to, co dotąd było rozproszone po forach, blog
 | [`materialy/elektroda/`](materialy/elektroda) | Załączniki z wątku [„komputer MIK CA80 – reanimacja”](https://www.elektroda.pl/rtvforum/topic2697585.html): schematy, zrzuty ROM, źródła, nagrania kaset, RS-232, skany MIK w RAR. Nazwa zaczyna się od numeru posta. | 94 (+19 skanów MIK) |
 | [`materialy/microgeek/`](materialy/microgeek) | Załączniki z 38 tematów na [microgeek.eu](https://microgeek.eu): MikSID, CA82, magnetofon, LCD, flash, SDCC, Gerbery płytek. Nazwa: `t<temat>_<załącznik>_…`. | 113 |
 | [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga [Klon CA80](https://klonca80.blogspot.com/): 114 wpisów jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)) | 601 |
-| [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio | 445 |
-| [`materialy/youtube/`](materialy/youtube) | Kopie 17 filmów o CA80 (720p) z miniaturą, metadanymi i napisami, jeśli były. Film dłuższy niż limit GitHuba jest podzielony na części `… - czesc 00.mkv`, `01`… | 17 filmów |
+| [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio, artykuł taszy w PDF; pliki niedostępne już na serwerze odtworzone z Wayback Machine | 465 |
+| [`materialy/youtube/`](materialy/youtube) | 17 publicznych filmów o CA80 oraz w [`bienata/`](materialy/youtube/bienata) 41 niepublicznych filmów osadzonych na stronie bienaty – w 720p, z miniaturą, metadanymi i napisami, jeśli były ([spis](katalog/youtube.md)). Film dłuższy niż limit GitHuba jest podzielony na części `… - czesc 00.mkv`, `01`… | 58 filmów |
 | [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów – forki na tym koncie z opisem i zarchiwizowanym commitem | – |
 | [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
 | [`narzedzia/`](narzedzia) | Skrypty, którymi archiwum zostało zebrane i którymi można je odświeżyć | – |
@@ -58,7 +58,7 @@ python3 narzedzia/pobierz.py --zrodlo youtube                           # wymaga
 
 ## Czego brakuje
 
-- Ok. 30 zdjęć i plików ze strony bienaty, których serwer już nie udostępnia (część może być w [Wayback Machine](https://web.archive.org/web/*/bienata.kabema.waw.pl/*)).
+- 4 pliki ze strony bienaty, których nie ma ani na serwerze, ani w Wayback Machine: `ca80/book_mik04.jpg`, `ca80/0848_001.jpg`, `ca80/0848_002.jpg` (stara domena bienata.waw.pl) i `ca80/print_LOAD.55.slow35.synch2.prg.eof.wav`.
 - Pozostałe wątki o CA80 na elektroda.pl i archiwalne artykuły prasowe – lista w [`katalog/inne.md`](katalog/inne.md).
 - Plik `materialy/elektroda/16458494_Wysyacz_9600.exe` to archiwalny program dla Windows z forum – nie był sprawdzany ani uruchamiany.
 
