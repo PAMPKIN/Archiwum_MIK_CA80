@@ -24,10 +24,10 @@ Archiwum zbiera w jednym miejscu to, co dotąd było rozproszone po forach, blog
 | [`materialy/elektroda/`](materialy/elektroda) | Załączniki z wątku [„komputer MIK CA80 – reanimacja”](https://www.elektroda.pl/rtvforum/topic2697585.html): schematy, zrzuty ROM, źródła, nagrania kaset, RS-232, skany MIK w RAR. Nazwa zaczyna się od numeru posta. | 94 (+19 skanów MIK) |
 | [`materialy/microgeek/`](materialy/microgeek) | Załączniki z 38 tematów na [microgeek.eu](https://microgeek.eu): MikSID, CA82, magnetofon, LCD, flash, SDCC, Gerbery płytek. Nazwa: `t<temat>_<załącznik>_…`. | 113 |
 | [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga [Klon CA80](https://klonca80.blogspot.com/): 114 wpisów jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)) | 601 |
-| [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio, artykuł taszy w PDF; pliki niedostępne już na serwerze odtworzone z Wayback Machine | 466 |
+| [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio, artykuły taszy w PDF (w tym „Bezdotykowa klawiatura do CA80”, EdW 5/2019); pliki niedostępne już na serwerze odtworzone z Wayback Machine | 467 |
 | [`materialy/youtube/`](materialy/youtube) | 17 publicznych filmów o CA80 oraz w [`bienata/`](materialy/youtube/bienata) 41 niepublicznych filmów osadzonych na stronie bienaty – w 720p, z miniaturą, metadanymi i napisami, jeśli były ([spis](katalog/youtube.md)). Film dłuższy niż limit GitHuba jest podzielony na części `… - czesc 00.mkv`, `01`… | 58 filmów |
 | [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów – forki na tym koncie z opisem i zarchiwizowanym commitem | – |
-| [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
+| [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [publikacje taszy](katalog/tasza.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
 | [`narzedzia/`](narzedzia) | Skrypty, którymi archiwum zostało zebrane i którymi można je odświeżyć ([opis](narzedzia/README.md)) | – |
 | `SHA256SUMS` | Sumy kontrolne wszystkich plików w `dokumentacja/`, `materialy/` i `rom/` | – |
 
@@ -64,4 +64,4 @@ Twórcą CA80, zeszytów MIK, schematów i oprogramowania monitora jest Stanisł
 
 ## Podziękowania
 
-Materiały zebrali i udostępnili: Sławek Zegar (CloneFactory, blog Klon CA80), tasza/bienata, damik i pozostali uczestnicy wątku na elektroda.pl, użytkownicy microgeek.eu, Andrzej Lisek oraz autorzy repozytoriów technic0, Kris-Sekula, lskrzypczak, Roman-tor, kecajtop i stewor.
+Materiały zebrali i udostępnili: Sławek Zegar (CloneFactory, blog Klon CA80), tasza/bienata (Natasza Biecek), damik i pozostali uczestnicy wątku na elektroda.pl, użytkownicy microgeek.eu, Andrzej Lisek oraz autorzy repozytoriów technic0, Kris-Sekula, lskrzypczak, Roman-tor, kecajtop i stewor.
