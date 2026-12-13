@@ -1,6 +1,6 @@
 # microgeek.eu – tematy o CA80
 
-Wyszukiwanie: https://microgeek.eu/search.php?keywords=ca80 (38 tematów). Autorzy m.in. Zegar (Sławek Zegar), tasza (bienata), phill2k, gaweł.
+Wyszukiwanie: https://microgeek.eu/search.php?keywords=ca80 (38 tematów). Autorzy m.in. Zegar (Sławomir Zegarliński), tasza (bienata), phill2k, gaweł.
 
 ## Tematy
 

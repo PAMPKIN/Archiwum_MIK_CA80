@@ -12,7 +12,7 @@ Archiwum zbiera w jednym miejscu to, co dotąd było rozproszone po forach, blog
 | Schematów | [`materialy/elektroda/13003961_schematy_ca80.pdf`](materialy/elektroda/13003961_schematy_ca80.pdf) (stary CA80), [MIK05B](dokumentacja/MIK/MIK05B.pdf), [MIK290](materialy/microgeek/t2227_12014_CA80_MIK290_schemat.pdf) |
 | Monitora CA80 (EPROM) | [`rom/`](rom) – 12 obrazów z opisem i sumami, listing w [MIK08](dokumentacja/MIK) |
 | Emulatora | [technic0/CA80](https://github.com/PAMPKIN/ca80-technic0-CA80) (Python), [andrzejlisek/CA80](https://github.com/PAMPKIN/ca80-andrzejlisek-CA80) (C++/Qt) |
-| Budowy klonu | [CloneFactory](https://github.com/PAMPKIN/ca80-ZegarNotAvailable-CloneFactory) i [blog Klon CA80](materialy/klonca80/README.md) Sławka Zegara |
+| Budowy klonu | [CloneFactory](https://github.com/PAMPKIN/ca80-ZegarNotAvailable-CloneFactory) i [blog Klon CA80](materialy/klonca80/README.md) Sławomira Zegarlińskiego (Zegar, Orologgio) |
 | Programów w asemblerze i C | [bienata/CA80](https://github.com/PAMPKIN/ca80-bienata-CA80), [bienata/CA80_sdcc](https://github.com/PAMPKIN/ca80-bienata-CA80_sdcc), [`materialy/microgeek/`](materialy/microgeek) |
 
 ## Zawartość
@@ -64,4 +64,4 @@ Twórcą CA80, zeszytów MIK, schematów i oprogramowania monitora jest Stanisł
 
 ## Podziękowania
 
-Materiały zebrali i udostępnili: Sławek Zegar (CloneFactory, blog Klon CA80), tasza/bienata (Natasza Biecek), damik i pozostali uczestnicy wątku na elektroda.pl, użytkownicy microgeek.eu, Andrzej Lisek oraz autorzy repozytoriów technic0, Kris-Sekula, lskrzypczak, Roman-tor, kecajtop i stewor.
+Materiały zebrali i udostępnili: Sławomir Zegarliński – Zegar / Orologgio (CloneFactory, blog Klon CA80, wątek „CA80 reaktywacja” na elektrodzie), tasza/bienata (Natasza Biecek), damik i pozostali uczestnicy wątku na elektroda.pl, użytkownicy microgeek.eu, Andrzej Lisek oraz autorzy repozytoriów technic0, Kris-Sekula, lskrzypczak, Roman-tor, kecajtop i stewor.

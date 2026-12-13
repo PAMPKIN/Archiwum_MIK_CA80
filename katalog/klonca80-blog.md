@@ -1,4 +1,6 @@
-# Blog „Klon CA80” (Sławek Zegar) – spis wpisów
+# Blog „Klon CA80” (Sławomir Zegarliński) – spis wpisów
+
+Autor występuje jako Sławek Zegar / „Zegar” (blog, microgeek, YouTube, GitHub ZegarNotAvailable) i jako „Orologgio” na elektroda.pl.
 
 Blog: https://klonca80.blogspot.com/ · GitHub autora: https://github.com/ZegarNotAvailable · YouTube: kanał „Zegar”
 

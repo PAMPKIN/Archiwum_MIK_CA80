@@ -2,6 +2,8 @@
 
 Lista zebrana z wyszukiwarki YouTube (grudzień 2026). Kopie filmów (720p, z miniaturą, metadanymi i napisami, jeśli były) są w `materialy/youtube/<id>/`. Film „Komputer CA80 – moja interpretacja” (396 MB) jest podzielony bez utraty jakości na 6 części po maks. 86 MB, bo GitHub nie przyjmuje plików powyżej 100 MB.
 
+Kanał „Zegar” prowadzi Sławomir Zegarliński (autor bloga Klon CA80 i klonu CloneFactory).
+
 | Film | Kanał | Opublikowano (wg YouTube) |
 |---|---|---|
 | [Biografia: Jak zbudowałem komputer edukacyjny na 6502 (koncepcja z MIK CA-80)?](https://www.youtube.com/watch?v=K65HSYoSlLc) | SaS - "Elektronika nie jest trudna" | 2 lata temu |

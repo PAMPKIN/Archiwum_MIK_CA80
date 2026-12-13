@@ -12,7 +12,7 @@ Zrzuty pamięci EPROM monitora CA80 i pokrewnych programów, zebrane z repozytor
 | `C930_16k.bin` | 16 KB | `9d322c3673…` | andrzejlisek/CA80, technic0/CA80, elektroda (`C930.BIN`) | Rozszerzenie C930 |
 | `C930_16k_mod.bin` | 16 KB | `86a438fcd0…` | andrzejlisek/CA80 | C930 zmodyfikowany |
 | `C800_2k.bin` | 2 KB | `180fbc1ba8…` | andrzejlisek/CA80, technic0/CA80, elektroda (`C800.BIN`) | Rozszerzenie C800 (2 KB) |
-| `CA80N_27C64_CloneFactory.bin` | 8 KB | `1c9cd7c0f4…` | ZegarNotAvailable/CloneFactory (`Bin/M27C64A@DIP28-CA80N.BIN`) | ROM do klonu CA80 (S. Zegar) |
+| `CA80N_27C64_CloneFactory.bin` | 8 KB | `1c9cd7c0f4…` | ZegarNotAvailable/CloneFactory (`Bin/M27C64A@DIP28-CA80N.BIN`) | ROM do klonu CA80 (S. Zegarliński) |
 | `CA80_U9_27128_RTC_v1.4_KrisSekula.bin` | 16 KB | `39582e0396…` | Kris-Sekula/CA80 | Monitor z obsługą RTC po I²C, EPROM 27128 |
 | `CA80_U9_27256_RTC_v1.4_KrisSekula.bin` | 32 KB | `b35ff27525…` | Kris-Sekula/CA80 | j.w., EPROM 27256 |
 | `szachy_program.bin` | 7,8 KB | `bbea38e1d2…` | technic0/CA80 (`software/chess`) | Program szachowy (deasemblacja w repozytorium źródłowym) |
