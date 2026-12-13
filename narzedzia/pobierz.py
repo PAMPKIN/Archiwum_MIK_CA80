@@ -157,6 +157,25 @@ def zrodlo_klonca80(op):
     print(f"klonca80: {len(wpisy)} wpisów")
 
 
+def podziel_duze(katalog, limit=95_000_000, cel_czesci=80e6):
+    """Dzieli filmy większe niż limit GitHuba na części (bez rekompresji, przez ffmpeg)."""
+    for p in sorted(os.listdir(katalog)):
+        sc = os.path.join(katalog, p)
+        if not p.endswith((".mkv", ".mp4", ".webm")) or " - czesc " in p or os.path.getsize(sc) <= limit:
+            continue
+        if not shutil.which("ffmpeg"):
+            print(f"  ! {p}: ma ponad 95 MB, a brak ffmpeg do podziału")
+            continue
+        dl = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                            "-of", "csv=p=0", sc], text=True).strip())
+        t = int(dl * cel_czesci / os.path.getsize(sc))
+        baza, roz = os.path.splitext(sc)
+        if subprocess.call(["ffmpeg", "-v", "error", "-i", sc, "-map", "0", "-c", "copy", "-f", "segment",
+                            "-segment_time", str(t), "-reset_timestamps", "1", f"{baza} - czesc %02d{roz}"]) == 0:
+            os.remove(sc)
+            print(f"  + {p} podzielony na części")
+
+
 def zrodlo_youtube():
     if not shutil.which("yt-dlp"):
         print("youtube: brak yt-dlp (pip install yt-dlp) – pomijam")
@@ -168,11 +187,15 @@ def zrodlo_youtube():
         os.makedirs(cel, exist_ok=True)
         wzor = os.path.join(cel, "%(title)s [%(id)s].%(ext)s")
         # 1) film, miniatura i metadane – bez napisów, żeby błąd 429 przy napisach nie przerwał pobierania
-        subprocess.call(["yt-dlp", "--no-overwrites", "--write-info-json", "--write-thumbnail",
-                         "-f", "bv*[height<=720]+ba/b[height<=720]", "-o", wzor, w["url"]])
+        if any(" - czesc " in p for p in os.listdir(cel)):
+            print(f"  = {w['url']}: film już jest (w częściach)")
+        else:
+            subprocess.call(["yt-dlp", "--no-overwrites", "--write-info-json", "--write-thumbnail",
+                             "-f", "bv*[height<=720]+ba/b[height<=720]", "-o", wzor, w["url"]])
         # 2) napisy osobno; brak lub błąd napisów nie jest problemem
         subprocess.call(["yt-dlp", "--skip-download", "--ignore-errors", "--write-subs", "--write-auto-subs",
                          "--sub-langs", "pl,en", "--sleep-subtitles", "5", "-o", wzor, w["url"]])
+        podziel_duze(cel)
         time.sleep(3)
 
 

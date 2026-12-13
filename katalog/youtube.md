@@ -1,6 +1,6 @@
 # Filmy YouTube o CA80
 
-Lista zebrana z wyszukiwarki YouTube (grudzień 2026). Kopie filmów (720p, z miniaturą, metadanymi i napisami, jeśli były) są w `materialy/youtube/<id>/`.
+Lista zebrana z wyszukiwarki YouTube (grudzień 2026). Kopie filmów (720p, z miniaturą, metadanymi i napisami, jeśli były) są w `materialy/youtube/<id>/`. Film „Komputer CA80 – moja interpretacja” (396 MB) jest podzielony bez utraty jakości na 6 części po maks. 86 MB, bo GitHub nie przyjmuje plików powyżej 100 MB.
 
 | Film | Kanał | Opublikowano (wg YouTube) |
 |---|---|---|
