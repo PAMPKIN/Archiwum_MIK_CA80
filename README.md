@@ -21,13 +21,13 @@ Archiwum zbiera w jednym miejscu to, co dotąd było rozproszone po forach, blog
 |---|---|---|
 | [`dokumentacja/MIK/`](dokumentacja/MIK) | Skany zeszytów MIK01–MIK11 (pełna i zmniejszona rozdzielczość), MIK05B, MIK08 w kilku wersjach | 22 |
 | [`rom/`](rom) | Obrazy EPROM: monitor CA80 w kilku wersjach, C800, C930, warianty z RTC, ROM klonu CloneFactory | 12 |
-| [`materialy/elektroda/`](materialy/elektroda) | Załączniki z wątku [„komputer MIK CA80 – reanimacja”](https://www.elektroda.pl/rtvforum/topic2697585.html): schematy, zrzuty ROM, źródła, nagrania kaset, RS-232, skany MIK w RAR. Nazwa zaczyna się od numeru posta. | 94 (+19 skanów MIK) |
+| [`materialy/elektroda/`](materialy/elektroda) | Załączniki z wątku [„komputer MIK CA80 – reanimacja”](https://www.elektroda.pl/rtvforum/topic2697585.html): schematy, zrzuty ROM, źródła, nagrania kaset, RS-232, skany MIK w RAR. Nazwa zaczyna się od numeru posta. W podfolderach kopie dwóch kolejnych wątków ze stronami, załącznikami i zdjęciami: [`topic3568896/`](materialy/elektroda/topic3568896) – „CA80 reaktywacja” Sławomira Zegarlińskiego ([spis](katalog/elektroda-reaktywacja.md)) i [`topic3205407/`](materialy/elektroda/topic3205407) – „Historia firmy Stanisława Gardynika” z udziałem samego autora ([spis](katalog/elektroda-historia-mik.md)). | 94 (+19 skanów MIK) + 2 wątki: 53 załączniki, 212 zdjęć |
 | [`materialy/microgeek/`](materialy/microgeek) | Załączniki z 38 tematów na [microgeek.eu](https://microgeek.eu): MikSID, CA82, magnetofon, LCD, flash, SDCC, Gerbery płytek. Nazwa: `t<temat>_<załącznik>_…`. | 113 |
 | [`materialy/klonca80/`](materialy/klonca80) | Kopia bloga [Klon CA80](https://klonca80.blogspot.com/): 114 wpisów jako HTML ze zdjęciami w pełnej rozdzielczości ([spis](materialy/klonca80/README.md)) | 601 |
 | [`materialy/bienata/`](materialy/bienata) | Kopia stron [bienaty (taszy)](http://bienata.kabema.waw.pl/ca801.php) o CA80: HTML, zdjęcia, nagrania audio, wszystkie 17 artykułów taszy w PDF (w tym „Bezdotykowa klawiatura do CA80”, EdW 5/2019); pliki niedostępne już na serwerze odtworzone z Wayback Machine | 483 |
 | [`materialy/youtube/`](materialy/youtube) | 17 publicznych filmów o CA80 oraz w [`bienata/`](materialy/youtube/bienata) 41 niepublicznych filmów osadzonych na stronie bienaty – w 720p, z miniaturą, metadanymi i napisami, jeśli były ([spis](katalog/youtube.md)). Film dłuższy niż limit GitHuba jest podzielony na części `… - czesc 00.mkv`, `01`… | 58 filmów |
 | [`zrodla/`](zrodla) | 19 repozytoriów GitHub innych autorów – forki na tym koncie z opisem i zarchiwizowanym commitem | – |
-| [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [publikacje taszy](katalog/tasza.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
+| [`katalog/`](katalog) | Spisy źródeł z linkami do oryginałów: [elektroda](katalog/elektroda.md), [microgeek](katalog/microgeek.md), [blog](katalog/klonca80-blog.md), [bienata](katalog/bienata.md), [publikacje taszy](katalog/tasza.md), wątki [„CA80 reaktywacja”](katalog/elektroda-reaktywacja.md) i [„Historia firmy”](katalog/elektroda-historia-mik.md), [YouTube](katalog/youtube.md), [inne](katalog/inne.md) | – |
 | [`narzedzia/`](narzedzia) | Skrypty, którymi archiwum zostało zebrane i którymi można je odświeżyć ([opis](narzedzia/README.md)) | – |
 | `SHA256SUMS` | Sumy kontrolne wszystkich plików w `dokumentacja/`, `materialy/` i `rom/` | – |
 
@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS --quiet    # sprawdzenie plików
 ## Czego brakuje
 
 - 3 pliki ze strony bienaty, których nie ma ani na serwerze, ani w Wayback Machine: `ca80/0848_001.jpg`, `ca80/0848_002.jpg` (stara domena bienata.waw.pl) i `ca80/print_LOAD.55.slow35.synch2.prg.eof.wav`.
-- Pozostałe wątki o CA80 na elektroda.pl i archiwalne artykuły prasowe – lista w [`katalog/inne.md`](katalog/inne.md).
+- Archiwalne artykuły prasowe o CA80 z lat 80. (archive.org nie odpowiadał na wyszukiwanie w treści) i numery EdW od 2009 r. (tylko w płatnej prenumeracie) – szczegóły w [`katalog/inne.md`](katalog/inne.md).
 - Plik `materialy/elektroda/16458494_Wysyacz_9600.exe` to archiwalny program dla Windows z forum – nie był sprawdzany ani uruchamiany.
 
 ## Zgoda autora
