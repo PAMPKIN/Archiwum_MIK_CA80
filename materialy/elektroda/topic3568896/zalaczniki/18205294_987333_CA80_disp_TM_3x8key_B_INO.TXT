@@ -1,0 +1,232 @@
+#include <Wire.h>
+
+const int strobe = 5;         // TM1638
+const int clock = 4;          // TM1638
+const int data = 3;           // TM1638
+const int dispA = 8;          // ZK10 CA80
+const int dispB = 9;          // ZK11
+const int dispC = 10;         // ZK12
+bool newKey;
+byte keyNum;
+const byte disKbd = 0x80;        //0x80 NAJSTARSZY BIT PRZEŁĄCZA LS244
+const byte enKbd = 0x7f;
+const byte keyCode[] =          //Kody klawiszy 0 - F, M, G, dot, CR, W, X, Y, Z
+{ 
+  (0x32 + disKbd), // 0
+  (0x31 + disKbd), // 1
+  (0x60 + disKbd), // 2
+  (0x50 + disKbd), // 3
+  (0x62 + disKbd), // 4
+  (0x63 + disKbd), // 5
+  (0x53 + disKbd), // 6
+  (0x52 + disKbd), // 7
+  (0x69 + disKbd), // 8
+  (0x65 + disKbd), // 9
+  (0x55 + disKbd), // A
+  (0x59 + disKbd), // B
+  (0x66 + disKbd), // C
+  (0x67 + disKbd), // D
+  (0x57 + disKbd), // E
+  (0x56 + disKbd), // F
+  (0x58 + disKbd), // M
+  (0x54 + disKbd), // G
+  (0x51 + disKbd), // dot
+  (0x30 + disKbd), // CR
+  (0x33 + disKbd), // W
+  (0x61 + disKbd), // X
+  (0x64 + disKbd), // Y
+  (0x68 + disKbd)  // Z
+  
+};
+
+const byte keyNumArr[] =          //numery klawiszy
+{ 
+  0x0D, //D
+  0x09, //9
+  0x05, //5
+  0x01, //1
+  0x10, //M
+  0x11, //G
+  0x12, //dot
+  0x13, //CR
+  0x0C, //C
+  0x08, //8
+  0x04, //4
+  0x00, //0
+  0x0F, //F
+  0x0B, //B
+  0x07, //7
+  0x03, //3
+  0x14, //W
+  0x15, //X
+  0x16, //Y
+  0x17, //Z
+  0x0E, //E
+  0x0A, //A
+  0x06, //6
+  0x02, //2
+};
+
+const byte PCF = 0x20;     //wyswietlacz, dla PCF8574 wpisać 0x20
+const byte PCF_KBD = 0x38;  //klawiatura, Adres PCF8574A 0x38, 
+bool change;               //Cos sie zmienilo - odswiez wyswietlacz
+byte bufDisp[] =          //Zawartość wyświetlacza CA80
+{ //
+  0x07, 0x7d, 0x6d, 0x66, 0x4f, 0x5b, 0x06, 0x3f
+};
+byte key[] =
+{
+  0, 0, 0, 0          // TM1638 zawsze wysyla cztery bajty z kodem klawisza
+};
+const char clr = " ";
+char row1[0x21], row2[0x21];
+
+void sendCommand(uint8_t value)
+{
+  digitalWrite(strobe, LOW);
+  shiftOut(data, clock, LSBFIRST, value);
+  digitalWrite(strobe, HIGH);
+}
+
+void reset()  //TM1638
+{
+  sendCommand(0x40); // set auto increment mode
+  digitalWrite(strobe, LOW);
+  shiftOut(data, clock, LSBFIRST, 0xc0);   // set starting address to 0
+  for (uint8_t i = 0; i < 16; i++)
+  {
+    shiftOut(data, clock, LSBFIRST, 0x00);
+  }
+  digitalWrite(strobe, HIGH);
+}
+
+uint8_t readButtons(void)
+{
+  uint8_t buttons = 0;
+  digitalWrite(strobe, LOW);
+  shiftOut(data, clock, LSBFIRST, 0x42);
+  pinMode(data, INPUT);
+
+  for (uint8_t i = 0; i < 4; i++)
+  {
+    uint8_t v = shiftIn(data, clock, LSBFIRST);
+    key[i] = v;
+    buttons |= v;
+  }
+
+  pinMode(data, OUTPUT);
+  digitalWrite(strobe, HIGH);
+  return buttons;     //jezeli cos jest wcisniete TRUE
+}
+
+void sendKey (byte k)
+{
+  Serial.println(k, HEX);
+  Wire.beginTransmission(PCF_KBD);
+  Wire.write(k);                    //Wysyłamy kod klawisza
+  Wire.endTransmission();
+}
+
+
+void setup()
+{
+  Wire.begin();
+  pinMode(strobe, OUTPUT);
+  pinMode(clock, OUTPUT);
+  pinMode(data, OUTPUT);
+  pinMode(dispA, INPUT);
+  pinMode(dispB, INPUT);
+  pinMode(dispC, INPUT);
+  Serial.begin(9600);
+  sendCommand(0x8f);  // activate TM1638
+  reset();
+  refreshDisp();
+}
+
+void loop()
+{
+  readCA80disp();
+  if (change)
+  {
+    refreshDisp();
+    change = false;
+  }
+  if ( readButtons() )
+  {
+    if (newKey)
+    {
+      getKey();
+      Serial.println(" ");
+    }
+  }
+  else
+  {
+    newKey = true;
+    sendKey(enKbd);// wyslij klawisz puszczony
+  }
+}
+
+void getKey()
+{
+  newKey = false;
+  for (byte i = 0; i < 4; i++)
+  {   
+    for (byte j = 0; j < 3; j++)
+    {
+      byte m = 0x11;
+      if (key[i] & (m << j))
+      {
+        keyNum = keyNumArr[((j << 3) + (i << 1) + (key[i]>8))];
+        Serial.print( keyNum, HEX );
+        Serial.print(" ");
+        Serial.print( keyCode[keyNum], HEX );
+        sendKey(keyCode[keyNum]);
+        return;
+      }
+    }
+  }
+}
+
+void refreshDisp()
+{
+  for (uint8_t position = 0; position < 8; position++)
+  {
+    sendCommand(0x44);
+    digitalWrite(strobe, LOW);
+    shiftOut(data, clock, LSBFIRST, 0xC0 + (position << 1));
+    shiftOut(data, clock, LSBFIRST, bufDisp[position]);
+    digitalWrite(strobe, HIGH);
+  }
+}
+
+void readCA80disp ()
+{
+  for (int i = 0; i < 8; i++)
+  {
+    byte d = (PINB & 0x07);
+    byte k = readCA80dispDigit ();
+    byte e = (PINB & 0x07);
+    if (e == d)
+    {
+      k = k ^ 0xff;
+      if (bufDisp[7 - d] != k)
+      {
+        bufDisp[7 - d] = k;
+        change = true;
+      }
+    }
+    delay (2);
+  }
+}
+
+byte readCA80dispDigit ()
+{
+  byte k = 0x40;
+  Wire.requestFrom(PCF, 1);    // request 1 byte from slave device PCF
+  if (Wire.available())
+  {
+    k = Wire.read();
+  }
+  return (k);
+}
+

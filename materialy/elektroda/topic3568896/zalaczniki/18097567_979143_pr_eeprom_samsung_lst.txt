@@ -1,0 +1,151 @@
+0000-                  5               .sf PR_EEPROM_SAMSUNG.sym
+0000-                  6               .in ca80.inc
+0000-            I     1
+00E0-            I     2       USER8255        .eq             $E0
+0000-            I     3       PA                  .eq         0
+0001-            I     4       PB                  .eq         1
+0002-            I     5       PC                  .eq         2
+0003-            I     6       CTRL              .eq           3
+0000-            I     7             ;
+0000-            I     8             ;LICZNIKI PROGRAMOWE
+0000-            I     9             ;
+FFE8-            I    10       LCI:      .eq $FFE8
+FFE9-            I    11       SYG:      .eq $FFE9
+FFEA-            I    12       TIME:     .eq $FFEA             ; Licznik binarny %256 (liczy w dó³) co 2 ms
+0000-            I    13             ;
+0000-            I    14             ;ZEGAR CZASU RZECZYWISTEGO
+0000-            I    15             ;
+FFEB-            I    16       MSEK:     .eq $FFEB             ; <0, 4>
+FFEC-            I    17       SETSEK:   .eq $FFEC             ; <0, 99> setne sekundy
+FFED-            I    18       SEK:      .eq $FFED             ; <0, 59> sekundy
+FFEE-            I    19       MIN:      .eq $FFEE             ; <0, 59> minuty
+FFEF-            I    20       GODZ:     .eq $FFEF             ; <0, 23> godziny
+FFF0-            I    21       DNITYG:   .eq $FFF0             ; <7, 6, 5, 4, 3, 2, 1>
+FFF1-            I    22       DNIM:     .eq $FFF1             ; <1 ... > dni miesi¹ca
+FFF2-            I    23       MIES:     .eq $FFF2             ; <1, 12> miesi¹ce
+FFF3-            I    24       LATA:     .eq $FFF3             ; <0, 99> rok
+0000-            I    25             ;
+0000-            I    26                               ;       BUFOR WYŒWIETLACZA
+0000-            I    27             ;
+FFF7-            I    28       CYF0        .eq $FFF7
+FFF8-            I    29       CYF1        .eq $FFF8
+FFF9-            I    30       CYF2        .eq $FFF9
+FFFA-            I    31       CYF3        .eq $FFFA
+FFFB-            I    32       CYF4        .eq $FFFB
+FFFC-            I    33       CYF5        .eq $FFFC
+FFFD-            I    34       CYF6        .eq $FFFD
+FFFE-            I    35       CYF7        .eq $FFFE
+0000-            I    36             ;
+0000-            I    37             ; PROCEDURY SYSTEMOWE
+0000-            I    38             ;
+0000-            I    39             ; WYŒWIETLACZ
+0000-            I    40             ;
+01AB-            I    41       COM           .eq       $01AB   ; COM - pokazuje znak 7-seg z rejestru C
+01AC-            I    42       COM1      .eq $01AC ; COM1 - pokazuje znak 7-seg z rejestru C bez zmiany PWYS
+0010-            I    43       CLR           .eq       $0010   ; CLR - kasowanie wyswietlacza
+0011-            I    44       CLR1      .eq $0011 ; CLR1 - kasowanie wyswietlacza bez zmiany PWYS
+01D4-            I    45       PRINT       .eq $01D4   ; PRINT - drukuje komunikat z (HL)
+01D5-            I    46       PRINT1    .eq $01D5 ; PRINT1 - drukuje komunikat z (HL) bez zmiany PWYS
+01E0-            I    47       CO        .eq $01E0 ; CO - wyswietlenie cyfry hex
+01E1-            I    48       CO1       .eq $01E1 ; CO1 - wyswietlenie cyfry hex bez zmiany PWYS
+0018-            I    49       LBYTE       .eq $0018   ; LBYTE - wyswietlenie Aku w HEX
+001B-            I    50       LBYTE1    .eq $001B ; LBYTE1 - wyswietlenie Aku w HEX bez zmiany PWYS
+0020-            I    51       LADR      .eq $0020 ; LADR - wyswietlenie HL w HEX
+022D-            I    52       LADR1     .eq $022D ; LADR1 - wyswietlenie HL w HEX bez zmiany PWYS
+022D-            I    53       CZAS        .eq $022D   ; CZAS - pokazuje czas/date
+0000-            I    54             ;
+0000-            I    55             ; KLAWIATURA
+0000-            I    56             ;
+FFC3-            I    57       CSTS      .eq $FFC3 ; CSTS - test czy klawisz nacisniety
+FFC6-            I    58       CI        .eq $FFC6 ; CI - pobranie znaku z klawiatury
+0000-            I    59             ;
+0000-            I    60             ; KLAWIATURA I WYŒWIETLACZ
+0000-            I    61             ;
+0007-            I    62       TI        .eq $0007 ; TI - pobranie znaku z echem
+0008-            I    63       TI1       .eq $0008 ; TI1 - pobranie znaku z echem bez zmiany PWYS
+01F4-            I    64       PARAM     .eq $01F4 ; PARAM - pobranie liczby 16-bit do HL z echem
+01F5-            I    65       PARAM1    .eq $01F5 ; PARAM1 - pobranie liczby 16-bit do HL z echem bez zmiany PWYS
+01F8-            I    66       PARA1     .eq $01F8 ; PARA1 - pierwsz¹ cyfrê podajemy w akumulatorze a dalej jak PARAM1
+0213-            I    67       EXPR      .eq $0213 ; EXPR - pobranie ciagu liczb 16bit na stos
+0214-            I    68       EXPR1     .eq $0214 ; EXPR1 - pobranie ciagu liczb 16bit na stos bez zmiany PWYS
+0000-            I    69             ;
+0000-            I    70             ; POMOCNICZE
+0000-            I    71             ;
+023B-            I    72       HILO      .eq $023b ; HILO - iterator, HL++, CY = !(DE >= HL)
+0000-            I    73             ;
+00FF-            I    74       EOM       .eq $FF
+0000-                  7               .sm code                ;
+C000-                  8               .or $c000               ; U12/C000
+C000-                  9       .e_SDP
+C000-C3 32 C0         10 ( 10)         jp enable_SDP           ; ustaw Software Data Protection
+C003-                 11       .d_SDP
+C003-C3 50 C0         12 ( 10)         jp disable_SDP          ; odblokuj SDP
+C006-                 13       .copy:
+C006-31 66 FF         14 ( 10)                 ld  SP,$ff66                ;
+C009-01 00 20         15 ( 10)                 ld BC,2000H                 ; BC-licznik (8 kB)
+C00C-21 00 80         16 ( 10)                 ld HL,8000H                 ; adres oryginalu (U11)
+C00F-11 00 40         17 ( 10)                 ld DE,4000H                 ; adres kopii (u10)
+C012-76               18 (  4)                 halt                        ; <2ms (dla pewnosci, bo mozemy trafic tuz przed NMI)
+C013-                 19       .loop:
+C013-3E 40            20 (  7)     ld A,40h                    ; zapis 64 bajtÃ³w jednoczesnie
+C015-                 21       .loop1:
+C015-ED A0            22 ( 16)     ldi                         ; kopiuj bajt
+C017-3D               23 (  4)                 dec A                       ; Tlbc (load byte cycle 200 ns max 150 us) - musimy sie spieszyc
+C018-20 FB            24 ( 7+)                 jr nz,.loop1                ; czy juz 64?
+C01A-A9               25 (  4)                 xor C                       ; sprawdz czy koniec
+C01B-20 03            26 ( 7+)                 jr nz,.next                 ; jeszcze nie
+C01D-A8               27 (  4)                 xor B
+C01E-28 0B            28 ( 7+)                 jr z,end                    ; teraz tak
+C020-                 29       .next:
+C020-C5               30 ( 11)     push BC                     ;
+C021-CD 20 00         31 ( 17)                 call ladr                   ; pokaz HL
+C024-44               32                       .db $44                     ;
+C025-C1               33 ( 10)                 pop BC
+C026-76               34 (  4)                 halt                        ; 2ms (nota katalogowa: czas zapisu MAX 5 ms)
+C027-76               35 (  4)                 halt                        ; 2ms
+C028-76               36 (  4)                 halt                        ; 2ms
+C029-18 E8            37 ( 12)                 jr .loop                    ;
+C02B-                 38       end:
+C02B-CD 20 00         39 ( 17)     call ladr                   ; pokaz HL
+C02E-44               40                       .db $44
+C02F-                 41       .end:
+C02F-76               42 (  4)     halt                        ; koniec zabawy. :-)
+C030-18 FD            43 ( 12)                 jr .end
+C032-                 44               ;
+C032-                 45       enable_SDP:
+C032-31 66 FF         46 ( 10)     ld  SP,$ff66                ;
+C035-21 55 55         47 ( 10)                 ld HL,5555H                 ; adres
+C038-36 AA            48 ( 10)                 ld (HL),0AAH                ; klucz
+C03A-21 AA 4A         49 ( 10)                 ld HL,4AAAH                 ; adres
+C03D-36 55            50 ( 10)                 ld (HL),55H                 ; klucz
+C03F-21 55 55         51 ( 10)                 ld HL,5555H                 ; adres
+C042-36 A0            52 ( 10)                 ld (HL),0A0H                ; klucz
+C044-21 FF 5F         53 ( 10)                 ld HL,5FFFH                  ; dowolny adres (ostatnia komÃ³rka)
+C047-36 FF            54 ( 10)                 ld (HL),0FFH                ; w monitorze CA80 jest FF
+C049-CD 20 00         55 ( 17)                 call ladr                   ; pokaÅ¼ HL
+C04C-44               56                       .db $44
+C04D-                 57       .end:
+C04D-76               58 (  4)     halt                        ; PamiÄ™Ä‡ juÅ¼ jest zabezpieczona
+C04E-18 FD            59 ( 12)                 jr .end
+C050-                 60                       ;
+C050-                 61       disable_SDP:
+C050-31 66 FF         62 ( 10)     ld  SP,$ff66                ;
+C053-21 55 55         63 ( 10)                 ld HL,5555H                 ; adres
+C056-36 AA            64 ( 10)                 ld (HL),0AAH                ; klucz
+C058-21 AA 4A         65 ( 10)                 ld HL,4AAAH                 ; adres
+C05B-36 55            66 ( 10)                 ld (HL),55H                 ; klucz
+C05D-21 55 55         67 ( 10)                 ld HL,5555H                 ; adres
+C060-36 80            68 ( 10)                 ld (HL),080H                ; klucz
+C062-21 55 55         69 ( 10)                 ld HL,5555H                 ; adres
+C065-36 AA            70 ( 10)                 ld (HL),0AAH                ; klucz
+C067-21 AA 4A         71 ( 10)                 ld HL,4AAAH                 ; adres
+C06A-36 55            72 ( 10)                 ld (HL),55H                 ; klucz
+C06C-21 55 55         73 ( 10)                 ld HL,5555H                 ; adres
+C06F-36 20            74 ( 10)                 ld (HL),020H                ; klucz
+C071-21 FF 5F         75 ( 10)                 ld HL,5FFFH                  ; dowolny adres (ostatnia komÃ³rka)
+C074-36 FF            76 ( 10)                 ld (HL),0FFH                ; w monitorze CA80 jest FF
+C076-CD 20 00         77 ( 17)                 call ladr                   ; pokaÅ¼ HL
+C079-44               78                       .db $44
+C07A-                 79       .end:
+C07A-76               80 (  4)     halt                        ; PamiÄ™Ä‡ juÅ¼ jest odbezpieczona
+C07B-18 FD            81 ( 12)                 jr .end

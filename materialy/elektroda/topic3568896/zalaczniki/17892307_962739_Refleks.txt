@@ -1,0 +1,85 @@
+        cpu Z80
+        ORG 0C000H
+        ;Refleks. Gra napisana w 1985/86 roku na SA-80
+        ;Zmodyfikowana 07-04-2019 na CA80
+        ;(c) Orologgio
+        ;Niestety zmienia RTC!!!
+POCZ:   LD SP, 0FF60H
+        LD HL,TAB0
+        CALL PRINT
+        DB 80H
+        CALL CI
+        CALL CLR1
+        LD D,0        ;licznik cyfr
+        LD HL, STOPER ;setne sekund
+        LD E,(HL)     ;pierwsza cyfra
+        LD (HL),D     ;zerowanie stopera
+        INC HL
+        LD (HL),D
+        INC HL
+        LD (HL),D
+        DEC HL
+        DEC HL
+WZNOW:  XOR A
+        ADD D         ;sprawdzenie czy koniec
+        DAA
+        BIT 4,A
+        JR NZ,KONIEC  ;koniec gdy 10
+        INC A
+        DAA
+        CALL LBYTE    ;wyœwietl licznik gry
+        DB 26H
+        LD A,E        
+        AND A,0FH
+        LD C,A  
+        CALL CO       ;wyœwietl cyfrê
+        DB 13H
+ZLE:    CALL CI       ;pobierz cyfrê z klawiatury
+        SUB C         ;sprawdŸ czy w³aœciwa
+        JR NZ,ZLE     ;je¿eli nie wróc
+        LD E,(HL)     ;pobierz kolejn¹ cyfrê 
+        INC D         ;zwiêksz licznik gry
+        JR WZNOW
+KONIEC: CALL CZAS     ;wyœwietl czas - wynik gry
+        XOR A
+        INC HL
+        INC HL
+        CP A,(HL)     ;sprawdŸ czy minuty wiêksze od zera
+        JR Nz,NDOST   ;je¿eli tak - nie zda³eœ
+        DEC HL        
+        LD A,(HL)     ;sprawdŸ sekundy
+        CP A,07H      ;
+        JR C,BDB      ;mniej ni¿ siedem
+        JR Z,DOBR     ;mniej ni¿ osiem
+        CP A,09H      
+        JR C,DOST     ;mniej mi¿ dziewiêæ
+        JR Z,DOSTA    ;mniej ni¿ dziesiêæ
+NDOST:  LD HL,TAB1
+        JR KOMUN      ;wyœwietl ocenê
+DOSTA:  LD HL,TAB2
+        JR KOMUN
+DOST:   LD HL,TAB3
+        JR KOMUN
+DOBR:   LD HL,TAB4
+        JR KOMUN
+BDB:    LD HL,TAB5
+KOMUN:  CALL CI
+        CALL PRINT
+        DB 80H
+        CALL CI
+        JR POCZ
+TAB0:   DB 50H,79H,71H,38H,79H,78H,6DH,00H,0FFH ;powitanie
+TAB1:   DB 54H,00H,5EH,3FH,6DH,31H,77H,31H,0FFH ;oceny
+TAB2:   DB 5EH,3FH,6DH,31H,77H,31H,00H,48H,0FFH
+TAB3:   DB 5EH,3FH,6DH,31H,77H,31H,00H,00H,0FFH
+TAB4:   DB 5EH,3FH,7CH,50H,72H,00H,00H,00H,0FFH
+TAB5:   DB 7CH,00H,5EH,3FH,7CH,50H,72H,00H,0FFH
+CI:     EQU 0FFC6H    ;deklaracje adresów pocedur CA80
+CO:     EQU 01E0H
+CLR1:   EQU 11H
+COM:    EQU 1ABH
+LBYTE:  EQU 18H
+CZAS:   EQU 022DH
+CSTS:   EQU 0FFC3H
+PRINT:  EQU 1D4H
+STOPER: EQU 0FFECH    ;adres setnych sekundy

@@ -1,0 +1,182 @@
+/*
+  SD card read/write
+
+  This example shows how to read and write data to and from an SD card file
+  The circuit:
+   SD card attached to SPI bus as follows:
+ ** MOSI - pin 11
+ ** MISO - pin 12
+ ** CLK - pin 13
+ ** CS - pin 4 (for MKRZero SD: SDCARD_SS_PIN)
+
+  created   Nov 2010
+  by David A. Mellis
+  modified 9 Apr 2012
+  by Tom Igoe
+
+  This example code is in the public domain.
+
+*/
+
+#include <SPI.h>
+#include <SD.h>
+
+File myFile;
+
+void setup()
+{
+  // Open serial communications and wait for port to open:
+  Serial.begin(9600);
+  while (!Serial)
+  {
+    ; // wait for serial port to connect. Needed for native USB port only
+  }
+
+
+  Serial.print("Initializing SD card...");
+
+  if (!SD.begin(D8))  // CS dla D1 mini  "Micro SD Shield" !!!
+  {
+    Serial.println("initialization failed!");
+    return;
+  }
+  Serial.println("initialization done.");
+
+
+  // re-open the file for reading:
+  myFile = SD.open("CA80.HEX");
+  if (myFile)
+  {
+    Serial.println("CA80.HEX:");
+
+    // read from the file until there's nothing else in it:
+    while (myFile.available())
+    {
+      Serial.write(myFile.read());
+    }
+    // close the file:
+    myFile.close();
+  }
+  else
+  {
+    // if the file didn't open, print an error:
+    Serial.println("error opening CA80.HEX");
+  }
+  // re-open the file for reading:
+  myFile = SD.open("CA80.HEX");
+  if (myFile)
+  {
+    Serial.println("CA80.HEX:");
+
+    // read from the file until there's nothing else in it:
+    while (myFile.available())
+    {
+      byte c = (myFile.read());
+      if (c  == 0x3a)
+      {
+        sendRecord();
+      }
+      else
+      {
+        Serial.println("error:wrong format CA80.HEX");
+      }
+    }
+    // close the file:
+    myFile.close();
+  }
+  else
+  {
+    // if the file didn't open, print an error:
+    Serial.println("error opening CA80.HEX");
+  }
+}
+
+void loop()
+{
+  // nothing happens after setup
+}
+
+void sendRecord()
+{
+  if (myFile.available())
+  {
+    byte i = getByteFromFile();
+    int adr = getAdrFromFile();
+    byte typ = getByteFromFile();
+    if (typ == 0)
+    {
+      sendDataToCA80(i, adr);
+    }
+    else
+    {
+      Serial.println("Koniec pliku CA80.HEX");
+    }
+    byte suma = getByteFromFile(); // zakladam, ze plik jest poprawny i nie sprawdzam sumy
+                                   // ale trzeba ja przeczytac!!!
+    Serial.write(myFile.read());   // tak jak znaki CR
+    Serial.write(myFile.read());   // i LF na koncu rekordu :-)
+  }
+}
+
+byte getByteFromFile()
+{
+  byte h, l;
+  if (myFile.available())
+  {
+    h = myFile.read();
+    h = h - 0x30;
+    if (h > 0x09)
+    {
+      h = h - 0x07;
+    }
+  }
+  if (myFile.available())
+  {
+    l = myFile.read();
+    l = l - 0x30;
+    if (l > 0x09)
+    {
+      l = l - 0x07;
+    }
+  }
+  return ((16 * h) + l);
+}
+
+int getAdrFromFile()
+{
+  byte h = getByteFromFile();
+  byte l = getByteFromFile();
+  return ((256 * h) + l);
+}
+
+void sendDataToCA80(byte i, int adr)
+{
+  Serial.print("MD");
+  //sendKey (keyM);
+  //sendKey (keyCode[0x0d]);           //Zlecenie *d
+  Serial.print(adr, HEX);
+  //sendByte (adr/16);
+  //sendByte (adr % 16);
+  Serial.print(" ");
+  //sendKey (keyCR);
+  for (int x = 0; x < i; x++)
+  {
+    byte b = getByteFromFile();
+    Serial.print(b, HEX);
+    //sendByte (b);
+    Serial.print("=");
+    //sendKey (keyCR);
+    adr++;
+  }
+}
+
+/* funkcja wklepujaca bajt w klawiature CA80 (nalezy ja dokleic do wczesniejszej 
+ *  wersji np: CA80_internetClock_74150
+void sendByte (byte d)       //Wysyłamy cyfry w systemie szesnastkowym
+{
+  byte t = (d / 16);
+  if (t > 0)                      //Pomijamy starsze zera
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d % 16)]);
+}
+*/

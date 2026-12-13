@@ -1,0 +1,33 @@
+        .cr z80
+        .tf CI_demo.hex,int
+        .lf CI_demo.lst		
+CI      .eq     $ffc6    
+SETSEK  .eq     $ffec    
+CO      .eq     $01e0
+LBYTE   .eq     $0018
+        .sm     code            
+        ; 
+        .or     $c000               
+		ld  SP,$ff66
+        ld HL, SETSEK 
+loop1:
+        ld A,(HL)     
+        and A,$0F
+        ld C,A
+        call CO    
+        .db $80
+        call CI       
+		jp  loop1
+		;
+        ;-----------------
+        .or     $c100               
+        ld  SP,$ff66
+        ld HL, SETSEK
+loop2:
+        ld a,(HL)     
+        call LBYTE    
+        .db $44
+        call CI       
+        jp  loop2
+		;
+        

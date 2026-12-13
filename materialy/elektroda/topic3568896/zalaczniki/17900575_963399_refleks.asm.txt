@@ -1,0 +1,88 @@
+        .cr z80
+        .tf refleks.hex,int
+		.lf	refleks.lst
+		
+ci      .eq $ffc6    ;deklaracje adresów pocedur ca80
+co      .eq  $01e0
+clr1    .eq  $11
+com     .eq  $1ab
+lbyte   .eq  $18
+czas    .eq  $022d
+csts    .eq  $0ffc3
+print   .eq  $1d4
+stoper  .eq  $ffec    ;adres setnych sekundy
+
+        .sm     code            
+        .or     $c000       
+pocz:   ld sp, 0ff60h
+        ld hl,tab0
+        call print
+        .db $80
+        call ci
+        call clr1
+        ld d,0        ;licznik cyfr
+        ld hl, stoper ;setne sekund
+        ld e,(hl)     ;pierwsza cyfra
+        ld (hl),d     ;zerowanie stopera
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),d
+        dec hl
+        dec hl
+wznow:  xor a
+        add d         ;sprawdzenie czy koniec
+        daa
+        bit 4,a
+        jr nz,koniec  ;koniec gdy 10
+        inc a
+        daa
+        call lbyte    ;wywietl licznik gry
+        .db $26
+        ld a,e        
+        and a,$0f
+        ld c,a  
+        call co       ;wywietl cyfrê
+        .db $13
+zle:    call ci       ;pobierz cyfrê z klawiatury
+        sub c         ;sprawd czy w³aciwa
+        jr nz,zle     ;je¿eli nie wróc
+        ld e,(hl)     ;pobierz kolejn¹ cyfrê 
+        inc d         ;zwiêksz licznik gry
+        jr wznow
+koniec: call czas     ;wywietl czas - wynik gry
+        xor a
+        inc hl
+        inc hl
+        cp a,(hl)     ;sprawd czy minuty wiêksze od zera
+        jr nz,ndost   ;je¿eli tak - nie zda³e
+        dec hl        
+        ld a,(hl)     ;sprawd sekundy
+        cp a,$07      ;
+        jr c,bdb      ;mniej ni¿ siedem
+        jr z,dobr     ;mniej ni¿ osiem
+        cp a,$09      
+        jr c,dost     ;mniej mi¿ dziewiêæ
+        jr z,dosta    ;mniej ni¿ dziesiêæ
+ndost:  ld hl,tab1
+        jr komun      ;wywietl ocenê
+dosta:  ld hl,tab2
+        jr komun
+dost:   ld hl,tab3
+        jr komun
+dobr:   ld hl,tab4
+        jr komun
+bdb:    ld hl,tab5
+komun:  call ci
+        call print
+        .db $80
+        call ci
+        jr pocz
+tab0:   .db $50,$79,$71,$38,$79,$78,$6d,$00,$ff ;powitanie
+tab1:   .db $54,$00,$5e,$3f,$6d,$31,$77,$31,$ff ;oceny
+tab2:   .db $5e,$3f,$6d,$31,$77,$31,$00,$48,$ff
+tab3:   .db $5e,$3f,$6d,$31,$77,$31,$00,$00,$ff
+tab4:   .db $5e,$3f,$7c,$50,$72,$00,$00,$00,$ff
+tab5:   .db $7c,$00,$5e,$3f,$7c,$50,$72,$00,$ff
+		;
+        

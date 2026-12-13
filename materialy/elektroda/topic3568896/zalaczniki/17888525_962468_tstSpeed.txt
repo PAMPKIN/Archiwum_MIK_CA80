@@ -1,0 +1,16 @@
+        cpu z80
+        org 0c000h
+POCZ:   LD SP, 0FF9EH
+POWT:   LD HL,TAB
+        CALL PRINT
+        DB 53H
+        LD A, (PARAM)
+        CALL LBYTE
+        DB 20H
+        CALL CI
+        JR POWT
+TAB:    DB  31H, 79H, 6DH, 31H, 0FFH      
+PARAM:  DB  0H
+CI:     EQU 0FFC6H
+LBYTE:  EQU 18H
+PRINT:  EQU 1D4H

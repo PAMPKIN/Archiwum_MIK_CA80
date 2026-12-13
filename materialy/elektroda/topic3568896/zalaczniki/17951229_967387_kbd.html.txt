@@ -1,0 +1,25 @@
+<div id="klawiatura"></div>
+
+<script>
+function sendkeyStroke( btnId ) {
+    var buttonId = sendkeyStroke.caller.arguments[ 0 ].target.id;
+    alert( "klawisz=" + document.getElementById( buttonId ).value );
+}
+
+for ( var i = 0; i < 0x10; i++) {
+    var btn = document.createElement( "input" );
+    btn.type = "button";
+    btn.name = "button" + i;
+    btn.value = i.toString(16);
+    btn.id = "btn_" + i;    
+    btn.setAttribute( "onClick", "sendkeyStroke()" );
+    document.getElementById( "klawiatura" ).appendChild( btn );    
+    if ( (i % 4) == 0 ) {
+        document.getElementById( "klawiatura" ).appendChild(  
+            document.createElement( "br" )
+        );    
+    }    
+}
+</script>
+
+

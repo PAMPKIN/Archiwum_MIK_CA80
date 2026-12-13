@@ -1,0 +1,215 @@
+0000-                  4               .sf CA80.sym
+0000-                  5               .in ca80.inc            ; adresy w CA80
+0000-            I     1
+00E0-            I     2       USER8255        .eq             $E0
+0000-            I     3       PA                  .eq         0
+0001-            I     4       PB                  .eq         1
+0002-            I     5       PC                  .eq         2
+0003-            I     6       CTRL              .eq           3
+0000-            I     7                               ;
+FFF7-            I     8       CYF0        .eq $FFF7
+FFF8-            I     9       CYF1        .eq $FFF8
+FFF9-            I    10       CYF2        .eq $FFF9
+FFFA-            I    11       CYF3        .eq $FFFA
+FFFB-            I    12       CYF4        .eq $FFFB
+FFFC-            I    13       CYF5        .eq $FFFC
+FFFD-            I    14       CYF6        .eq $FFFD
+FFFE-            I    15       CYF7        .eq $FFFE
+0000-            I    16             ;
+0000-            I    17             ; PROCEDURY SYSTEMOWE
+0000-            I    18             ;
+0000-            I    19             ; WYŒWIETLACZ
+0000-            I    20             ;
+01AB-            I    21       COM           .eq       $01AB   ; COM - pokazuje znak 7-seg z rejestru C
+01AC-            I    22       COM1      .eq $01AC ; COM1 - pokazuje znak 7-seg z rejestru C bez zmiany PWYS
+0010-            I    23       CLR           .eq       $0010   ; CLR - kasowanie wyswietlacza
+0011-            I    24       CLR1      .eq $0011 ; CLR1 - kasowanie wyswietlacza bez zmiany PWYS
+01D4-            I    25       PRINT       .eq $01D4   ; PRINT - drukuje komunikat z (HL)
+01D5-            I    26       PRINT1    .eq $01D5 ; PRINT1 - drukuje komunikat z (HL) bez zmiany PWYS
+01E0-            I    27       CO        .eq $01E0 ; CO - wyswietlenie cyfry hex
+01E1-            I    28       CO1       .eq $01E1 ; CO1 - wyswietlenie cyfry hex bez zmiany PWYS
+0018-            I    29       LBYTE       .eq $0018   ; LBYTE - wyswietlenie Aku w HEX
+001B-            I    30       LBYTE1    .eq $001B ; LBYTE1 - wyswietlenie Aku w HEX bez zmiany PWYS
+0020-            I    31       LADR      .eq $0020 ; LADR - wyswietlenie HL w HEX
+022D-            I    32       LADR1     .eq $022D ; LADR1 - wyswietlenie HL w HEX bez zmiany PWYS
+022D-            I    33       CZAS        .eq $022D   ; CZAS - pokazuje czas/date
+0000-            I    34             ;
+0000-            I    35             ; KLAWIATURA
+0000-            I    36             ;
+FFC3-            I    37       CSTS      .eq $FFC3 ; CSTS - test czy klawisz nacisniety
+FFC6-            I    38       CI        .eq $FFC6 ; CI - pobranie znaku z klawiatury
+0000-            I    39             ;
+0000-            I    40             ; KLAWIATURA I WYŒWIETLACZ
+0000-            I    41             ;
+0007-            I    42       TI        .eq $0007 ; TI - pobranie znaku z echem
+0008-            I    43       TI1       .eq $0008 ; TI1 - pobranie znaku z echem bez zmiany PWYS
+01F4-            I    44       PARAM     .eq $01F4 ; PARAM - pobranie liczby 16-bit do HL z echem
+01F5-            I    45       PARAM1    .eq $01F5 ; PARAM1 - pobranie liczby 16-bit do HL z echem bez zmiany PWYS
+01F8-            I    46       PARA1     .eq $01F8 ; PARA1 - pierwsz¹ cyfrê podajemy w akumulatorze a dalej jak PARAM1
+0213-            I    47       EXPR      .eq $0213 ; EXPR - pobranie ciagu liczb 16bit na stos
+0214-            I    48       EXPR1     .eq $0214 ; EXPR1 - pobranie ciagu liczb 16bit na stos bez zmiany PWYS
+0000-            I    49             ;
+0000-            I    50             ; POMOCNICZE
+0000-            I    51             ;
+023B-            I    52       HILO      .eq $023b ; HILO - iterator, HL++, CY = !(DE >= HL)
+0000-            I    53             ;
+00FF-            I    54       EOM       .eq $FF
+0000-                  6               .in Z180_registers.inc  ; adresy rejestrów wewn. Z180
+0000-            I     1       CNTLA0      .eq $0    ;Serial Channel 0, Control Register A
+0001-            I     2       CNTLA1      .eq $01   ;Serial Channel 1, Control Register A
+0002-            I     3       CNTLB0      .eq $02   ;Serial Channel 0, Control Register B
+0003-            I     4       CNTLB1      .eq $03   ;Serial Channel 1, Control Register B
+0004-            I     5       STAT0       .eq $04   ;Serial Channel 0, Status Register
+0005-            I     6       STAT1       .eq $05   ;Serial Channel 1, Status Register
+0006-            I     7       TDR0        .eq $06   ;Serial Channel 0, Transmit Data Register
+0007-            I     8       TDR1        .eq $07   ;Serial Channel 1, Transmit Data Register
+0008-            I     9       RDR0        .eq $08   ;Serial Channel 0, Receive Data Register
+0009-            I    10       RDR1        .eq $09   ;Serial Channel 1, Receive Data Register
+000A-            I    11       CNTR        .eq $0A   ;Clocked Serial Control Register
+000B-            I    12       TRDR        .eq $0B   ;Clocked Serial Data Register
+000C-            I    13       TMDR0L      .eq $0C   ;Timer Data Register Channel 0, least
+000D-            I    14       TMDR0H      .eq $0D   ;Timer Data Register Channel 0, most
+000E-            I    15       RLDR0L      .eq $0E   ;Timer Reload Register Channel 0, least
+000F-            I    16       RLDR0H      .eq $0F   ;Timer Reload Register Channel 0, most
+0010-            I    17       TCR         .eq $10   ;Timer Control Register
+0000-            I    18                             ;$11–$13 — Reserved Z8S180/L180
+0014-            I    19       TMDR1L      .eq $14   ;Timer Data Register Channel 1, least
+0015-            I    20       TMDR1H      .eq $15   ;Timer Data Register Channel 1, most
+0016-            I    21       RLDR1L      .eq $16   ;Timer Reload Register Channel 1, least
+0017-            I    22       RLDR1H      .eq $17   ;Timer Reload Register Channel 1, most
+0018-            I    23       FRC         .eq $18   ;Free-running counter
+0000-            I    24                             ;$19–$1F — Reserved
+0020-            I    25       SAR0L       .eq $20   ;DMA source address Channel 0, least
+0021-            I    26       SAR0H       .eq $21   ;DMA source address Channel 0, most
+0022-            I    27       SAR0B       .eq $22   ;DMA source address Channel 0, extra bits
+0023-            I    28       DAR0L       .eq $23   ;DMA destination address Channel 0, least
+0024-            I    29       DAR0H       .eq $24   ;DMA destination address Channel 0, most
+0025-            I    30       DAR0B       .eq $25   ;DMA destination address Channel 0, extra bits
+0026-            I    31       BCR0L       .eq $26   ;DMA Byte Count Register Channel 0, least
+0027-            I    32       BCR0H       .eq $27   ;DMA Byte Count Register Channel 0, most
+0028-            I    33       MAR1L       .eq $28   ;DMA Memory Address Register Channel 1, least
+0029-            I    34       MAR1H       .eq $29   ;DMA Memory Address Register Channel 1, most
+002A-            I    35       MAR1B       .eq $2A   ;DMA Memory Address Register Channel 1, extra bits
+002B-            I    36       IAR1L       .eq $2B   ;DMA I/O Address Register Channel 1, least
+002C-            I    37       IAR1H       .eq $2C   ;DMA I/O Address Register Channel 1, most
+0000-            I    38                             ;$2D — Reserved
+002E-            I    39       BCR1L       .eq $2E   ;DMA Byte Count Register Channel 1, least
+002F-            I    40       BCR1H       .eq $2F   ;DMA Byte Count Register Channel 1, most
+0030-            I    41       DSTAT       .eq $30   ;DMA Status Register
+0031-            I    42       DMODE       .eq $31   ;DMA Mode Register
+0032-            I    43       DCNTL       .eq $32   ;DMA/WAIT Control Register
+0033-            I    44       IL          .eq $33   ;Interrupt Vector Low Register
+0034-            I    45       ITC         .eq $34   ;Interrupt/Trap Control Register
+0000-            I    46                             ;$35 — Reserved
+0036-            I    47       RCR         .eq $36   ;Refresh Control Register
+0000-            I    48                             ;$37 — Reserved
+0038-            I    49       CBR         .eq $38   ;MMU Common Base Register
+0039-            I    50       BBR         .eq $39   ;MMU Bank Base Register
+003A-            I    51       CBAR        .eq $3A   ;MMU Common/ Bank Area Register
+0000-            I    52                             ;$3B–$3D — Reserved
+003E-            I    53       OMCR        .eq $3E   ;Operation Mode Control Register
+003F-            I    54       ICR         .eq $3F   ;I/O Control Register
+0000-                  7               .in Z8S180_registers.inc  ; adresy rejestrów dodatkowych Z8S180
+0000-            I     1                             ;$11 — Reserved
+0000-            I     2                             ;$12–$13 — Z8S180/L180
+0012-            I     3       ASEXT0      .eq $12   ;ASCI0 Extension Control Register
+0013-            I     4       ASEXT1      .eq $13   ;ASCI1 Extension Control Register
+0000-            I     5                             ;$19 — Reserved
+0000-            I     6                             ;$1A–$1F — Z8S180/L180
+001A-            I     7       ASTC0L      .eq $1A   ;ASCI0 Time Constant Low
+001B-            I     8       ASTC0H      .eq $1B   ;ASCI0 Time Constant High
+001C-            I     9       ASTC1L      .eq $1C   ;ASCI1 Time Constant Low
+001D-            I    10       ASTC1H      .eq $1D   ;ASCI1 Time Constant High
+001E-            I    11       CMR         .eq $1E   ;Clock Multiplier Register (bit 7=1 internal clock x2)
+001F-            I    12       CCR                         .eq $1F   ;CPU control register (bit 7=0 PHI/2, bit 7=1 PHI=CLK)
+0000-            I    13                             ;$2D — Z8S180/L180
+002D-            I    14       IAR1B       .eq $2D   ;DMA I/O Address Register
+0000-            I    15                             ;$35 — Reserved
+0000-            I    16                             ;$37 — Reserved
+0000-            I    17                             ;$3B–$3D — Reserved
+0000-                  8               .sm code                ;
+C000-                  9               .or $c000               ; U12/C000
+C000-31 66 FF         10 (  9) setup:  ld  SP,$ff66            ;
+C003-3E 80            11 (  6)         ld  A,$80               ; XTAL/1 PHi=4MHz (po RESET XTAL/2, b7=0, PHi=2MHz)
+C005-ED 39 1F         12 ( 13)         out0  (CCR),A           ; CPU Control Register
+C008-3E 1A            13 (  6)         ld  A,$1a               ; BRG: 300 bodów (1A09H), 600 (D03H), 1200 (681H), 2400 (33FH)
+C00A-ED 39 1B         14 ( 13)         out0 (ASTC0H),A         ;     4800 (19FH), 9600 (CEH), 19200 (66H)
+C00D-3E 09            15 (  6)         ld  A,$09
+C00F-ED 39 1A         16 ( 13)         out0 (ASTC0L),A
+C012-3E 18            17 (  6)         ld  A,%00011000         ; ustawiamy X1 (b4) i BRG Mode (b3)
+C014-ED 39 12         18 ( 13)         out0 (ASEXT0),A
+C017-3E 24            19 (  6)         ld  A,%00100100         ; parametry transmisji: 8 bitów danych, 1 bit stop, bez parzystoœci
+C019-ED 39 00         20 ( 13)         out0 (CNTLA0),A
+C01C-3E 00            21 (  6)         ld A,%00000000          ; parametry transmisji: dzielnik PHI (b2,b1,b0 nie mog¹ byæ 111)
+C01E-ED 39 02         22 ( 13)         out0 (CNTLB0),A
+C021-                 23
+C021-21 EF FF         24 (  9) loop:   ld HL,$FFEF
+C024-CD 2D 02         25 ( 16)         call CZAS               ;
+C027-CD 66 C0         26 ( 16)         call senddate
+C02A-CD 48 C0         27 ( 16)         call sendtime
+C02D-18 F2            28 (  8)         jr loop
+C02F-                 29
+C02F-                 30       sendchr:
+C02F-4F               31 (  4)         ld C,A
+C030-ED 38 04         32 ( 12) .wait:  in0  A,(STAT0)          ; sprawdzamy, czy pusty bufor nadawczy
+C033-CB 4F            33 (  6)         bit 1,A                 ; bit 1 - TDRE transmit data register empty (wejœcie CTS musi byæ LOW)
+C035-28 F9            34 ( 6+)         jr  Z,.wait             ; je¿eli nie - czekamy
+C037-ED 09 06         35 ( 13)         out0 (TDR0),C
+C03A-C9               36 (  9)         ret
+C03B-                 37
+C03B-                 38       readchr:
+C03B-ED 38 04         39 ( 12)         in0 A,(STAT0)           ; sprawdzamy, czy odebrano znak
+C03E-CB 7F            40 (  6)         bit 7,A                 ; bit 7 - Receive Data Register Full
+C040-28 04            41 ( 6+)         jr Z,.null
+C042-ED 38 08         42 ( 12)         in0 A,(RDR0)
+C045-C9               43 (  9)         ret
+C046-AF               44 (  4) .null:  xor A
+C047-C9               45 (  9)         ret
+C048-                 46
+C048-                 47       sendtime:
+C048-06 03            48 (  6)         ld B,$03
+C04A-21 EF FF         49 (  9)         ld HL,$FFEF             ; adres GODZ.
+C04D-7E               50 (  6) next:   ld A,(HL)
+C04E-CD 84 C0         51 ( 16)         call sendbyte
+C051-2B               52 (  4)         dec HL
+C052-10 0B            53 ( 7+)         djnz .next
+C054-3E 0D            54 (  6)         ld A,$0D
+C056-CD 2F C0         55 ( 16)         call sendchr
+C059-3E 0A            56 (  6)         ld A,$0A
+C05B-CD 2F C0         57 ( 16)         call sendchr
+C05E-C9               58 (  9)         ret
+C05F-3E 3A            59 (  6) .next:  ld A,$3A
+C061-CD 2F C0         60 ( 16)         call sendchr
+C064-18 E7            61 (  8)         jr next
+C066-                 62
+C066-                 63       senddate:
+C066-06 03            64 (  6)         ld B,$03
+C068-21 F3 FF         65 (  9)         ld HL,$FFF3             ; adres LAT.
+C06B-7E               66 (  6) nextd:  ld A,(HL)
+C06C-CD 84 C0         67 ( 16)         call sendbyte
+C06F-2B               68 (  4)         dec HL
+C070-10 0B            69 ( 7+)         djnz .nextd
+C072-3E 20            70 (  6)         ld A,$20
+C074-CD 2F C0         71 ( 16)         call sendchr
+C077-3E 20            72 (  6)         ld A,$20
+C079-CD 2F C0         73 ( 16)         call sendchr
+C07C-C9               74 (  9)         ret
+C07D-3E 2D            75 (  6) .nextd: ld A,$2D
+C07F-CD 2F C0         76 ( 16)         call sendchr
+C082-18 E7            77 (  8)         jr nextd
+C084-                 78
+C084-                 79       sendbyte:
+C084-57               80 (  4)         ld D,A
+C085-E6 F0            81 (  6)         and $F0
+C087-1F               82 (  3)         rra
+C088-1F               83 (  3)         rra
+C089-1F               84 (  3)         rra
+C08A-1F               85 (  3)         rra
+C08B-F6 30            86 (  6)         or $30                ; tylko cyfry dziesiêtne
+C08D-CD 2F C0         87 ( 16)         call sendchr
+C090-7A               88 (  4)         ld A,D
+C091-E6 0F            89 (  6)         and $0f
+C093-F6 30            90 (  6)         or $30
+C095-CD 2F C0         91 ( 16)         call sendchr
+C098-C9               92 (  9)         ret
+C099-                 93

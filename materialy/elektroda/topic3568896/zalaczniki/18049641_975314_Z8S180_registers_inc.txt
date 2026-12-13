@@ -1,0 +1,17 @@
+                      ;$11 — Reserved 
+                      ;$12–$13 — Z8S180/L180
+ASEXT0      .eq $12   ;ASCI0 Extension Control Register
+ASEXT1      .eq $13   ;ASCI1 Extension Control Register                    
+                      ;$19 — Reserved 
+                      ;$1A–$1F — Z8S180/L180
+ASTC0L      .eq $1A   ;ASCI0 Time Constant Low
+ASTC0H      .eq $1B   ;ASCI0 Time Constant High
+ASTC1L      .eq $1C   ;ASCI1 Time Constant Low
+ASTC1H      .eq $1D   ;ASCI1 Time Constant High
+CMR         .eq $1E   ;Clock Multiplier Register (bit 7=1 internal clock x2)
+CCR			    .eq $1F   ;CPU control register (bit 7=0 PHI/2, bit 7=1 PHI=CLK) 
+                      ;$2D — Z8S180/L180
+IAR1B       .eq $2D   ;DMA I/O Address Register                      
+                      ;$35 — Reserved
+                      ;$37 — Reserved
+                      ;$3B–$3D — Reserved

@@ -1,0 +1,30 @@
+FFC6-                  4       CI      .eq     $ffc6
+FFEC-                  5       SETSEK  .eq     $ffec
+01E0-                  6       CO      .eq     $01e0
+0018-                  7       LBYTE   .eq     $0018
+0000-                  8               .sm     code
+0000-                  9               ;
+C000-                 10               .or     $c000
+C000-31 66 FF         11 ( 10)                 ld  SP,$ff66
+C003-21 EC FF         12 ( 10)         ld HL, SETSEK
+C006-                 13       loop1:
+C006-7E               14 (  7)         ld A,(HL)
+C007-E6 0F            15 (  7)         and A,$0F
+C009-4F               16 (  4)         ld C,A
+C00A-CD E0 01         17 ( 17)         call CO
+C00D-80               18               .db $80
+C00E-CD C6 FF         19 ( 17)         call CI
+C011-C3 06 C0         20 ( 10)                 jp  loop1
+C014-                 21                       ;
+C014-                 22               ;-----------------
+C100-                 23               .or     $c100
+C100-31 66 FF         24 ( 10)         ld  SP,$ff66
+C103-21 EC FF         25 ( 10)         ld HL, SETSEK
+C106-                 26       loop2:
+C106-7E               27 (  7)         ld a,(HL)
+C107-CD 18 00         28 ( 17)         call LBYTE
+C10A-44               29               .db $44
+C10B-CD C6 FF         30 ( 17)         call CI
+C10E-C3 06 C1         31 ( 10)         jp  loop2
+C111-                 32                       ;
+C111-                 33

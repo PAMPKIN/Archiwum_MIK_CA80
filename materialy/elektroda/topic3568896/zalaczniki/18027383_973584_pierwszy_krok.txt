@@ -1,0 +1,42 @@
+        .cr z80                     
+        .tf Z180_SIO.hex,int   
+        .lf Z180_SIO.lst
+        .sf Z180_SIO.sym       
+        .in ca80.inc
+        .in Z180_registers.inc               
+        .sm code                ; 
+        .or $c000               ; U12/C000
+setup:	ld  SP,$ff66            ; 
+        call fillbuf            ; do bufora wpiszemy na przemian $55 i $AA, ¿eby ³adnie wygl¹da³o ;-)
+        ld  A,%00100100         ; parametry transmisji: 8 bitów danych, 1 bit stop, bez parzystoœci
+        out (CNTLA0),A          
+        ld A,%00001100          ; parametry transmisji: dzielnik PHI (na razie od czapy)
+        out (CNTLB0),A
+loop:   ld  HL, bufor           ; 
+        ld  BC, TDR0            ; w C adres rejestru nadawania, w B d³ugoœæ bufora 0 = $100
+.loop:  outi                    ; wysy³amy znak
+        call LADR               ; wyœwietlamy adres wys³anego 
+        .db $44                 ; po lewej stronie
+        ld A,B                  ; i licznik po prawej
+        call LBYTE              ; ¿eby coœ siê dzia³o
+        .db $20                 ; w czasie transmisji     
+.wait:  in  A,(STAT0)           ; sprawdzamy, czy ju¿ sobie poszed³
+        bit 1,A                 ; bit 1 - TDRE transmit data register empty
+        jr  Z,.wait             ; je¿eli nie - czekamy
+        xor A                   ; sprawdzamy, czy koniec bufora
+        xor B
+        jr  NZ,.loop            ; je¿eli nie, wysy³amy nastêpny
+        jr  loop                ; albo startujemy od pocz¹tku
+        
+fillbuf:
+        ld  HL, bufor
+        ld  DE, $55aa
+        ld  B, $80
+.loop:  ld  (HL),D
+        inc HL
+        ld  (HL),E
+        inc HL
+        djnz  .loop
+        ret
+bufor   .db $0		
+		 

@@ -1,0 +1,97 @@
+#include <Wire.h>
+
+const int strobe = 5;
+const int clock = 4;
+const int data = 3;
+const int dispA = 10;
+const int dispB = 11;
+const int dispC = 12;
+byte PCF = 0x20;     //Adres PCF8574A 0x38, dla PCF8574 wpisaæ 0x20
+bool change;               //Cos sie zmienilo - odswiez wyswietlacz
+byte bufDisp[] =          //Zawartoœæ wyœwietlacza CA80
+{                         //
+  0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07  
+};
+
+void sendCommand(uint8_t value)
+{
+  digitalWrite(strobe, LOW);
+  shiftOut(data, clock, LSBFIRST, value);
+  digitalWrite(strobe, HIGH);
+}
+
+void reset()  //TM1638
+{
+  sendCommand(0x40); // set auto increment mode
+  digitalWrite(strobe, LOW);
+  shiftOut(data, clock, LSBFIRST, 0xc0);   // set starting address to 0
+  for(uint8_t i = 0; i < 16; i++)
+  {
+    shiftOut(data, clock, LSBFIRST, 0x00);
+  }
+  digitalWrite(strobe, HIGH);
+}
+
+void setup()
+{
+  Wire.begin();
+  pinMode(strobe, OUTPUT);
+  pinMode(clock, OUTPUT);
+  pinMode(data, OUTPUT);
+  pinMode(dispA, INPUT);
+  pinMode(dispB, INPUT);
+  pinMode(dispC, INPUT);
+  sendCommand(0x8f);  // activate TM1638
+  reset();
+  refreshDisp();
+}
+
+void loop() 
+{
+  readCA80disp();
+  if (change) 
+    refreshDisp();
+  delay (100);
+}
+
+void refreshDisp()
+{
+  for(uint8_t position = 0; position < 8; position++)
+  {
+    sendCommand(0x44);
+    digitalWrite(strobe, LOW);
+    shiftOut(data, clock, LSBFIRST, 0xC0 + (position << 1));
+    shiftOut(data, clock, LSBFIRST, bufDisp[position]);
+    digitalWrite(strobe, HIGH);
+  }
+}
+void readCA80disp ()
+  {
+    for (int i = 0; i<8; i++)
+    {
+      byte d = (4 * digitalRead(dispC) + 2 * digitalRead(dispB) + digitalRead(dispA));      
+      byte k = readCA80dispDigit ();      
+      byte e = (4 * digitalRead(dispC) + 2 * digitalRead(dispB) + digitalRead(dispA));
+      if (e == d)
+        {
+          k = k ^ 0xff;
+          if (bufDisp[7-d] != k)
+          {
+            bufDisp[7-d] = k;
+            change = true;
+          }
+        }
+        delay (20);     
+    }
+  }
+
+byte readCA80dispDigit ()
+{
+  byte k = 0x40;
+  Wire.requestFrom(PCF, 1);    // request 1 byte from slave device PCF
+  if (Wire.available()) 
+  { 
+    k = Wire.read();
+  }                    
+    return (k);
+}

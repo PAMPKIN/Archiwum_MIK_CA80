@@ -1,0 +1,104 @@
+#include <TimerOne.h>
+const byte magnetofon = 8;     //wyjscie sygnalu do CA80 ZA4 --> PA7
+const int periodMagBit = 6800; //czas wysy³ania jednego bitu w mikrosekundach
+byte nazwa = 0xaa;
+const byte zprL = 0xfd;
+const byte zprH = 0xe2;
+const byte nul = 0;
+byte sumN = 0;
+byte sumD = 0;
+byte dl = 0;
+byte adrWL = 0;
+byte adrWH = 0xc0;
+volatile bool newBit = 0;
+volatile bool halfBit = 0;
+volatile bool bitToSend = 0;
+volatile byte doubleNul = 0;
+
+void setup()
+{
+  // Initialize the digital pin as an output.
+  pinMode(magnetofon, OUTPUT);
+  digitalWrite(magnetofon, 0);
+  Timer1.initialize(periodMagBit / 2); // set a timer of length 100000 microseconds (or 0.1 sec - or 10Hz => the led will blink 5 times, 5 cycles of on-and-off, per second)
+  Timer1.attachInterrupt( timerIsr ); // attach the service routine here
+  sendEOF(nazwa);
+}
+
+void loop()
+{
+
+}
+
+void sendEOF(byte n)
+{
+  send32nul();  // 32 zera synchronizacji
+  sendByte(zprL); // znacznik pocz¹tku rekordu
+  sendByte(zprH);
+  sumN = 0;   //suma kontrolna liczona od nazwy
+  sendByte(n);    // nazwa
+  sendByte(nul);  // dlugosc danych zero dla EOF
+  sendByte(adrWL);  // adres wejscia do programu
+  sendByte(adrWH);
+  sendByte(0x100 - sumN); // "zanegowana" suma kontrolna
+}
+
+void send32nul()
+{
+  for (int x = 0; x < 32; x++)
+  {
+    sendByte(nul);
+  }
+}
+
+void sendByte(byte b)
+{
+  sumN = (sumN + b)%256;
+  waitForReady();
+  bitToSend = 1;   // jeden bit startu
+  newBit = true;
+  for (int x = 0; x < 8; x++)
+  {
+    waitForReady();
+    byte mask = 1;
+    bitToSend = (b & ( mask << x));
+    newBit = true;
+  }
+  waitForReady();
+  doubleNul = 4;  
+}
+
+void waitForReady()
+{
+  int something = 0;
+  while (newBit)
+  {
+    something++;  // rob cos, bo cie zoptymalizuja!!
+  }
+}
+
+/// --------------------------
+/// Custom ISR Timer Routine
+/// --------------------------
+void timerIsr()
+{
+  if (halfBit)
+  {
+    digitalWrite( magnetofon, digitalRead( magnetofon ) ^ 1 );
+    halfBit = false;
+  }
+  else
+  {
+    if (doubleNul)
+    {
+      digitalWrite( magnetofon, 0 );
+      doubleNul--;
+    }
+    else if (newBit)
+    {
+      digitalWrite( magnetofon, bitToSend );
+      newBit = false;
+      halfBit = true;
+    }
+  }
+}

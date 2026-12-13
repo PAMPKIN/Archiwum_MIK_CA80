@@ -1,0 +1,54 @@
+CNTLA0      .eq $0    ;Serial Channel 0, Control Register A
+CNTLA1      .eq $01   ;Serial Channel 1, Control Register A
+CNTLB0      .eq $02   ;Serial Channel 0, Control Register B
+CNTLB1      .eq $03   ;Serial Channel 1, Control Register B
+STAT0       .eq $04   ;Serial Channel 0, Status Register
+STAT1       .eq $05   ;Serial Channel 1, Status Register
+TDR0        .eq $06   ;Serial Channel 0, Transmit Data Register
+TDR1        .eq $07   ;Serial Channel 1, Transmit Data Register
+RDR0        .eq $08   ;Serial Channel 0, Receive Data Register
+RDR1        .eq $09   ;Serial Channel 1, Receive Data Register
+CNTR        .eq $0A   ;Clocked Serial Control Register
+TRDR        .eq $0B   ;Clocked Serial Data Register
+TMDR0L      .eq $0C   ;Timer Data Register Channel 0, least
+TMDR0H      .eq $0D   ;Timer Data Register Channel 0, most
+RLDR0L      .eq $0E   ;Timer Reload Register Channel 0, least
+RLDR0H      .eq $0F   ;Timer Reload Register Channel 0, most
+TCR         .eq $10   ;Timer Control Register
+                      ;$11–$13 — Reserved Z8S180/L180
+TMDR1L      .eq $14   ;Timer Data Register Channel 1, least
+TMDR1H      .eq $15   ;Timer Data Register Channel 1, most
+RLDR1L      .eq $16   ;Timer Reload Register Channel 1, least
+RLDR1H      .eq $17   ;Timer Reload Register Channel 1, most
+FRC         .eq $18   ;Free-running counter
+                      ;$19–$1F — Reserved
+SAR0L       .eq $20   ;DMA source address Channel 0, least
+SAR0H       .eq $21   ;DMA source address Channel 0, most
+SAR0B       .eq $22   ;DMA source address Channel 0, extra bits
+DAR0L       .eq $23   ;DMA destination address Channel 0, least
+DAR0H       .eq $24   ;DMA destination address Channel 0, most
+DAR0B       .eq $25   ;DMA destination address Channel 0, extra bits
+BCR0L       .eq $26   ;DMA Byte Count Register Channel 0, least
+BCR0H       .eq $27   ;DMA Byte Count Register Channel 0, most
+MAR1L       .eq $28   ;DMA Memory Address Register Channel 1, least
+MAR1H       .eq $29   ;DMA Memory Address Register Channel 1, most
+MAR1B       .eq $2A   ;DMA Memory Address Register Channel 1, extra bits
+IAR1L       .eq $2B   ;DMA I/O Address Register Channel 1, least
+IAR1H       .eq $2C   ;DMA I/O Address Register Channel 1, most
+                      ;$2D — Reserved
+BCR1L       .eq $2E   ;DMA Byte Count Register Channel 1, least
+BCR1H       .eq $2F   ;DMA Byte Count Register Channel 1, most
+DSTAT       .eq $30   ;DMA Status Register
+DMODE       .eq $31   ;DMA Mode Register
+DCNTL       .eq $32   ;DMA/WAIT Control Register
+IL          .eq $33   ;Interrupt Vector Low Register
+ITC         .eq $34   ;Interrupt/Trap Control Register
+                      ;$35 — Reserved
+RCR         .eq $36   ;Refresh Control Register
+                      ;$37 — Reserved
+CBR         .eq $38   ;MMU Common Base Register
+BBR         .eq $39   ;MMU Bank Base Register
+CBAR        .eq $3A   ;MMU Common/ Bank Area Register
+                      ;$3B–$3D — Reserved
+OMCR        .eq $3E   ;Operation Mode Control Register
+ICR         .eq $3F   ;I/O Control Register

@@ -1,0 +1,99 @@
+FFC6-                  4       ci      .eq $ffc6    ;deklaracje adresów pocedur ca80
+01E0-                  5       co      .eq  $01e0
+0011-                  6       clr1    .eq  $11
+01AB-                  7       com     .eq  $1ab
+0018-                  8       lbyte   .eq  $18
+022D-                  9       czas    .eq  $022d
+FFC3-                 10       csts    .eq  $0ffc3
+01D4-                 11       print   .eq  $1d4
+FFEC-                 12       stoper  .eq  $ffec    ;adres setnych sekundy
+0000-                 13               .sm     code
+C000-                 14               .or     $c000
+C000-31 60 FF         15 ( 10) pocz:   ld sp, 0ff60h
+C003-21 7A C0         16 ( 10)         ld hl,tab0
+C006-CD D4 01         17 ( 17)         call print
+C009-80               18               .db $80
+C00A-CD C6 FF         19 ( 17)         call ci
+C00D-CD 11 00         20 ( 17)         call clr1
+C010-16 00            21 (  7)         ld d,0        ;licznik cyfr
+C012-21 EC FF         22 ( 10)         ld hl, stoper ;setne sekund
+C015-5E               23 (  7)         ld e,(hl)     ;pierwsza cyfra
+C016-72               24 (  7)         ld (hl),d     ;zerowanie stopera
+C017-23               25 (  6)         inc hl
+C018-72               26 (  7)         ld (hl),d
+C019-23               27 (  6)         inc hl
+C01A-72               28 (  7)         ld (hl),d
+C01B-2B               29 (  6)         dec hl
+C01C-2B               30 (  6)         dec hl
+C01D-AF               31 (  4) wznow:  xor a
+C01E-82               32 (  4)         add d         ;sprawdzenie czy koniec
+C01F-27               33 (  4)         daa
+C020-CB 67            34 (  8)         bit 4,a
+C022-20 1C            35 ( 7+)         jr nz,koniec  ;koniec gdy 10
+C024-3C               36 (  4)         inc a
+C025-27               37 (  4)         daa
+C026-CD 18 00         38 ( 17)         call lbyte    ;wywietl licznik gry
+C029-26               39               .db $26
+C02A-7B               40 (  4)         ld a,e
+C02B-1F               41 (  4)         rra      ; bierzemy starszego
+C02C-1F               42 (  4)         rra      ; nibbla czyli
+C02D-1F               43 (  4)         rra      ; dziesiate czesci
+C02E-1F               44 (  4)         rra      ; sekundy
+C02F-E6 0F            45 (  7)         and a,$0f
+C031-4F               46 (  4)         ld c,a
+C032-CD E0 01         47 ( 17)         call co       ;wywietl cyfrê
+C035-13               48               .db $13
+C036-CD C6 FF         49 ( 17) zle:    call ci       ;pobierz cyfrê z klawiatury
+C039-91               50 (  4)         sub c         ;sprawd czy w³aciwa
+C03A-20 FA            51 ( 7+)         jr nz,zle     ;je¿eli nie wróc
+C03C-5E               52 (  7)         ld e,(hl)     ;pobierz kolejn¹ cyfrê
+C03D-14               53 (  4)         inc d         ;zwiêksz licznik gry
+C03E-18 DD            54 ( 12)         jr wznow
+C040-CD 2D 02         55 ( 17) koniec: call czas     ;wywietl czas - wynik gry
+C043-AF               56 (  4)         xor a
+C044-23               57 (  6)         inc hl
+C045-23               58 (  6)         inc hl
+C046-BE               59 (  7)         cp a,(hl)     ;sprawd czy minuty wiêksze od zera
+C047-20 0E            60 ( 7+)         jr nz,ndost   ;je¿eli tak - nie zda³e
+C049-2B               61 (  6)         dec hl
+C04A-7E               62 (  7)         ld a,(hl)     ;sprawd sekundy
+C04B-FE 07            63 (  7)         cp a,$07      ;
+C04D-38 1C            64 ( 7+)         jr c,bdb      ;mniej ni¿ siedem
+C04F-28 15            65 ( 7+)         jr z,dobr     ;mniej ni¿ osiem
+C051-FE 09            66 (  7)         cp a,$09
+C053-38 0C            67 ( 7+)         jr c,dost     ;mniej mi¿ dziewiêæ
+C055-28 05            68 ( 7+)         jr z,dosta    ;mniej ni¿ dziesiêæ
+C057-21 83 C0         69 ( 10) ndost:  ld hl,tab1
+C05A-18 12            70 ( 12)         jr komun      ;wywietl ocenê
+C05C-21 8C C0         71 ( 10) dosta:  ld hl,tab2
+C05F-18 0D            72 ( 12)         jr komun
+C061-21 95 C0         73 ( 10) dost:   ld hl,tab3
+C064-18 08            74 ( 12)         jr komun
+C066-21 9E C0         75 ( 10) dobr:   ld hl,tab4
+C069-18 03            76 ( 12)         jr komun
+C06B-21 A7 C0         77 ( 10) bdb:    ld hl,tab5
+C06E-CD C6 FF         78 ( 17) komun:  call ci
+C071-CD D4 01         79 ( 17)         call print
+C074-80               80               .db $80
+C075-CD C6 FF         81 ( 17)         call ci
+C078-18 86            82 ( 12)         jr pocz
+C07A-50 79 71 38 
+     79 78 6D 00 
+     FF               83       tab0:   .db $50,$79,$71,$38,$79,$78,$6d,$00,$ff ;powitanie
+C083-54 00 5E 3F 
+     6D 31 77 31 
+     FF               84       tab1:   .db $54,$00,$5e,$3f,$6d,$31,$77,$31,$ff ;oceny
+C08C-5E 3F 6D 31 
+     77 31 00 48 
+     FF               85       tab2:   .db $5e,$3f,$6d,$31,$77,$31,$00,$48,$ff
+C095-5E 3F 6D 31 
+     77 31 00 00 
+     FF               86       tab3:   .db $5e,$3f,$6d,$31,$77,$31,$00,$00,$ff
+C09E-5E 3F 7C 50 
+     72 00 00 00 
+     FF               87       tab4:   .db $5e,$3f,$7c,$50,$72,$00,$00,$00,$ff
+C0A7-7C 00 5E 3F 
+     7C 50 72 00 
+     FF               88       tab5:   .db $7c,$00,$5e,$3f,$7c,$50,$72,$00,$ff
+C0B0-                 89                       ;
+C0B0-                 90

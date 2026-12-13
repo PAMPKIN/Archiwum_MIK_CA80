@@ -1,0 +1,156 @@
+// Program do testowania prêdkoœci transmisji zdalnej klawiatury CA80.
+// (C) Orologgio
+#include <Wire.h>
+#include <SPI.h>
+const byte PCF = 0x38;     //Adres PCF8574A, dla PCF8574 wpisaæ 0x20
+byte w = 80;        //OpóŸnienie symuluj¹ce wciœniêcie i puszczenie klawisza
+const byte disKbd = 0x80;
+const byte enKbd = 0x7f;
+const byte keyM = (0x58 + disKbd);
+const byte keyDot = (0x51 + disKbd);
+const byte keyCR = (0x30 + disKbd);
+const byte keyG = (0x54 + disKbd);
+
+const byte keyCode[] =          //Kody klawiszy 0 - F
+{ //A - F mog¹ siê przydaæ w innych zastosowaniach ;-)
+  (0x32 + disKbd), // 0
+  (0x31 + disKbd), // 1
+  (0x60 + disKbd), // 2
+  (0x50 + disKbd), // 3
+  (0x62 + disKbd), // 4
+  (0x63 + disKbd), // 5
+  (0x53 + disKbd), // 6
+  (0x52 + disKbd), // 7
+  (0x69 + disKbd), // 8
+  (0x65 + disKbd), // 9
+  (0x55 + disKbd), // A
+  (0x59 + disKbd), // B
+  (0x66 + disKbd), // C
+  (0x67 + disKbd), // D
+  (0x57 + disKbd), // E
+  (0x56 + disKbd)  // F
+};
+
+const byte testCA80[] =          //Kod programu dla CA80
+{
+  (0x31), (0x7f), (0xff), (0x21), (0x16), (0xc0), (0xcd), (0xd4),
+  (0x01), (0x53), (0x3a), (0x1b), (0xc0), (0xcd), (0x18), (0x00),
+  (0x20), (0xcd), (0xc6), (0xff), (0x18), (0xed), (0x31), (0x79),
+  (0x6d), (0x31), (0xff)
+};
+
+void setup ()
+{
+  Serial.begin(115200); // most ESP-01's use 115200 but this could vary
+  Wire.pins(D2, D1);  // Start the i2c with GPIO 0 and 2 on ESP-01
+  Wire.begin(D2, D1); // 0=sda, 2=scl
+  enableKbd();
+  delay (2000);
+  
+  w = 60;        // przes³anie poleceñ i kodu z ma³¹ prêdkoœci¹
+  transmisja();
+  
+  for ( w = 45 ; w > 35 ; w--) //przes³anie danych w okolicach prêdkoœci granicznej
+  {
+    transmisja();
+  }
+  w = 42;       // optymalna prêdkoœæ transmisji
+  parametr();   // wyœwietlenie w CA80 zawartoœci pamiêci, w której by³a zapisywana prêdkoœæ
+  enableKbd();  // odblokowanie klawiatury fizycznej
+}                                
+
+void loop()
+{}
+
+void transmisja()
+{
+  sendSystemD(); //zlecenie *D monitora CA80
+    sendCode();
+    sendByte(w);
+    sendKey (keyCR);
+    sendSystemG(); //zlecenie *G monitora CA80
+    Serial.print("OpóŸnienie klawiatury: ");
+    Serial.println(w);
+    delay (2000);
+}
+
+void parametr()
+{
+  sendKey (keyM);
+  sendKey (keyM);
+  sendKey (keyCode[0xd]);
+  sendKey (keyCode[0xc]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCode[0x1]);
+  sendKey (keyCode[0xb]);
+  sendKey (keyCR);
+}
+
+void sendSystemD()
+{
+  sendKey (keyM);
+  sendKey (keyM);
+  sendKey (keyCode[0xd]);
+  sendKey (keyCode[0xc]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCR);
+}
+
+void sendSystemG()
+{
+  sendKey (keyM);
+  sendKey (keyM);
+  sendKey (keyG);
+  sendKey (keyCode[0xc]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCode[0x0]);
+  sendKey (keyCR);
+}
+
+void sendByteAsDec (byte d)       //Wysy³amy cyfry w systemie dziesiêtnym
+{
+  byte t = (d / 10);
+  if (t > 0)                      //Pomijamy zera na miejscu dziesi¹tek
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d - 10 * t)]);
+}
+
+void sendByte (byte d)       //Wysy³amy cyfry w systemie szesnastkowym
+{
+  byte t = (d >> 4);
+  if (t > 0)                      //Pomijamy zera na starszej pozycji
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d - (16 * t))]);
+}
+
+void sendKey (byte k)
+{
+  Serial.println(k, HEX);
+  Wire.beginTransmission(PCF);
+  Wire.write(k);                    //Wysy³amy kod klawisza
+  Wire.endTransmission();
+  delay (w);
+  Wire.beginTransmission(PCF);
+  Wire.write(0xff);                 //Ustawiamy wszystkie wyjœcia "HIGH"
+  Wire.endTransmission();
+  delay (w);
+}
+
+void sendCode()
+{
+  for (int i = 0; i < 0x1b; i++)
+  {
+    sendByte (testCA80[i]);
+    sendKey (keyCR);
+  }
+}
+
+void enableKbd()
+{
+  Wire.beginTransmission(PCF);
+  Wire.write(enKbd);                 //Otwieramy bufor klawiatury
+  Wire.endTransmission();
+}

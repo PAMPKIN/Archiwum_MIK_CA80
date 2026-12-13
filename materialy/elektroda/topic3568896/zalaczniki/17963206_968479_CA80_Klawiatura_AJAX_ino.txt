@@ -1,0 +1,305 @@
+// Program do automatycznego ustawiania czasu w systemie CA80.
+// Wirtualna klawiatura WiFi.
+// JavaScript na bazie kodu Pani Taszy. :-)
+
+// (C) Orolo(g)IO
+// Wykorzysta³em przyk³ady z internetu:
+//
+// simplestesp8266clock.ino oraz "Control Input Output of ESP8266 with AJAX"
+
+// Libraries needed:
+//  Time.h & TimeLib.h:  https://github.com/PaulStoffregen/Time
+//  Timezone.h: https://github.com/JChristensen/Timezone
+//  NTPClient.h: https://github.com/arduino-libraries/NTPClient
+//  ESP8266WiFi.h & WifiUDP.h: https://github.com/ekstrand/ESP8266wifi
+
+#include <ESP8266WiFi.h>
+#include <WifiUDP.h>
+#include <Wire.h>
+#include <NTPClient.h>
+#include <Time.h>
+#include <TimeLib.h>
+#include <Timezone.h>
+
+// Define NTP properties
+#define NTP_OFFSET   60 * 60      // In seconds
+#define NTP_INTERVAL 60 * 1000    // In miliseconds
+#define NTP_ADDRESS  "pl.pool.ntp.org"  // change this to whatever pool is closest (see ntp.org)
+
+// Set up the NTP UDP client
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, NTP_ADDRESS, NTP_OFFSET, NTP_INTERVAL);
+// Set web server port number to 80
+WiFiServer server(80);
+
+// Variable to store the HTTP request
+
+String header = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
+
+String s = R"=====(
+<!DOCTYPE html>
+<html>
+ <head>
+ <meta charset='utf-8'>
+ <style>html { font-family: Helvetica; display: inline-block; margin: 0px auto; text-align: center;}
+            .button { background-color: steelblue; border: none; font-weight: bold; color: black; padding: 10px 30px;
+            text-decoration: none; font-size: 16px; margin: 2px; cursor: pointer;}
+            .button3 {background-color: darkred; color: white;}
+            .button2 {background-color: darkgrey;}</style></head>
+<h2>Klawiatura CA80</h2>
+
+<div id="klawiatura"></div>
+
+<script>
+function sendkeyStroke(btnId) {
+    var buttonId = sendkeyStroke.caller.arguments[ 0 ].target.id;
+    var key = document.getElementById( buttonId ).value ;
+    server = "key/" + key + "/";
+    request = new XMLHttpRequest();
+    request.open("GET", server, true);
+    request.send(null) ;
+}  
+
+var keyVal = new Array ("C","D","E","F","M","8","9","A","B","G","4","5","6","7","*","0","1","2","3","=");    
+for ( var i = 0; i < 0x14; i++) {
+    var btn = document.createElement( "input" );
+    btn.type = "button";
+    btn.name = "button" + i;
+    btn.value = keyVal[i];
+    btn.id = "btn_" + i;
+    if (((i+1) % 5) == 0) {
+        if (i == 4) {
+            btn.className = "button button3";
+        }  else {
+            btn.className = "button button2";
+        }
+    } else {
+        btn.className = "button";
+    }
+    btn.setAttribute( "onClick", "sendkeyStroke()" );
+    document.getElementById( "klawiatura" ).appendChild( btn ); 
+
+    if ( ((i+1) % 5) == 0 ) {
+        document.getElementById( "klawiatura" ).appendChild(  
+            document.createElement( "br" )
+        );    
+    }    
+}
+</script>
+</html>
+
+)=====";
+
+
+
+const byte PCF = 0x38;     //Adres PCF8574A, dla PCF8574 wpisaæ 0x20
+const char* ssid = "ssid";// insert your own ssid
+const char* password = "pass"; // and password
+const int w = 60;        //OpóŸnienie symuluj¹ce wciœniêcie i puszczenie klawisza
+const byte disKbd = 0x80;
+const byte enKbd = 0x7f;
+const byte keyM = (0x58 + disKbd);
+const byte keyDot = (0x51 + disKbd);
+const byte keyCR = (0x30 + disKbd);
+const byte keyG = (0x54 + disKbd);
+
+const byte keyCode[] =          //Kody klawiszy 0 - F
+{ //A - F mog¹ siê przydaæ w innych zastosowaniach ;-)
+  (0x32 + disKbd), // 0
+  (0x31 + disKbd), // 1
+  (0x60 + disKbd), // 2
+  (0x50 + disKbd), // 3
+  (0x62 + disKbd), // 4
+  (0x63 + disKbd), // 5
+  (0x53 + disKbd), // 6
+  (0x52 + disKbd), // 7
+  (0x69 + disKbd), // 8
+  (0x65 + disKbd), // 9
+  (0x55 + disKbd), // A
+  (0x59 + disKbd), // B
+  (0x66 + disKbd), // C
+  (0x67 + disKbd), // D
+  (0x57 + disKbd), // E
+  (0x56 + disKbd)  // F
+};
+
+void setup ()
+{
+  Serial.begin(115200); // most ESP-01's use 115200 but this could vary
+  timeClient.begin();   // Start the NTP UDP client
+
+  Wire.pins(D2, D1);  // Start the i2c with GPIO 0 and 2 on ESP-01
+  Wire.begin(D2, D1); // 0=sda, 2=scl
+  enableKbd();
+
+  // Connect to wifi
+  Serial.println("");
+  Serial.print("Connecting to ");
+  Serial.print(ssid);
+  WiFi.mode(WIFI_STA);
+  //wifiMulti.addAP("T2Plus", "942d3150ca0b");
+  //wifiMulti.addAP("TP-LINK_EEC262", "03f8493588");
+  WiFi.begin(ssid, password);
+     while (WiFi.status() != WL_CONNECTED) 
+    {
+        Serial.print(".");
+        delay(500);
+    }
+/*  while ( wifiMulti.run() != WL_CONNECTED )
+  {
+    delay(500);
+    Serial.print(".");
+  }*/
+  Serial.println("");
+  Serial.print("Connected to WiFi at ");
+  Serial.println(WiFi.localIP());
+  Serial.println("");
+
+  // update the NTP client and get the UNIX UTC timestamp
+  timeClient.update();
+  unsigned long epochTime =  timeClient.getEpochTime();
+
+  // convert received time stamp to time_t object
+  time_t local, utc;
+  utc = epochTime;
+
+  // Then convert the UTC UNIX timestamp to local time
+  TimeChangeRule usEDT = {"EDT", Last, Sun, Mar, 2, +60};  //UTC - 5 hours - change this as needed
+  TimeChangeRule usEST = {"EST", Last, Sun, Nov, 4, -0};   //UTC - 6 hours - change this as needed
+  Timezone usEastern(usEDT, usEST);
+  local = usEastern.toLocal(utc);
+  /* Wysy³am czas */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[1]);           //Zlecenie *1
+  sendByteAsDec (hour(local));    //Godzina
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (minute(local));  //minuty
+  sendKey (keyDot);               //kropka
+  byte ss = (second(local));
+  //if (ss < 58) ss++;              //korekta czasu transmisji
+  if (ss < 58) ss++;
+  sendByteAsDec (ss) ;  //sekundy
+  sendKey (keyCR);                //"="
+  /* Wysy³am datê */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[2]);           //Zlecenie *2
+  sendByteAsDec ((year(local)) - 2000); //Dwie cyfry roku
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (month(local));   //miesi¹c
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (day(local));     //dzieñ miesi¹ca
+  sendKey (keyDot);               //kropka
+  byte wd = (weekday(local));
+  byte wdm = (1 + ((wd > 1) * (8 - wd)));
+  sendByteAsDec (wdm);            //dzieñ tygodnia
+  sendKey (keyCR);                //klawisz"="
+
+  /* Wyœwietlam zegar */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[0]);           //Zlecenie *0
+  enableKbd();
+  server.begin();
+
+}
+
+void loop()
+{
+   // Check if a client has connected
+  WiFiClient client = server.available();
+  if (!client) 
+  {
+    return;
+  }
+  
+  // Wait until the client sends some data
+  Serial.println("new client");
+  while(!client.available())
+  {
+    delay(1);
+  }
+  
+  // Read the first line of the request
+  String command1 = client.readStringUntil('/');
+  String command = client.readStringUntil('/');
+  String key = client.readStringUntil('/');
+  //Serial.println(command1);
+  //Serial.println(command);
+  //Serial.println(key);
+
+  if (command == "key") 
+  {  
+    Serial.print("key = ");
+    Serial.println(key);
+    sendKeyCode((key.charAt(0)));   
+  }
+  else 
+  {  // Prepare the response
+  
+  client.flush(); 
+  client.print(header);
+  client.print(s);
+  delay(1);
+  Serial.println("Client disconnected");
+
+  // The client will actually be disconnected 
+  // when the function returns and 'client' object is destroyed
+  }
+}                                
+
+void sendKeyCode(byte key)
+{
+  if ( key == 'M' ) 
+  {
+    sendKey (keyM);
+    return;
+  }
+  if ( key == 'G' ) 
+  {
+    sendKey (keyG);
+    return;
+  }
+  if ( key == '=' ) 
+  {
+    sendKey (keyCR);
+    return;
+  }
+  if ( key == '*' ) 
+  {
+    sendKey (keyDot);
+    return;
+  }
+  int b = (key - 0x30);
+  if (b > 0x09)
+     b = b - 0x07;
+  Serial.print ("b = ");
+  Serial.println (b);
+  sendKey(keyCode[b]);
+}
+
+void sendByteAsDec (byte d)       //Wysy³amy cyfry w systemie dziesiêtnym
+{
+  byte t = (d / 10);
+  if (t > 0)                      //Pomijamy zera na miejscu dziesi¹tek
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d % 10)]);
+}
+
+void sendKey (byte k)
+{
+  Serial.println(k, HEX);
+  Wire.beginTransmission(PCF);
+  Wire.write(k);                    //Wysy³amy kod klawisza
+  Wire.endTransmission();
+  delay (w);
+  Wire.beginTransmission(PCF);
+  Wire.write(0xff);                 //Ustawiamy wszystkie wyjœcia "HIGH"
+  Wire.endTransmission();
+  delay (w);
+}
+
+void enableKbd()
+{
+  Wire.beginTransmission(PCF);
+  Wire.write(enKbd);                 //Otwieramy bufor klawiatury
+  Wire.endTransmission();
+}

@@ -1,0 +1,274 @@
+// Wpisywanie zawartości pliku CA80.HEX z karty SD do RAM CA80.
+// (C) Orolo(g)IO
+// Wykorzystałem:
+// ReadWrite przykład zapisu/odczytu pliku z karty SD
+
+
+#include <Wire.h>
+#include <SPI.h>
+#include <SD.h>
+
+File myFile;
+
+const byte PCF = 0x38;     //Adres PCF8574A, dla PCF8574 wpisać 0x20
+const int w = 60;        //Opóźnienie symulujące wciśnięcie i puszczenie klawisza (CLK=2MHz)
+const byte disKbd = 0x80;     //Najstarszy bit kodu klawisza blokuje fizyczną klawiaturę
+const byte enKbd = 0x7f;      //Odblokowanie klawiatury
+const byte keyM = (0x58 + disKbd);
+const byte keyDot = (0x51 + disKbd);
+const byte keyCR = (0x30 + disKbd);
+const byte keyG = (0x54 + disKbd);
+
+const byte keyCode[] =          //Kody klawiszy 0 - F
+{ 
+  (0x32 + disKbd), // 0
+  (0x31 + disKbd), // 1
+  (0x60 + disKbd), // 2
+  (0x50 + disKbd), // 3
+  (0x62 + disKbd), // 4
+  (0x63 + disKbd), // 5
+  (0x53 + disKbd), // 6
+  (0x52 + disKbd), // 7
+  (0x69 + disKbd), // 8
+  (0x65 + disKbd), // 9
+  (0x55 + disKbd), // A
+  (0x59 + disKbd), // B
+  (0x66 + disKbd), // C
+  (0x67 + disKbd), // D
+  (0x57 + disKbd), // E
+  (0x56 + disKbd)  // F
+};
+
+void setup ()
+{
+  Serial.begin(115200); // most ESP-01's use 115200 but this could vary
+  Wire.pins(D2, D1);  // Start the i2c with GPIO 0 and 2 on ESP-01
+  Wire.begin(D2, D1); // Dla Arduino nie trzeba podawać pinów, SCL-A5 SDA- A4
+  enableKbd();
+  Serial.print("Initializing SD card...");
+  delay(2000);
+
+  if (!SD.begin(D8))  // CS dla D1 mini  "Micro SD Shield" !!! Ardu: CS = D4
+  {
+    Serial.println("initialization failed!");
+    return;
+  }
+  Serial.println("initialization done.");
+
+
+  // open the file for reading:
+  myFile = SD.open("CA80.HEX");   // Format nazwy 8.3 
+  if (myFile)
+  {
+    Serial.println("CA80.HEX:");
+
+    // read from the file until there's nothing else in it:
+    while (myFile.available())
+    {
+      Serial.write(myFile.read());
+    }
+    // close the file:
+    myFile.close();
+  }
+  else
+  {
+    // if the file didn't open, print an error:
+    Serial.println("error opening CA80.HEX");
+  }
+  // re-open the file for reading:
+  myFile = SD.open("CA80.HEX");
+  if (myFile)
+  {
+    Serial.println("CA80.HEX:");
+
+    // read from the file until there's nothing else in it:
+    while (myFile.available())
+    {
+      byte c = (myFile.read());
+      if (c  == 0x3a)
+      {
+        sendRecord();
+      }
+      else
+      {
+        Serial.println("error: wrong format CA80.HEX");
+      }
+    }
+    // close the file:
+    myFile.close();
+  }
+  else
+  {
+    // if the file didn't open, print an error:
+    Serial.println("error opening CA80.HEX");
+  }
+
+}
+
+void loop()
+{
+  // Wszystko zrobione :-)
+}
+
+void sendKeyCode(byte key)
+{
+  if ( key == 'M' )
+  {
+    sendKey (keyM);
+    enableKbd();
+    return;
+  }
+  if ( key == 'G' )
+  {
+    sendKey (keyG);
+    enableKbd();
+    return;
+  }
+  if ( key == '=' )
+  {
+    sendKey (keyCR);
+    enableKbd();
+    return;
+  }
+  if ( key == '*' )
+  {
+    sendKey (keyDot);
+    enableKbd();
+    return;
+  }
+  int b = (key - 0x30);
+  if (b > 0x09)
+    b = b - 0x07;
+  Serial.print ("b = ");
+  Serial.println (b);
+  sendKey(keyCode[b]);
+}
+
+// ta funkcja nie jest potrzebna - została z wcześniejszej wersji - ustawianie czasu
+void sendByteAsDec (byte d)       //Wysyłamy cyfry w systemie dziesiętnym
+{
+  byte t = (d / 10);
+  if (t > 0)                      //Pomijamy zera na miejscu dziesiątek
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d % 10)]);
+}
+
+void sendKey (byte k)
+{
+  Serial.println(k, HEX);
+  Wire.beginTransmission(PCF);
+  Wire.write(k);                    //Wysyłamy kod klawisza
+  Wire.endTransmission();
+  delay (w);
+  Wire.beginTransmission(PCF);
+  Wire.write(0xff);                 //Ustawiamy wszystkie wyjścia "HIGH"
+  Wire.endTransmission();
+  delay (w);
+}
+
+void enableKbd()
+{
+  Wire.beginTransmission(PCF);
+  Wire.write(enKbd);                 //Otwieramy bufor klawiatury
+  Wire.endTransmission();
+}
+
+void sendRecord()
+{
+  if (myFile.available())
+  {
+    byte i = getByteFromFile();
+    int adr = getAdrFromFile();
+    byte typ = getByteFromFile();
+    if (typ == 0)
+    {
+      sendDataToCA80(i, adr);
+    }
+    else
+    {
+      Serial.println("Koniec pliku CA80.HEX");
+      enableKbd();
+      /* Wyświetlam zegar */
+      Serial.println("Niestety ta wersja programu nie ustawia czasu... :-(");
+      sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+      sendKey (keyCode[8]);
+      sendKey (keyCode[8]);
+      sendKey (keyCode[0]);           //Zlecenie *0
+      enableKbd();
+    }
+    byte suma = getByteFromFile(); // zakladam, ze plik jest poprawny i nie sprawdzam sumy
+    // ale trzeba ja przeczytac!!!
+    Serial.write(myFile.read());   // tak jak znaki CR
+    Serial.write(myFile.read());   // i LF na koncu rekordu :-)
+  }
+}
+
+byte getByteFromFile()
+{
+  byte h, l;
+  if (myFile.available())
+  {
+    h = myFile.read();
+    h = h - 0x30;
+    if (h > 0x09)
+    {
+      h = h - 0x07;
+    }
+  }
+  if (myFile.available())
+  {
+    l = myFile.read();
+    l = l - 0x30;
+    if (l > 0x09)
+    {
+      l = l - 0x07;
+    }
+  }
+  return ((16 * h) + l);
+}
+
+int getAdrFromFile()
+{
+  byte h = getByteFromFile();
+  byte l = getByteFromFile();
+  return ((256 * h) + l);
+}
+
+void sendDataToCA80(byte i, int adr)
+{
+  //Serial.print("MD");
+  sendKey (keyM);
+  sendKey (keyCode[0x0d]);           //Zlecenie *d
+  //Serial.print(adr, HEX);
+  sendByte (adr / 256);
+  sendByteFull (adr % 256);
+  //Serial.print(" ");
+  sendKey (keyCR);
+  for (int x = 0; x < i; x++)
+  {
+    byte b = getByteFromFile();
+    //Serial.print(b, HEX);
+    sendByte (b);
+    //Serial.print("=");
+    sendKey (keyCR);
+    adr++;
+  }
+}
+
+// funkcje wklepujace bajt w klawiature CA80
+
+
+void sendByte (byte d)       //Wysyłamy cyfry w systemie szesnastkowym
+{
+  byte t = (d / 16);
+  if (t > 0)                      //Pomijamy starsze zera
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d % 16)]);
+}
+
+void sendByteFull (byte d)       //Wysyłamy cyfry w systemie szesnastkowym
+{
+  sendKey (keyCode[(d / 16)] );    //obie cyfry (wazne dla adresu np. w zleceniu *D
+  sendKey (keyCode[(d % 16)] );
+}
+

@@ -1,0 +1,186 @@
+// Program do automatycznego ustawiania czasu w systemie CA80.
+// Wpisywanie programu z pliku hex na karcie SD
+// (C) Orologgio
+// Wykorzysta³em przyk³ady z internetu:
+//
+// simplestesp8266clock.ino oraz  Micro SD Shield - Basic file example
+//
+// Libraries needed:
+//  Time.h & TimeLib.h:  https://github.com/PaulStoffregen/Time
+//  Timezone.h: https://github.com/JChristensen/Timezone
+//  NTPClient.h: https://github.com/arduino-libraries/NTPClient
+//  ESP8266WiFi.h & WifiUDP.h: https://github.com/ekstrand/ESP8266wifi
+
+#include <ESP8266WiFi.h>
+#include <WifiUDP.h>
+#include <Wire.h>
+#include <NTPClient.h>
+#include <Time.h>
+#include <TimeLib.h>
+#include <Timezone.h>
+#include <SPI.h>
+#include <SD.h>
+
+// Define NTP properties
+#define NTP_OFFSET   60 * 60      // In seconds
+#define NTP_INTERVAL 60 * 1000    // In miliseconds
+#define NTP_ADDRESS  "pl.pool.ntp.org"  // change this to whatever pool is closest (see ntp.org)
+
+// Set up the NTP UDP client
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, NTP_ADDRESS, NTP_OFFSET, NTP_INTERVAL);
+
+const int chipSelect = D8;
+File myFile;
+const byte PCF = 0x38;     //Adres PCF8574A, dla PCF8574 wpisaæ 0x20
+const char* ssid = "ssid";// insert your own ssid
+const char* password = "pass"; // and password
+const int w = 100;        //OpóŸnienie symuluj¹ce wciœniêcie i puszczenie klawisza
+const byte disKbd = 0x80;
+const byte enKbd = 0x7f;
+const byte keyM = (0x58 + disKbd);
+const byte keyDot = (0x51 + disKbd);
+const byte keyCR = (0x30 + disKbd);
+const byte keyG = (0x34 + disKbd);
+
+const byte keyCode[] =          //Kody klawiszy 0 - F 
+{                         //A - F mog¹ siê przydaæ w innych zastosowaniach ;-)
+  (0x32 + disKbd), // 0
+  (0x31 + disKbd), // 1
+  (0x60 + disKbd), // 2
+  (0x50 + disKbd), // 3
+  (0x62 + disKbd), // 4
+  (0x63 + disKbd), // 5
+  (0x53 + disKbd), // 6
+  (0x52 + disKbd), // 7
+  (0x69 + disKbd), // 8
+  (0x65 + disKbd), // 9
+  (0x55 + disKbd), // A
+  (0x59 + disKbd), // B
+  (0x66 + disKbd), // C
+  (0x67 + disKbd), // D
+  (0x57 + disKbd), // E
+  (0x56 + disKbd)  // F
+};
+
+void setup ()
+{
+  Serial.begin(115200); // most ESP-01's use 115200 but this could vary
+  timeClient.begin();   // Start the NTP UDP client
+
+  Wire.pins(D2, D1);  // Start the i2c with GPIO 0 and 2 on ESP-01
+  Wire.begin(D2, D1); // 0=sda, 2=scl
+  enableKbd();
+  
+  // Connect to wifi
+  Serial.println("");
+  Serial.print("Connecting to ");
+  Serial.print(ssid);
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED)
+  {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.print("Connected to WiFi at ");
+  Serial.println(WiFi.localIP());
+  Serial.println("");
+  
+  // update the NTP client and get the UNIX UTC timestamp
+  timeClient.update();
+  unsigned long epochTime =  timeClient.getEpochTime();
+
+  // convert received time stamp to time_t object
+  time_t local, utc;
+  utc = epochTime;
+
+  // Then convert the UTC UNIX timestamp to local time
+  TimeChangeRule usEDT = {"EDT", Last, Sun, Mar, 2, +60};  //UTC - 5 hours - change this as needed
+  TimeChangeRule usEST = {"EST", Last, Sun, Nov, 4, -0};   //UTC - 6 hours - change this as needed
+  Timezone usEastern(usEDT, usEST);
+  local = usEastern.toLocal(utc);
+  /* Wysy³am czas */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[1]);           //Zlecenie *1
+  sendByteAsDec (hour(local));    //Godzina
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (minute(local));  //minuty
+  sendKey (keyDot);               //kropka
+  byte ss = (second(local));
+  if (ss < 58) ss++;              //korekta czasu transmisji
+  if (ss < 58) ss++;
+  sendByteAsDec (ss) ;  //sekundy
+  sendKey (keyCR);                //"="
+  /* Wysy³am datê */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[2]);           //Zlecenie *2
+  sendByteAsDec ((year(local)) - 2000); //Dwie cyfry roku
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (month(local));   //miesi¹c
+  sendKey (keyDot);               //kropka
+  sendByteAsDec (day(local));     //dzieñ miesi¹ca
+  sendKey (keyDot);               //kropka
+  byte wd = (weekday(local));
+  byte wdm = (1 + ((wd > 1) * (8 - wd)));
+  sendByteAsDec (wdm);            //dzieñ tygodnia
+  sendKey (keyCR);                //klawisz"="
+  
+  /* Wyœwietlam zegar */
+  sendKey (keyM);                 //Na wszelki wypadek klawisz"M"
+  sendKey (keyCode[0]);           //Zlecenie *0
+  enableKbd();
+  Serial.print("Initializing SD card...");
+
+  if (!SD.begin(D8)) 
+  {
+    Serial.println("initialization failed!");
+    ESP.deepSleep(20e6);
+  }
+  Serial.println("initialization done.");
+
+  if (SD.exists("CA80.txt")) 
+  {
+    Serial.println("CA80.txt exists.");
+  }
+  else 
+  {
+    Serial.println("CA80.txt doesn't exist.");
+    ESP.deepSleep(20e6);
+  }
+
+  //ESP.deepSleep(20e6);
+  
+}
+
+void loop()
+{ }                                //Wszystko ju¿ zrobione, wiêc mo¿na uœpiæ lub wy³¹czyæ ESP :-) 
+
+void sendByteAsDec (byte d)       //Wysy³amy cyfry w systemie dziesiêtnym
+{
+  byte t = (d / 10);
+  if (t > 0)                      //Pomijamy zera na miejscu dziesi¹tek
+    sendKey (keyCode[t] );
+  sendKey (keyCode[(d - 10 * t)]);
+}
+
+void sendKey (byte k)
+{
+  Serial.println(k, HEX);
+  Wire.beginTransmission(PCF);
+  Wire.write(k);                    //Wysy³amy kod klawisza
+  Wire.endTransmission();
+  delay (w);
+  Wire.beginTransmission(PCF);
+  Wire.write(0xff);                 //Ustawiamy wszystkie wyjœcia "HIGH"
+  Wire.endTransmission();
+  delay (w);
+}
+
+void enableKbd()
+{
+  Wire.beginTransmission(PCF);
+  Wire.write(enKbd);                 //Otwieramy bufor klawiatury
+  Wire.endTransmission();
+}
