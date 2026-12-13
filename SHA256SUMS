@@ -1,6 +1,7 @@
 efebdb61bd38e127eed47b78fcb2e66fb6f9ee4d09f7d5b314da0a8c8bb19ff4  dokumentacja/MIK/MIK05B.pdf
 586337d7e97cd0b94adde12288b224890e9a72364590f13ff720ea9f1652d77f  dokumentacja/MIK/MIK08-NEW.pdf
 ac30c3a7eab0729cf4056108dc3d9cc1e51c734c1148bb80edd372b6a0598761  dokumentacja/MIK/Mik08.pdf
+2700a67438119657871d504f5d06370ba292695fbda19bb1e867c77b8d70ccf5  dokumentacja/MIK/README.md
 2d0c2c6570f5d029288c72c59c90636c96caa53802bdd3812e5fd1e7a698a4f4  dokumentacja/MIK/skany_elektroda_fullres/MIK01.pdf
 9a6b81b18c89abe155051f672ac015835b852ecc0c1064362cfc2cd2f9467824  dokumentacja/MIK/skany_elektroda_fullres/MIK02.pdf
 79e3f3bcd2d744318c02608302d7be0cb99006985bb1844f3a2d07738751ea48  dokumentacja/MIK/skany_elektroda_fullres/MIK03.pdf
@@ -1273,6 +1274,66 @@ f9ad5bf1221c58fc017062875224979f7027b6dcf9aaf3e99561bab033c5ee02  materialy/micr
 abfd7472bd37668c01515f68cb2dae5071feae1d2d29b1243cab11e6188f7e4b  materialy/microgeek/t2557_15242_CZYTAJ.TO.TXT
 043d4584578e6ca48904c178c92550a5e82ad647d9608f21db58acab26ecbf0b  materialy/microgeek/t2557_15243_MSID.HLP.TXT
 010143bf1e667bb1f2243c8523fb4eeed68ad383532ad78e1b1f55232ba463ad  materialy/microgeek/t2557_15246_MSID.DOC
+d9bfd15bd0851a54031f383bfff40e36142484eb5670d820fe2274b653ed1699  materialy/youtube/772EOqsBUXo/CA80 - Czołówka gry Kółko i Krzyżyk [772EOqsBUXo].info.json
+43c437df0af85a86b160b5487d41b1c3633c885960b0a72a7acafa6c89059e1f  materialy/youtube/772EOqsBUXo/CA80 - Czołówka gry Kółko i Krzyżyk [772EOqsBUXo].mkv
+2973368d0c2cd5ad4c854abd88780ee75009ada4278e169792dc81453805680b  materialy/youtube/772EOqsBUXo/CA80 - Czołówka gry Kółko i Krzyżyk [772EOqsBUXo].webp
+4544165eee89f2addcc44bb2bef83a6a3ff6b8df8c8030f55dd844d40a1793ef  materialy/youtube/AqNQx2eANxc/CA80, czyli kryzysowy komputer [TOWARY MODNE 5] [AqNQx2eANxc].info.json
+4cbcbe437914fa7b210baf3a42de57409153e8ff7f22cee339361f449bab99d8  materialy/youtube/AqNQx2eANxc/CA80, czyli kryzysowy komputer [TOWARY MODNE 5] [AqNQx2eANxc].mkv
+cb30de900efdf482ff26406f3d3494505614850362c9d53e772a759d4fd53297  materialy/youtube/AqNQx2eANxc/CA80, czyli kryzysowy komputer [TOWARY MODNE 5] [AqNQx2eANxc].pl.vtt
+f5d06301474150da1b80430be76e998afbe589853e4467cef367ba495ecd527f  materialy/youtube/AqNQx2eANxc/CA80, czyli kryzysowy komputer [TOWARY MODNE 5] [AqNQx2eANxc].webp
+1c38ae9cf9ec26e68eb765b7d3fce2d15dfa990ae510562fcb3effa9d3ea60f4  materialy/youtube/BhFrpIgumOU/MSID CA80 [BhFrpIgumOU].info.json
+270453504a2f27b2f39415bf61672fff68b018277b3c9baa4c762be5f84a9987  materialy/youtube/BhFrpIgumOU/MSID CA80 [BhFrpIgumOU].mkv
+5df67588120466e6bf879ca11d52125a075b6c9daf84aa8f08b7c1a0ce653973  materialy/youtube/BhFrpIgumOU/MSID CA80 [BhFrpIgumOU].webp
+a80ae6a94e25308a60660f1df4be4827ef5294e3c35501316405da0e8fc24681  materialy/youtube/CPxt6IMGpsw/MikSid6 1 CA80 [CPxt6IMGpsw].info.json
+b00b02ba27375b9561acaed6020959c1d44bc4e222cc9d00650a430d5046fa82  materialy/youtube/CPxt6IMGpsw/MikSid6 1 CA80 [CPxt6IMGpsw].mkv
+b5cbf4905e2f7f02bb295c6fbb9a360d51d52a991a2477fb878d6a860660223a  materialy/youtube/CPxt6IMGpsw/MikSid6 1 CA80 [CPxt6IMGpsw].webp
+97c14c50eba90337d8d6a02e8df35e4874e947710e5ae24f1640bb82d0fc1eb2  materialy/youtube/DNO73Dcp_sE/CA80 pozytywka. [DNO73Dcp_sE].info.json
+685194f9f24437f2a8a0c2ba58b3f31890a5103bd754229411b35a0be4fde7e3  materialy/youtube/DNO73Dcp_sE/CA80 pozytywka. [DNO73Dcp_sE].mkv
+0dac5c050ae02b4c3609f0a1c6887950d392cfcba6d69da6e114bf7f11542d99  materialy/youtube/DNO73Dcp_sE/CA80 pozytywka. [DNO73Dcp_sE].webp
+5c5115b64c38bcbd81842f4d48a5d30d2d9fbc848ffde479e8d05e292e596507  materialy/youtube/DX81GWKvyLs/CA80 on RCBus (Similar RC2014). [DX81GWKvyLs].info.json
+cf3195a7aabd64a80f99a7c2db02587352d0d45b969a4645781b5b8e93832415  materialy/youtube/DX81GWKvyLs/CA80 on RCBus (Similar RC2014). [DX81GWKvyLs].mkv
+6115e7915913892b7d4610516cc32099b13951846447f468fa4c82b64c0e5786  materialy/youtube/DX81GWKvyLs/CA80 on RCBus (Similar RC2014). [DX81GWKvyLs].webp
+66576d80838e8835c359310e74ba3c6f3d05e98e308c2b20e46182991ddd23be  materialy/youtube/E_cK-b_avXM/CA80 storage [E_cK-b_avXM].info.json
+0cd0ec51d19ce546d0055540937b78c9f58188117910d7a2c821a907755d08e7  materialy/youtube/E_cK-b_avXM/CA80 storage [E_cK-b_avXM].mkv
+22e1f99bc3b219961937695f4b31fb51a41fedd1a9060fb5e6f02b946211c1b8  materialy/youtube/E_cK-b_avXM/CA80 storage [E_cK-b_avXM].webp
+07093b62764edf41c58d9c9c80a68ef9fbb7e35adff2ad6a389605f647c41790  materialy/youtube/FDMQDgoEjF4/Magnetofon CA80 [FDMQDgoEjF4].info.json
+a39d5ad148827a0d7914693f8bbcc44a0482f0b62d42f6eb77486976a84ff642  materialy/youtube/FDMQDgoEjF4/Magnetofon CA80 [FDMQDgoEjF4].mkv
+2159931c9798a6bd2782122c37c5bee3ee94d4196928366ba412a6a44eb3fcb5  materialy/youtube/FDMQDgoEjF4/Magnetofon CA80 [FDMQDgoEjF4].webp
+ecb89acbc55d09bd4a26cfdc3625e1df05b11fd1082d5c48e2b9f2854b6407dc  materialy/youtube/HJtuBMbtOyk/CA80 - interfejs magnetofonowy [HJtuBMbtOyk].info.json
+68d147a7b70540a615920b3b72d328b03e90798a6b14d9afb6faa7daab557789  materialy/youtube/HJtuBMbtOyk/CA80 - interfejs magnetofonowy [HJtuBMbtOyk].mkv
+93bc9b7c08dd0ea267774d64f560947851ca5a2759ebe737e9713ad022d6b388  materialy/youtube/HJtuBMbtOyk/CA80 - interfejs magnetofonowy [HJtuBMbtOyk].webp
+8671598951a3bc434cb913907566392bf4f2a966d31fff321a440f8e4bdc6185  materialy/youtube/K65HSYoSlLc/Biografia： Jak zbudowałem komputer edukacyjny na 6502 (koncepcja z MIK CA-80)？ [K65HSYoSlLc].info.json
+08abe90fc9f6c6fbbb0f4a73e2c5b15795215f5adb2b818974e2bf3bf3a57899  materialy/youtube/K65HSYoSlLc/Biografia： Jak zbudowałem komputer edukacyjny na 6502 (koncepcja z MIK CA-80)？ [K65HSYoSlLc].mkv
+c37ee55f8e57ea093931e1d5787a7e33dd3442f6e3e77b335bf3bf3e4ac194f8  materialy/youtube/K65HSYoSlLc/Biografia： Jak zbudowałem komputer edukacyjny na 6502 (koncepcja z MIK CA-80)？ [K65HSYoSlLc].pl.vtt
+416311d259559044ef385bf7caa0e73524e0bd5657c11e9cd220e96fb7f77eaa  materialy/youtube/K65HSYoSlLc/Biografia： Jak zbudowałem komputer edukacyjny na 6502 (koncepcja z MIK CA-80)？ [K65HSYoSlLc].webp
+79e3363f9ffcc7165c80b213df58c03167a86569ff11a00b997e406034cb8d3c  materialy/youtube/LHCp8fQkOnM/CA80 - Czołówka gry Kosmiczna Bitwa [LHCp8fQkOnM].info.json
+208fa553d221a71317c35cedb2589624a22e60cb978985eb17310c2b43462118  materialy/youtube/LHCp8fQkOnM/CA80 - Czołówka gry Kosmiczna Bitwa [LHCp8fQkOnM].mkv
+98d7a9b42af7d212928f042f627cd98fe71dc996a153c7cb98a1f8233de88c00  materialy/youtube/LHCp8fQkOnM/CA80 - Czołówka gry Kosmiczna Bitwa [LHCp8fQkOnM].webp
+a560dc1b073a8b0bca6001f2f1245e1fe23e7b84fcd12f736533f222d832530a  materialy/youtube/LwVrTg3TldE/PoC CA80 microcomputer emulator on ESP8266 [LwVrTg3TldE].info.json
+05d02d0e5e92f47ef7a0aa54658f391e7369db34ab4598699d54f562c7ee6f50  materialy/youtube/LwVrTg3TldE/PoC CA80 microcomputer emulator on ESP8266 [LwVrTg3TldE].mkv
+3ff0663b66ef48211367ac7fca2ae0fcdbdb077a72e1a51b6328911dcbe7ee2c  materialy/youtube/LwVrTg3TldE/PoC CA80 microcomputer emulator on ESP8266 [LwVrTg3TldE].webp
+4cc4efc7c0aa70a1639320f08c35a4a321bb0abbfdf8453689e1c56f137baa92  materialy/youtube/Tiwbypy1Nr0/MikSid6 CA80 [Tiwbypy1Nr0].info.json
+59a287bc3105ce9620d8fad01c41409af79b45665d1ea2b11fa5f568c4f78911  materialy/youtube/Tiwbypy1Nr0/MikSid6 CA80 [Tiwbypy1Nr0].mkv
+350f0d67d302a46bca11df6c017e15fed8c9e3d5da255b53b885b300e8b17caf  materialy/youtube/Tiwbypy1Nr0/MikSid6 CA80 [Tiwbypy1Nr0].webp
+6c2dfff7d1cc109df5fbb853640424d9ef3f3feb45a649c42f7d7d889f24b380  materialy/youtube/evDhNMSsOUY/CA80 dual port RAM [evDhNMSsOUY].info.json
+80c68046b3342939fa40a16272e5b86f6a2b19bfe8008ee787578c5f96a5df20  materialy/youtube/evDhNMSsOUY/CA80 dual port RAM [evDhNMSsOUY].mkv
+ec5b6be7096819e7c7106726e28a947b1d70bbdb7d2f7bc2784379cb8383f1d5  materialy/youtube/evDhNMSsOUY/CA80 dual port RAM [evDhNMSsOUY].webp
+265c1d4dc6bf7e152c9137d31c76229f4b0e75d43dc8ff41c24067c69648951a  materialy/youtube/f3s1Tn3SEWk/Magnetofon dla CA80 od kuchni [f3s1Tn3SEWk].info.json
+4878195d6213eee845e5d3caed7b9ac2a0d1a8fca96fe7b9af9d84656158de0e  materialy/youtube/f3s1Tn3SEWk/Magnetofon dla CA80 od kuchni [f3s1Tn3SEWk].mkv
+63ca290b5c11add4839a39ba1c8df435cfcecf8edf71e8d3ece1d459c1486613  materialy/youtube/f3s1Tn3SEWk/Magnetofon dla CA80 od kuchni [f3s1Tn3SEWk].webp
+cf4d4cd585cfd362f2d01bbc8854f9db34d594da28a59f3e70d73a1994f9594e  materialy/youtube/qxXCWV_NNcg/Myszkując po CA80 [TOWARY MODNE 6] [qxXCWV_NNcg].info.json
+811bd7b93b680aad7aeb209d6bf391382ce7ecb30199beec096084af66de298c  materialy/youtube/qxXCWV_NNcg/Myszkując po CA80 [TOWARY MODNE 6] [qxXCWV_NNcg].mkv
+9e24e5b5e4e1c41fedd6e5c9d9c4d90529f69ef40910e4671eda4ea8035c919a  materialy/youtube/qxXCWV_NNcg/Myszkując po CA80 [TOWARY MODNE 6] [qxXCWV_NNcg].pl.vtt
+e325c12fb8d181c85de6491e1e2caf92039aaa9eb11f20a2e7ab60d89c8bffeb  materialy/youtube/qxXCWV_NNcg/Myszkując po CA80 [TOWARY MODNE 6] [qxXCWV_NNcg].webp
+74c858da0f5fcebbf1c5040d7759edf5dfea657dd76b34d43e0853aa8c069eb4  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 00.mkv
+1ba362737b3b93ed6548c5488333f81d243db0df03ce2094a6aed255877af468  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 01.mkv
+38ec67cd2e4144fc91d170ad35eedac1b5b25def93b475278abb0f9433698111  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 02.mkv
+8c292d1f7feb77d7b0aaf09641e4864b036e63377e36a47dc29abec569ce93e1  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 03.mkv
+d0367b3d7a4349a92f37704882f480dff10f0dea8b3add0053a8cc317874acab  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 04.mkv
+4e8ddde1aeda540d29bee481229b2ac1d6ded3455ef8d70d7f7e8925104411e1  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80] - czesc 05.mkv
+1c5411d1b7c5e9b6760cf66a13e1efb3183b21947bdb83c4392156f6beb3d777  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80].info.json
+d6c56083b1ab8a666cf73f584bfbba7ae1dd7c6367503b1d10f4d8041c76f0a2  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80].pl.vtt
+3d6a8955b968e673d11e52434ae9680dc541d5d9ed8acb284a296f5212d19dc0  materialy/youtube/zEx3uDOgM80/Komputer CA80 - moja interpretacja. [zEx3uDOgM80].webp
 fa20785575d417819354b6a558633a257534e745fb60da6899e8aff3ef781664  rom/C800_2k.bin
 ca8a397ccabbca123a0e0afe426d7113335ccb7adbc6da79c77a00e80b821ee3  rom/C930_16k.bin
 8411aee6cc14d5ed6c5329e80c79ee140fb109c0696ebc737dc627cf952fafdc  rom/C930_16k_mod.bin

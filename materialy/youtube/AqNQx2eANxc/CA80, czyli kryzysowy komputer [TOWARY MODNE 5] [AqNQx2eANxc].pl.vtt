@@ -1,0 +1,423 @@
+WEBVTT
+Kind: captions
+Language: pl
+
+00:00:00.000 --> 00:00:07.240
+[MUZYKA]
+
+00:00:07.240 --> 00:00:09.140
+Towary Modne odc. 5
+CA 80, czyli kryzysowy komputer
+
+00:00:09.840 --> 00:00:10.620
+Dzień dobry.
+
+00:00:11.180 --> 00:00:12.280
+Jest afera.
+
+00:00:12.280 --> 00:00:16.120
+Zostaliśmy okrutnie oszukani
+i to jeszcze przez ducha PRL-u.
+
+00:00:16.120 --> 00:00:19.880
+Pamiętacie mój ołówek kopiowy
+Omnium Cedrus?
+
+00:00:19.880 --> 00:00:23.560
+Okazał się być zwykłą czerwoną kredką
+i do tego połamaną.
+
+00:00:23.560 --> 00:00:27.660
+Mimo złotego napisu, certyfikatu,
+pierwszego znaku jakości.
+
+00:00:27.660 --> 00:00:31.020
+Kto jednak żył w Polsce socjalistycznej,
+ten pamięta te numery.
+
+00:00:31.020 --> 00:00:33.720
+Brakowało wszystkiego, w tym także opakowań.
+
+00:00:34.140 --> 00:00:35.980
+Kupiłem kiedyś herbatniczki.
+
+00:00:35.980 --> 00:00:41.740
+To takie ciastka produkowane prawdopodobnie przez
+jakąś rafinerię w ramach wolnych mocy przerobowych.
+
+00:00:41.740 --> 00:00:45.340
+Były zapakowane w pudełko
+po zniczach nagrobnych.
+
+00:00:45.340 --> 00:00:46.720
+Nikogo to nie dziwiło.
+
+00:00:46.720 --> 00:00:50.320
+Prawdopodobnie wyprodukowano
+za mało zniczy, a za dużo pudełek .
+
+00:00:50.680 --> 00:00:55.120
+W osiemdziesiątych latach pakowano ciasteczka
+do pudełek po zniczach albo po butach,
+
+00:00:55.120 --> 00:00:58.300
+drukowano kalendarze na rok,
+który się właśnie kończył,
+
+00:00:58.300 --> 00:01:02.240
+a kupując podręcznik do fizyki można było liczyć
+na rozdział jakiegoś romansu
+
+00:01:02.240 --> 00:01:04.680
+albo fragment książki kucharskiej.
+
+00:01:04.680 --> 00:01:10.800
+W tych warunkach pewien pan postanowił stworzyć coś,
+na co porywali się na zachodzie tylko najwięksi.
+
+00:01:11.080 --> 00:01:12.660
+Cofnijmy się jeszcze 10 lat.
+
+00:01:13.640 --> 00:01:18.780
+W roku 1971 pracownicy Intela pod kierownictwem
+genialnego Federico Faggina,
+
+00:01:18.780 --> 00:01:22.840
+zaprojektowali pierwszy uniwersalny
+komercyjny mikroprocesor.
+
+00:01:22.840 --> 00:01:25.240
+W owym czasie urządzenia
+wykorzystujące takie układy
+
+00:01:25.240 --> 00:01:29.040
+nie używały tak zaawansowanych
+i jednocześnie uniwersalnych procesorów.
+
+00:01:29.040 --> 00:01:32.740
+Układ został użyty miedzy innymi
+do zbudowania kalkulatora z drukarką
+
+00:01:32.740 --> 00:01:35.540
+przez mniej znaną japońską firmę Busicom.
+
+00:01:35.540 --> 00:01:40.440
+Dla świata jednak nie ten fakt był istotny, a to,
+że układ ów był pierwszym mikroprocesorem,
+
+00:01:40.440 --> 00:01:45.360
+który można było kupić na rynku w przystępnej cenie,
+czyli za 60 ówczesnych dolarów.
+
+00:01:45.360 --> 00:01:47.700
+Dodajmy, przy kosztach produkcji 5 dolarów.
+
+00:01:48.660 --> 00:01:51.060
+Co to jest mikroprocesor i do czego służy?
+
+00:01:51.540 --> 00:01:54.800
+Otóż mówiąc najprościej jest to urządzenie,
+
+00:01:54.800 --> 00:01:59.480
+które zgodnie z instrukcjami, które się mu poda,
+robi różne rzeczy z liczbami.
+
+00:01:59.980 --> 00:02:04.420
+I teraz bardzo ważna rzecz: on nie rozumie
+co to jest więcej, co to jest mniej,
+
+00:02:04.420 --> 00:02:06.760
+co to jest cieplej, co to jest zimniej.
+
+00:02:06.760 --> 00:02:14.020
+On rozróżnia tylko dwa stany: wszystko albo nic,
+białe albo czarne, zero albo jeden.
+
+00:02:14.020 --> 00:02:18.120
+Nie byłoby zatem z takiego procesora żadnego pożytku,
+gdyby nie pewien fortel.
+
+00:02:18.740 --> 00:02:23.280
+Posłużę się teraz pomocą naukową,
+czyli moimi wojami edukacji.
+
+00:02:23.280 --> 00:02:25.400
+Jest ich czterech i to jest istotne.
+
+00:02:25.400 --> 00:02:29.580
+Każdy z nich może przyjąć dwie postawy:
+żywy albo martwy.
+
+00:02:30.020 --> 00:02:31.880
+Czyli 1 albo 0.
+
+00:02:32.160 --> 00:02:35.200
+A jak wspomniałem, te stany procesor rozumie.
+
+00:02:35.640 --> 00:02:40.220
+Grupa ta pomoże nam zamienić nasze ludzkie liczby
+na liczby komputerowe.
+
+00:02:40.860 --> 00:02:46.300
+Na początek same trupy. Zero żywych, czyli 0.
+
+00:02:46.300 --> 00:02:48.960
+Kosmonauta żywy –  1.
+
+00:02:48.960 --> 00:02:51.820
+Motocyklista żywy tylko – 2.
+
+00:02:52.180 --> 00:02:54.900
+3 - kosmonauta i motocyklista.
+
+00:02:55.380 --> 00:03:00.360
+Skończyły się kombinacje, 
+jeździec bez głowy żywy - 4.
+
+00:03:00.680 --> 00:03:02.460
+5 - jeździec i kosmonauta.
+
+00:03:03.400 --> 00:03:06.740
+6 - jeździec i motocyklista.
+
+00:03:07.000 --> 00:03:10.300
+7 - trójeczka będzie żywa.
+
+00:03:10.560 --> 00:03:16.140
+Skończyły się kombinacje, 
+8 - czerwonoarmisto powstań!
+
+00:03:16.960 --> 00:03:19.820
+9 - czerwonoarmista i kosmonauta.
+
+00:03:20.400 --> 00:03:20.900
+Koniec!
+
+00:03:20.900 --> 00:03:22.960
+Wszystkie dziewięć cyfr mamy wykorzystanych.
+
+00:03:23.460 --> 00:03:26.800
+Dociekliwi zauważą, że zostało nam jeszcze
+sześć kombinacji.
+
+00:03:26.800 --> 00:03:30.280
+Ale cyfr w naszym ludzkim systemie
+dziesiętnym mamy dziesięć,
+
+00:03:30.280 --> 00:03:32.720
+zatem reszta po prostu
+nie będzie wykorzystana.
+
+00:03:33.000 --> 00:03:35.800
+No dobrze, a jak pokazać liczby większe od 9?
+
+00:03:35.800 --> 00:03:38.060
+Potrzebna jest druga grupa żołnierzyków.
+
+00:03:38.060 --> 00:03:41.760
+Dwie grupy mogą reprezentować liczby od 0 do 99.
+
+00:03:41.760 --> 00:03:45.120
+Jeśli będą potrzebne jeszcze większe wartości,
+możemy dokładać kolejne grupy.
+
+00:03:45.620 --> 00:03:51.080
+Każda taka grupa w świecie komputerów nazywa się bajtem,
+a każdy jej najmniejszy składnik to bit.
+
+00:03:51.880 --> 00:03:55.740
+Sprawę cyfr mamy już załatwioną,
+ale wspominałem coś o instrukcjach.
+
+00:03:55.740 --> 00:04:01.180
+Procesor przyjmuje cyfry, już wiemy w jakiej postaci, 
+no ale musi coś z nimi zrobić.
+
+00:04:01.180 --> 00:04:05.660
+Okazuje się, że instrukcje koduje się dokładnie
+w taki sam sposób jak cyfry.
+
+00:04:05.660 --> 00:04:11.800
+Czyli na przykład instrukcja „dodaj do siebie dwie liczby”
+zaczyna się kodem 1000.
+
+00:04:11.800 --> 00:04:13.420
+Dlaczego akurat tak?
+
+00:04:13.420 --> 00:04:14.800
+Nie ma w tym żadnego klucza,
+
+00:04:14.800 --> 00:04:17.680
+po prostu pan Federico z kolegami
+tak to sobie wymyślili.
+
+00:04:18.240 --> 00:04:21.600
+Już rok później programiści Intela
+zaprojektowali procesor,
+
+00:04:21.600 --> 00:04:24.900
+w którym bajt składał się
+nie z czterech, lecz z ośmiu bitów.
+
+00:04:24.900 --> 00:04:28.560
+Z wielu względów ośmiobitowe układy
+były o wiele bardziej praktyczne.
+
+00:04:28.560 --> 00:04:33.500
+W 1974 roku wcześniejszą wersję,
+zwaną 8008 dopracowano
+
+00:04:33.500 --> 00:04:38.140
+i jako 8080 mikroprocesor ten
+ustanowił standard na wiele lat,
+
+00:04:38.140 --> 00:04:40.700
+wprowadzając świat w epokę mikrokomputerów.
+
+00:04:40.700 --> 00:04:43.920
+Był kopiowany, bardziej lub mniej legalnie
+przez wiele firm.
+
+00:04:43.920 --> 00:04:47.240
+Był także jedynym mikroprocesorem
+produkowanym w Polsce.
+
+00:04:47.240 --> 00:04:54.280
+W 1974 roku Federico Faggin wraz z zespołem opuścili
+nieco przerośniętego Intela i założyli firmę Zilog.
+
+00:04:54.280 --> 00:04:57.880
+Ponieważ procesor 8080 także był dziełem
+owego człowieka,
+
+00:04:57.880 --> 00:05:00.700
+ten dość szybko zaprojektował
+jeszcze bardziej przemyślany układ,
+
+00:05:00.700 --> 00:05:05.600
+co najważniejsze – w pełni kompatybilny
+wstecznie z Intelem i nazwał go Z80.
+
+00:05:05.600 --> 00:05:09.600
+Mikroprocesor ten był tańszy od intelowskiego,
+wygodniejszy w programowaniu
+
+00:05:09.600 --> 00:05:13.760
+i dość szybko zrobił karierę nie tylko w komputerach,
+ale także w grach telewizyjnych,
+
+00:05:13.760 --> 00:05:16.440
+w medycynie, w wojsku czy nawet w syntezatorach.
+
+00:05:17.020 --> 00:05:20.700
+Entuzjaści starych komputerów jednym tchem
+potrafią wymienić maszyny,
+
+00:05:20.700 --> 00:05:23.320
+w których znajdował się procesor Z80:
+
+00:05:23.320 --> 00:05:29.780
+Spectrum, Timex, Amstrad, BBC,
+Commodore 128, czy seria MSX.
+
+00:05:29.780 --> 00:05:32.860
+Jednak te wszystkie maszyny
+znamy z lat osiemdziesiątych.
+
+00:05:32.860 --> 00:05:37.620
+Kojarzone są głównie z grami i wpatrywaniem się
+w ekrany telewizorów.
+
+00:05:38.280 --> 00:05:40.040
+Cofnijmy się znowu kilka lat.
+
+00:05:40.620 --> 00:05:44.920
+W roku 1977 Clive Sinclair, późniejszy twórca
+sławnego ZX Spectrum,
+
+00:05:44.920 --> 00:05:49.780
+spotkał Chrisa Curry’ego, by omówić sprzedaż
+pierwszego komputera do samodzielnego złożenia.
+
+00:05:49.780 --> 00:05:51.860
+Komputer – to zbyt dużo powiedziane.
+
+00:05:51.860 --> 00:05:56.600
+Układ nie współpracował z telewizorem, a posiadał
+jedynie prosty wyświetlacz ośmiopozycyjny,
+
+00:05:56.600 --> 00:05:58.500
+dokładnie taki jak w kalkulatorach.
+
+00:05:58.500 --> 00:06:01.460
+Klawiatura zawierała tylko cyfry i kilka liter.
+
+00:06:01.460 --> 00:06:03.480
+Jednak komputerek ten miał dwie zalety:
+
+00:06:03.480 --> 00:06:07.920
+był tani, kosztował tylko 40 funtów
+i umożliwiał naukę programowania.
+
+00:06:07.920 --> 00:06:12.320
+Ogółem sprzedano około 50 tysięcy zestawów,
+co było sporym sukcesem.
+
+00:06:12.960 --> 00:06:15.060
+Wracajmy do lat osiemdziesiątych.
+
+00:06:15.060 --> 00:06:18.360
+Po wprowadzeniu stanu wojennego
+nastał w Polsce olbrzymi kryzys,
+
+00:06:18.360 --> 00:06:22.360
+połączony jeszcze z embargo
+na wszelką zaawansowaną technologię.
+
+00:06:22.360 --> 00:06:25.440
+Na zachodzie zaczęły robić
+karierę mikrokomputery.
+
+00:06:25.440 --> 00:06:29.620
+W Polsce karierę zrobiła co najwyżej "bylejada"
+czyli wyrób czekoladopodobny.
+
+00:06:30.300 --> 00:06:33.500
+W tych warunkach pewien pan,
+Stanisław Gardynik,
+
+00:06:33.500 --> 00:06:39.520
+wielki entuzjasta komputerów i marzyciel,
+by ten entuzjazm rozlać wśród rodaków,
+
+00:06:39.520 --> 00:06:42.220
+stanął przed karkołomnym zadaniem:
+
+00:06:42.220 --> 00:06:46.280
+jak stworzyć coś z niczego,
+co można będzie nazwać komputerem,
+
+00:06:46.280 --> 00:06:50.220
+sprzedawać to masowo i jeszcze stworzyć
+wokół tego społeczność,
+
+00:06:50.220 --> 00:06:54.000
+wymieniającą się oprogramowaniem
+na skalę, taką jak na zachodzie.
+
+00:06:55.020 --> 00:07:00.160
+I tak właśnie powstał CA80,
+ale o nim w następnym odcinku.
+
+00:07:00.160 --> 00:07:01.080
+Do widzenia.
+
+00:07:01.420 --> 00:07:03.880
+Proszę o subskrybowanie. :)
+
+00:07:03.880 --> 00:07:06.100
+Napisy: Anna Śmiałek
+
+00:07:06.100 --> 00:07:09.920
+[MUZYKA]
+

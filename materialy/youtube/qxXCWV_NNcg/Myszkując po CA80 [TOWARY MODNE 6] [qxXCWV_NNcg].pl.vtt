@@ -1,0 +1,545 @@
+WEBVTT
+Kind: captions
+Language: pl
+
+00:00:00.000 --> 00:00:06.940
+[MUZYKA]
+
+00:00:06.940 --> 00:00:09.280
+Towary Modne odc.6
+Myszkując po CA80
+
+00:00:09.860 --> 00:00:10.620
+Dzień dobry.
+
+00:00:11.360 --> 00:00:18.120
+Pan Stanisław Gardynik projektując swój CA80
+postawił sobie zadanie teoretycznie niewykonalne.
+
+00:00:18.120 --> 00:00:23.420
+Zaprojektować komputer, który będzie mógł
+być wykonany przez elektronika - amatora
+
+00:00:23.420 --> 00:00:26.380
+w warunkach ogólnej biedy i braku wszystkiego.
+
+00:00:26.380 --> 00:00:31.340
+Szybko pojawiły się dwa wnioski: pierwszy taki, 
+że komputer powinien być elastyczny,
+
+00:00:31.340 --> 00:00:36.980
+to znaczy oryginalne, zachodnie układy
+powinny być możliwe do zastąpienia polskimi,
+
+00:00:36.980 --> 00:00:39.360
+albo produkowanymi w demoludach.
+
+00:00:39.360 --> 00:00:43.520
+Ale też układy skomplikowane, albo drogie
+powinny być, na ile to jest możliwe,
+
+00:00:43.520 --> 00:00:46.100
+zastąpione kilkoma układami prostszymi.
+
+00:00:46.580 --> 00:00:48.720
+Drugi wniosek był nieco smutniejszy.
+
+00:00:48.720 --> 00:00:51.320
+Gardynik zrezygnował ze współpracy z telewizorem,
+
+00:00:51.320 --> 00:00:54.520
+w założeniach na początku,
+ale tak już pozostało do końca.
+
+00:00:54.520 --> 00:00:57.680
+A to dlatego, że układ musiałby być
+ o wiele bardziej skomplikowany,
+
+00:00:57.680 --> 00:01:02.500
+gdyż odpowiednie chipy, o wysokiej skali
+integracji były w Polsce niedostępne.
+
+00:01:03.080 --> 00:01:08.060
+Poszedł zatem drogą wspomnianego
+przeze mnie komputera MK14,
+
+00:01:08.060 --> 00:01:11.680
+ze świadomością, że lepszy komputer
+istniejący chociaż prostszy,
+
+00:01:11.680 --> 00:01:17.100
+niż zbyt ambitny, a pozostający w sferze marzeń,
+tak jak się stało z komputerem Cobra.
+
+00:01:17.520 --> 00:01:21.880
+Cobra była komputerem klasy ZX81,
+ale niekompatybilnym z nim,
+
+00:01:21.880 --> 00:01:26.860
+opis jej był prezentowany w czasopiśmie
+Audio Video od roku 1984.
+
+00:01:26.860 --> 00:01:31.880
+Była jednak skomplikowana i droga,
+w przeliczeniu na dzisiejszą cenę kosztowała 3000 zł.
+
+00:01:31.880 --> 00:01:36.000
+Publikacje zawierały błędy i w rezultacie
+uruchomiono bardzo niewielką ilość Cobr,
+
+00:01:36.000 --> 00:01:41.500
+w różnych, nie do końca kompatybilnych konfiguracjach,
+a baza programowa praktycznie nie istniała.
+
+00:01:42.040 --> 00:01:45.660
+Co możemy zrobić z komputerem,
+który wygląda jak kalkulator?
+
+00:01:45.660 --> 00:01:49.120
+Tutaj musimy zrobić podział 
+wśród komputerów lat osiemdziesiątych.
+
+00:01:49.120 --> 00:01:51.400
+Większość ludzi kojarzyła je z czymś takim,
+
+00:01:51.400 --> 00:01:56.920
+a ich wiedza ograniczała się do wsadzenia
+w magnetofon kasety z grą i odpalenia jej.
+
+00:01:57.420 --> 00:02:02.760
+Dużo mniejsza grupa pragnęła wykreować coś
+własnego, czy to nową grę, czy to zabawkowego robota,
+
+00:02:02.760 --> 00:02:08.120
+czy inny automat sterujący systemem ogrzewania,
+wentylacji albo całkiem poważnej linii produkcyjnej.
+
+00:02:08.620 --> 00:02:13.260
+Takim ludziom trzydzieści pięć lat temu, wystarczał
+prosty wyświetlacz i kilkanaście przycisków.
+
+00:02:13.980 --> 00:02:18.980
+Komputer tej klasy programowało się wprowadzając
+bezpośrednio kody instrukcji i wartości,
+
+00:02:18.980 --> 00:02:21.360
+które owe instrukcje miały przetwarzać.
+
+00:02:21.360 --> 00:02:24.000
+O tym dowiedzieliście się
+w poprzednim odcinku.
+
+00:02:24.000 --> 00:02:27.440
+Wewnątrz CA80 było umieszczonych kilka programów.
+
+00:02:27.440 --> 00:02:31.640
+Przede wszystkim program zegara,
+wraz z kalendarzem i kilkoma budzikami
+
+00:02:31.640 --> 00:02:34.460
+czy program kalkulatora czterodziałaniowego.
+
+00:02:34.460 --> 00:02:38.940
+Oprócz tego znajdowało się tam wiele
+pomocniczych procedur do własnego wykorzystania.
+
+00:02:38.940 --> 00:02:44.220
+Z czasem też społeczeństwo skupione wokół CA80 
+zaczęło wymieniać się własnymi programami,
+
+00:02:44.220 --> 00:02:47.960
+także grami, raczej logicznymi
+z racji ograniczeń wyświetlacza.
+
+00:02:47.960 --> 00:02:52.500
+Kodowanie bezpośrednio w języku znanym
+komputerowi, to kodowanie w assemblerze.
+
+00:02:52.500 --> 00:02:55.240
+Dziś już praktycznie uprawiane
+wyłącznie przez pasjonatów,
+
+00:02:55.240 --> 00:02:58.720
+gdyż duże maszyny programuje się
+w językach bardziej przyjaznych ludziom
+
+00:02:58.720 --> 00:03:02.300
+i efektywniejszych jeśli chodzi
+o czas samego programowania.
+
+00:03:02.300 --> 00:03:07.280
+Assembler miał jednak swoje zalety: był niezwykle
+wydajny i zajmował mało miejsca w pamięci.
+
+00:03:07.820 --> 00:03:10.780
+Zróbmy teraz z tej abstrakcji coś zrozumiałego.
+
+00:03:10.780 --> 00:03:14.920
+Oto lista instrukcji procesora Z80,
+który znajduje się w środku.
+
+00:03:14.920 --> 00:03:16.180
+Przerażające?
+
+00:03:16.400 --> 00:03:18.680
+Owszem jest ich aż 158.
+
+00:03:18.680 --> 00:03:21.160
+Ale nie trzeba znać wszystkich,
+żeby napisać coś sensownego.
+
+00:03:21.740 --> 00:03:27.040
+Instrukcje dzielą się na obliczeniowe, czyli dodają,
+odejmują, mnożą, dzielą, negują, przesuwają bity
+
+00:03:27.040 --> 00:03:29.840
+i robią różne rzeczy,
+które możemy nazwać matematyką.
+
+00:03:29.840 --> 00:03:34.960
+Kolejno mamy przesłania, czyli ładowanie danych
+z zewnątrz, z pamięci albo z układów wejściowych
+
+00:03:34.960 --> 00:03:38.560
+klawiatur czy magnetofonu
+i wysyłanie ich tam – na wyświetlacz.
+
+00:03:38.560 --> 00:03:44.000
+Ważne są także instrukcje decyzyjne, które porównują
+dane i w zależności od wyniku porównania
+
+00:03:44.000 --> 00:03:46.100
+podejmują takie albo inne decyzje.
+
+00:03:46.100 --> 00:03:50.300
+To właśnie te instrukcje sprawiają,
+że wydaje nam się, iż komputer myśli.
+
+00:03:50.300 --> 00:03:54.500
+Pozostała jeszcze niewielka grupa instrukcji,
+która przestawia różne elementy procesora,
+
+00:03:54.500 --> 00:03:57.580
+oraz słynny rozkaz lenistwa,
+który każe nic nie robić.
+
+00:03:57.580 --> 00:03:59.660
+Jego kod zresztą to zero.
+
+00:04:00.200 --> 00:04:03.340
+Najprostszy program polegałby
+na załadowaniu do akumulatora,
+
+00:04:03.340 --> 00:04:06.620
+czyli do miejsca w którym procesor liczy,
+liczby 2,
+
+00:04:06.620 --> 00:04:11.200
+następnie dodalibyśmy tam  kolejną 2
+i odczytali wynik.
+
+00:04:11.200 --> 00:04:15.560
+Byłoby niezwykle fascynujące poznać,
+że oto z dwóch 2 stała się nam 4. :)
+
+00:04:15.900 --> 00:04:20.080
+Ale już zwiększenie licznika sekund o 1
+ i sprawdzenie czy nie pojawiła się tam 60,
+
+00:04:20.080 --> 00:04:22.000
+ma jak najbardziej praktyczne znaczenie.
+
+00:04:22.580 --> 00:04:24.600
+Tak działa program zegara.
+
+00:04:24.600 --> 00:04:29.520
+Co sekundę zwiększa się licznik sekund o 1
+i sprawdza się czy jest tam 60,
+
+00:04:29.520 --> 00:04:34.520
+jeśli tak, licznik sekund jest zerowany
+a licznik minut zwiększony o 1.
+
+00:04:34.520 --> 00:04:38.580
+Znowu sprawdza się, czy licznik minut
+nie przekroczył liczby 59.
+
+00:04:38.580 --> 00:04:42.220
+Jeśli tak, zwiększa się licznik godzin
+a licznik minut jest zerowany.
+
+00:04:42.620 --> 00:04:47.160
+No dobrze, ale nie będę wam to robił wykładów
+z assemblera, zajrzyjmy do środka.
+
+00:04:47.740 --> 00:04:52.500
+Zdaję sobie sprawę, że dla nieelektroników
+jest to jakiś plan osiedla księżycowego.
+
+00:04:52.500 --> 00:04:54.480
+Spróbuję pogodzić obie grupy.
+
+00:04:54.480 --> 00:04:56.960
+Wskażemy mózg, czyli mikroprocesor.
+
+00:04:56.960 --> 00:04:59.140
+To wspomniany Zilog Z80.
+
+00:04:59.140 --> 00:05:02.760
+Tutaj wszystko się liczy,
+podejmuje się decyzje i zarządza.
+
+00:05:02.760 --> 00:05:05.920
+Jednak mózg nie działałby,
+gdyby serce nie pompowało krwi.
+
+00:05:05.920 --> 00:05:10.120
+Mamy tu i serce, to ten metalowy element,
+który taktuje ten układ.
+
+00:05:10.120 --> 00:05:13.460
+Bije z szybkością 8 milionów
+uderzeń na sekundę.
+
+00:05:13.460 --> 00:05:17.800
+To znacznie szybciej niż w świecie zwierząt,
+a nawet za szybko dla tego procesora.
+
+00:05:17.800 --> 00:05:22.160
+Dlatego sygnał ten trzeba podzielić
+i uformować za pomocą tych trzech układów.
+
+00:05:22.160 --> 00:05:25.900
+Procesor otrzymuje już "tętno"
+o częstotliwości 4 milionów herców
+
+00:05:25.900 --> 00:05:30.420
+oraz dodatkowo 500 herców,
+na potrzeby sterowania wyświetlaczem i klawiaturą.
+
+00:05:30.420 --> 00:05:33.920
+W komputerze znajdują się dwie pamięci,
+choć miejsce jest dla czterech.
+
+00:05:33.920 --> 00:05:37.320
+Możemy porównać je z kartami pamięci,
+jak do telefonów czy aparatów,
+
+00:05:37.320 --> 00:05:39.400
+ale o znacznie mniejszej pojemności.
+
+00:05:39.400 --> 00:05:42.360
+Tutaj leży pamięć, którą można tylko przeczytać.
+
+00:05:42.360 --> 00:05:45.200
+Można ją też zaprogramować, 
+ale nie w tym urządzeniu.
+
+00:05:45.200 --> 00:05:49.460
+Siedzą sobie tam programy, między innymi
+wspomniany zegar i kalkulator.
+
+00:05:49.460 --> 00:05:51.780
+Obok znajduje się pamięć,
+którą można zapisywać
+
+00:05:51.780 --> 00:05:55.440
+i tam znajdują się programy,
+które właściciel komputera pisze sam.
+
+00:05:55.440 --> 00:05:59.080
+W tej nieco zmodyfikowanej wersji bateria,
+która znajduje się na dole,
+
+00:05:59.080 --> 00:06:02.180
+podtrzymuje zawartość tej pamięci
+po wyłączeniu zasilania.
+
+00:06:02.180 --> 00:06:06.200
+Obie pamięci będą pracować
+tylko w zakresie pojemności 16 kB,
+
+00:06:06.200 --> 00:06:11.100
+bo tak pracuje mikroprocesor: 
+może przeczytać maksymalnie 64 kB naraz,
+
+00:06:11.100 --> 00:06:16.060
+a po podzieleniu na 4, bo tyle mamy gniazdek
+na pamięć, wychodzi właśnie 16 kB.
+
+00:06:16.060 --> 00:06:19.860
+Za czytanie klawiatury i wyświetlanie znaków 
+odpowiedzialny jest ten układ,
+
+00:06:19.860 --> 00:06:22.060
+w którym znajdują się tak zwane porty.
+
+00:06:22.060 --> 00:06:28.040
+Używając naszej alegorii to oczy i uszy
+(poznają świat) oraz ręce (zmieniają świat).
+
+00:06:28.040 --> 00:06:32.160
+Układ zaprojektowała firma Intel 
+i zawiera 24 uniwersalne linie,
+
+00:06:32.160 --> 00:06:37.480
+na których można ustawiać napięcia albo je zerować
+(tak się wyświetla znaki na wyświetlaczu),
+
+00:06:37.480 --> 00:06:43.160
+albo alternatywnie, czytać czy jest tam napięcie,
+czy też go nie ma (w ten sposób czyta się klawiaturę).
+
+00:06:43.160 --> 00:06:47.980
+Zilog miał w zestawie własne układy o nazwie PIO,
+ale miały tylko 16 linii,
+
+00:06:47.980 --> 00:06:50.760
+zatem pan Gardynik wybrał układy konkurencji.
+
+00:06:50.760 --> 00:06:54.700
+Wyświetlacz wymaga wyższych napięć niż to,
+którym posługuje się logika komputera,
+
+00:06:54.700 --> 00:06:57.800
+zatem potrzebne są jeszcze te cztery
+układy dopasowujące.
+
+00:06:57.800 --> 00:07:00.420
+Gdy procesor chce czegoś 
+z pamięci albo z portów,
+
+00:07:00.420 --> 00:07:03.560
+musi porozumieć się z nimi
+za pomocą tych dwóch chipów.
+
+00:07:03.560 --> 00:07:06.920
+One przekierowują odpowiednio sygnały
+do wybranych układów.
+
+00:07:06.920 --> 00:07:11.900
+Tutaj widzimy bliźniaczy układ portów, który fabrycznie
+nic nie robi, tylko czeka na nasze zadania.
+
+00:07:11.900 --> 00:07:15.580
+Wszystkie jego linie zostały wyprowadzone
+na zewnątrz do tego gniazdka.
+
+00:07:15.580 --> 00:07:19.260
+Poniżej znajduje się nieco inny układ, 
+także przeznaczony tylko dla nas.
+
+00:07:19.260 --> 00:07:23.460
+Wewnątrz znajdują się dwa zegary,
+które mogą być też licznikami zdarzeń.
+
+00:07:23.460 --> 00:07:26.780
+Układ ten może znacząco odciążyć
+procesor od zliczania czegoś,
+
+00:07:26.780 --> 00:07:29.280
+co sobie wymyślimy, pisząc własny program.
+
+00:07:29.280 --> 00:07:31.780
+Pozostało jeszcze omówienie trzech układów:
+
+00:07:31.780 --> 00:07:37.080
+ten tutaj współpracuje z głośniczkiem, dzięki czemu
+odciąża procesor podczas emitowania dźwięków.
+
+00:07:37.080 --> 00:07:42.900
+ZX Spectrum na przykład, nie miał takiego układu
+i gdy wydawał dźwięki, nie można było robić nic innego.
+
+00:07:42.900 --> 00:07:48.400
+Dwa ostatnie układy umożliwiają zapis programów
+na kasecie magnetofonowej i późniejszy ich odczyt.
+
+00:07:48.400 --> 00:07:52.260
+Był to standard zapisu danych w czasach
+królowania komputerów ośmiobitowych,
+
+00:07:52.260 --> 00:07:56.640
+gdy jeszcze dyskietki i stacje je obsługujące
+były drogie i trudno dostępne.
+
+00:07:57.380 --> 00:08:00.660
+Kto wie, czy od komputera
+nie była ważniejsza dokumentacja
+
+00:08:00.660 --> 00:08:03.760
+licząca ponad dziesięć całkiem opasłych tomów.
+
+00:08:03.760 --> 00:08:09.740
+Część dotyczyła tego konkretnego CA80,
+część w ogóle tematu elektroniki i informatyki.
+
+00:08:09.740 --> 00:08:13.060
+W latach osiemdziesiątych była to chyba
+najlepsza pozycja edukacyjna,
+
+00:08:13.060 --> 00:08:15.740
+pisana językiem przystępnym i z humorem.
+
+00:08:15.740 --> 00:08:20.220
+Społeczność tego "kryzysowego" komputera,
+jak go nazwałem w tytule poprzedniego odcinka,
+
+00:08:20.220 --> 00:08:22.960
+liczyła grubo ponad pięć tysięcy członków.
+
+00:08:22.960 --> 00:08:28.020
+Mowa o tych, którzy komputer złożyli i ujawnili się, 
+wymieniając się oprogramowaniem.
+
+00:08:28.020 --> 00:08:32.280
+Ja sam dzięki temu urządzeniu
+wkroczyłem w świat automatyki przemysłowej,
+
+00:08:32.280 --> 00:08:35.380
+używając go na początku lat
+dziewięćdziesiątych między innymi
+
+00:08:35.380 --> 00:08:39.060
+do budowy komercyjnego prototypu
+automatu do sprzedaży biletów.
+
+00:08:39.060 --> 00:08:43.960
+To co tu widzimy, to dojrzała wersja
+komputerka dostępna po roku 1990.
+
+00:08:43.960 --> 00:08:49.040
+Wcześniej, każdy obudowę musiał sobie klecić sam,
+więc każdy komputer wyglądał  inaczej.
+
+00:08:49.040 --> 00:08:54.840
+Dzisiaj działające CA80 są poszukiwane,
+a wielu buduje współczesne repliki.
+
+00:08:55.320 --> 00:09:01.040
+Jednak, to nie pecety są odpowiednikiem
+tego komputerka, a takie rzeczy jak arduino.
+
+00:09:01.460 --> 00:09:07.480
+I tam powinien się zwrócić każdy młody człowiek, który
+chce rozpocząć przygodę z automatyką przemysłową.
+
+00:09:07.480 --> 00:09:09.520
+Nasza natomiast przygoda kończy się,
+
+00:09:09.520 --> 00:09:14.780
+ale nie rozstajemy się jeszcze z obliczeniami,
+tylko cofniemy się do roku 1632.
+
+00:09:15.080 --> 00:09:15.980
+Do widzenia.
+
+00:09:16.440 --> 00:09:18.480
+Proszę o subskrypcję :)
+
+00:09:18.760 --> 00:09:20.660
+Napisy: Anna Śmiałek
+
+00:09:21.000 --> 00:09:25.440
+[MUZYKA]
+
