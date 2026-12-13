@@ -2,7 +2,7 @@
 
 Archiwum strony: http://bienata.kabema.waw.pl/ca801.php (dawniej bienata.waw.pl). Autorka publikowała też na microgeek.eu jako „tasza”, a kody są w repozytoriach [bienata/CA80](https://github.com/bienata/CA80) i [bienata/CA80_sdcc](https://github.com/bienata/CA80_sdcc).
 
-Kopia stron (HTML, zdjęcia, pliki audio) jest w [`materialy/bienata/`](../materialy/bienata). Pliki, których serwer już nie udostępnia, odtworzono z Wayback Machine (20 plików, m.in. artykuł `docs/003_TASZA_archeologia_mikrokontroler_EP_just.pdf`); 4 nie zachowały się nigdzie. 41 filmów osadzonych na stronach jest w [`materialy/youtube/bienata/`](../materialy/youtube/bienata) – spis w [youtube.md](youtube.md).
+Kopia stron (HTML, zdjęcia, pliki audio) jest w [`materialy/bienata/`](../materialy/bienata). Pliki, których serwer już nie udostępnia, odtworzono z Wayback Machine (20 plików, m.in. artykuł `docs/003_TASZA_archeologia_mikrokontroler_EP_just.pdf`); 3 nie zachowały się nigdzie. Błędy „403” przy pierwszym pobieraniu były chwilowe – serwer ogranicza liczbę zapytań. 41 filmów osadzonych na stronach jest w [`materialy/youtube/bienata/`](../materialy/youtube/bienata) – spis w [youtube.md](youtube.md).
 
 | Strona | Temat |
 |---|---|
